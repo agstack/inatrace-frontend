@@ -2491,6 +2491,7 @@
     "productLabelPurchaseOrder.tableCol.approveRejectOrder": "Kwemeza/Kwanga",
     "productLabelStock.tab.notAuth": "Ntabwo wemerewe kureba amakuru arimo.",
     "companyUserRole.label.user": "Ukoresha ikoranabuhanga",
+    "companyUserRole.exactEmailHint": "Abayobozi b'ikigo: andika aderesi imeri yuzuye y'umukoresha ufite konti ikora.",
     "companyUserRole.label.role": "Inshingano ya kompanyi irakenewe",
     "companyUserRole.textinput.user.error": "Ukoresha ikoranabuhanga arasabwa",
     "companyUserRole.textinput.role.error": "Inshingano irasabwa",

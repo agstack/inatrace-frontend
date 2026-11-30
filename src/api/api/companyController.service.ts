@@ -48,6 +48,7 @@ import { ApiResponseApiPlot } from '../model/apiResponseApiPlot';
 import { ApiResponseApiUserCustomer } from '../model/apiResponseApiUserCustomer';
 import { ApiResponseListApiCompanyUser } from '../model/apiResponseListApiCompanyUser';
 import { ApiResponseListApiPlot } from '../model/apiResponseListApiPlot';
+import { ApiResponseListApiUserBase } from '../model/apiResponseListApiUserBase';
 import { ApiUserCustomer } from '../model/apiUserCustomer';
 import { ApiUserCustomerImportResponse } from '../model/apiUserCustomerImportResponse';
 import { InlineObject } from '../model/inlineObject';
@@ -359,6 +360,40 @@ export namespace ExportUserCustomerGeoData {
      */
     export const ParamValidators: {[K in keyof ExportUserCustomerGeoData.PartialParamMap]?: [string, ValidatorFn][]} = {
       id: [
+              ['required', Validators.required],
+      ],
+    };
+}
+
+/**
+ * Namespace for findCompanyUserCandidate.
+ */
+export namespace FindCompanyUserCandidate {
+    /**
+     * Parameter map for findCompanyUserCandidate.
+     */
+    export interface PartialParamMap {
+      id: number;
+      email: string;
+    }
+
+    /**
+     * Enumeration of all parameters for findCompanyUserCandidate.
+     */
+    export enum Parameters {
+      id = 'id',
+      email = 'email'
+    }
+
+    /**
+     * A map of tuples with error name and `ValidatorFn` for each parameter of findCompanyUserCandidate
+     * that does not have an own model.
+     */
+    export const ParamValidators: {[K in keyof FindCompanyUserCandidate.PartialParamMap]?: [string, ValidatorFn][]} = {
+      id: [
+              ['required', Validators.required],
+      ],
+      email: [
               ['required', Validators.required],
       ],
     };
@@ -2465,6 +2500,99 @@ export class CompanyControllerService {
         );
         if(typeof this.configuration.errorHandler === 'function') {
           return handle.pipe(catchError(err => this.configuration.errorHandler(err, 'exportUserCustomerGeoData')));
+        }
+        return handle;
+    }
+
+
+  /**
+   * Find an active user by exact email for company membership administration by map.
+   *
+   * @param map parameters map to set partial amount of parameters easily
+   * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+   * @param reportProgress flag to report request and response progress.
+   */
+  public findCompanyUserCandidateByMap(
+    map: FindCompanyUserCandidate.PartialParamMap,
+    observe?: 'body',
+    reportProgress?: boolean): Observable<ApiResponseListApiUserBase>;
+  public findCompanyUserCandidateByMap(
+    map: FindCompanyUserCandidate.PartialParamMap,
+    observe?: 'response',
+    reportProgress?: boolean): Observable<HttpResponse<ApiResponseListApiUserBase>>;
+  public findCompanyUserCandidateByMap(
+    map: FindCompanyUserCandidate.PartialParamMap,
+    observe?: 'events',
+    reportProgress?: boolean): Observable<HttpEvent<ApiResponseListApiUserBase>>;
+  public findCompanyUserCandidateByMap(
+    map: FindCompanyUserCandidate.PartialParamMap,
+    observe: any = 'body',
+    reportProgress: boolean = false): Observable<any> {
+    return this.findCompanyUserCandidate(
+      map.id,
+      map.email,
+      observe,
+      reportProgress
+    );
+  }
+
+
+    /**
+     * Find an active user by exact email for company membership administration
+     *
+     * @param id
+     * @param email
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public findCompanyUserCandidate(id: number, email: string, observe?: 'body', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<ApiResponseListApiUserBase>;
+    public findCompanyUserCandidate(id: number, email: string, observe?: 'response', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<HttpResponse<ApiResponseListApiUserBase>>;
+    public findCompanyUserCandidate(id: number, email: string, observe?: 'events', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<HttpEvent<ApiResponseListApiUserBase>>;
+    public findCompanyUserCandidate(id: number, email: string, observe: any = 'body', reportProgress: boolean = false, additionalHeaders?: Array<Array<string>>): Observable<any> {
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling findCompanyUserCandidate.');
+        }
+        if (email === null || email === undefined) {
+            throw new Error('Required parameter email was null or undefined when calling findCompanyUserCandidate.');
+        }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (email !== undefined && email !== null) {
+            queryParameters = queryParameters.set('email', <any>email);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            'application/json'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected !== undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+            if (additionalHeaders) {
+                for(let pair of additionalHeaders) {
+                    headers = headers.set(pair[0], pair[1]);
+                }
+            }
+
+        const handle = this.httpClient.get<ApiResponseListApiUserBase>(`${this.configuration.basePath}/api/company/profile/${encodeURIComponent(String(id))}/user-candidate`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+        if(typeof this.configuration.errorHandler === 'function') {
+          return handle.pipe(catchError(err => this.configuration.errorHandler(err, 'findCompanyUserCandidate')));
         }
         return handle;
     }

@@ -46,6 +46,7 @@ export class CompanyUserRoleComponent extends GenericEditableItemComponent<ApiCo
   codebookRoles = EnumSifrant.fromObject(this.roles);
 
   ngOnInit() {
+    this.userSifrant.companyId = Number(this.route.snapshot.params.id);
     if (this.contentObject && this.contentObject.name) {
       this.userForm.setValue(this.contentObject);
     }
@@ -59,7 +60,7 @@ export class CompanyUserRoleComponent extends GenericEditableItemComponent<ApiCo
     if ($event) {
       const role = this.form.get('companyRole').value;
       const data = { ...$event, companyRole: role };
-      this.form.setValue(data);
+      this.form.patchValue(data);
     }
   }
 
@@ -80,15 +81,12 @@ export class CompanyUserRoleComponent extends GenericEditableItemComponent<ApiCo
       if (this.contentObject && !this.contentObject.name) {
 
         // Adding new user to the company
-        const resAdd = await this.companyController.executeCompanyAction('ADD_USER_TO_COMPANY', {companyId: id, userId: this.form.value.id}).pipe(take(1)).toPromise();
+        const resAdd = await this.companyController.executeCompanyAction('ADD_USER_TO_COMPANY',
+          {companyId: id, userId: this.form.value.id, companyUserRole: this.form.value.companyRole}).pipe(take(1)).toPromise();
         if (resAdd.status === 'OK') {
-          const resSet = await this.companyController.executeCompanyAction('SET_USER_COMPANY_ROLE',
-            {companyId: id, userId: this.form.value.id, companyUserRole: this.form.value.companyRole}).pipe(take(1)).toPromise();
-          if (resSet.status === 'OK') {
-            this.submitted = false;
-            this.save();
-            this.reloadPageIfLoggedInUser(this.form.value.id);
-          }
+          this.submitted = false;
+          this.save();
+          this.reloadPageIfLoggedInUser(this.form.value.id);
         }
       } else {
         const res = await this.companyController.executeCompanyAction('SET_USER_COMPANY_ROLE',
