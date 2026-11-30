@@ -39,7 +39,7 @@
                   <td [attr.data-label]="sortOptions[6].name"><span>{{ formatDate(payment.formalCreationTime) }}</span></td>
                 }
                 @if (!sortOptions[7].hide) {
-                  <td [attr.data-label]="sortOptions[7].name"><span>{{ payment.preferredWayOfPayment | formatWayOfPayment }}</span></td>
+                  <td [attr.data-label]="sortOptions[7].name"><span>{{ payment.paymentType | formatWayOfPayment }}</span></td>
                 }
                 <td [attr.data-label]="sortOptions[8].name">
                   <span>

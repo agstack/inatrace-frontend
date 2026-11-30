@@ -21,6 +21,13 @@ This is where processing actions are recorded, e.g., roasting green coffee beans
 
 On this tab payments to farmers and collectors are recorded.
 
+The payment list displays and filters the recorded payment type. A missing type is
+shown as `-`; it is not inferred from the delivery's preferred payment method.
+Filtering by payment type requires a backend that supports the `paymentType` filter.
+The Excel export still uses the delivery payment preference and does not apply the
+list filters, so its value can differ from the list. Bulk-payment creation currently
+records bank transfer for its individual payments; the list shows that recorded type.
+
 ![Company_payments](images/inatrace_company_payments.png)
 
 ## Farmers and collectors

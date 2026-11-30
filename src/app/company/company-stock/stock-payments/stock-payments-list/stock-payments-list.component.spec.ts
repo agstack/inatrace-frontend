@@ -68,6 +68,29 @@ describe('StockPaymentsListComponent', () => {
     return links.filter(link => link.textContent.trim() === 'Confirm');
   }
 
+  it('renders the recorded payment type rather than the delivery preference', () => {
+    const rows = [
+      payment({ id: 1, paymentType: 'OFFSETTING' as any, preferredWayOfPayment: 'CASH' as any }),
+      payment({ id: 2, paymentType: 'CASH' as any }),
+      payment({ id: 3, paymentType: 'BANK_TRANSFER' as any }),
+      payment({ id: 4, paymentType: null, preferredWayOfPayment: 'CASH' as any })
+    ];
+    api.listPaymentsByCompanyByMap.and.returnValue(of(response(rows)) as any);
+    fixture = TestBed.createComponent(StockPaymentsListComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+    const cells = Array.from(fixture.nativeElement.querySelectorAll('td[data-label="Way of payment"]')) as HTMLElement[];
+    expect(cells.map(cell => cell.textContent.trim())).toEqual(['Offsetting', 'Cash', 'Bank transfer', '-']);
+  });
+
+  it('sends the selected payment type instead of the delivery preference', () => {
+    create();
+    component.wayOfPaymentPing$.next('OFFSETTING');
+    const params = api.listPaymentsByCompanyByMap.calls.mostRecent().args[0] as any;
+    expect(params.paymentType).toBe('OFFSETTING');
+    expect(params.preferredWayOfPayment).toBeUndefined();
+  });
+
   it('offers Confirm for an unconfirmed payment on an editable list', () => {
     create();
     expect(confirmLinks().length).toBe(1);
