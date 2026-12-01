@@ -15,6 +15,11 @@ import { ModeEnum } from '../stock-payments-form/stock-payments-form.component';
 import PaymentStatusEnum = ApiPayment.PaymentStatusEnum;
 import { ApiPaginatedListApiPayment } from '../../../../../api/model/apiPaginatedListApiPayment';
 
+type PaymentCurrencyTotal = {
+  currency: string | null;
+  total: number;
+};
+
 @Component({
     selector: 'app-stock-payments-list',
     templateUrl: './stock-payments-list.component.html',
@@ -29,9 +34,6 @@ export class StockPaymentsListComponent implements OnInit, OnDestroy {
 
   @Input()
   companyId: number;
-
-  @Input()
-  currency: string;
 
   @Input()
   selectedPayments: ApiPayment[];
@@ -75,7 +77,7 @@ export class StockPaymentsListComponent implements OnInit, OnDestroy {
   page = 0;
   pageSize = 10;
 
-  aggregatedTotalPaid = 0;
+  aggregatedTotals: PaymentCurrencyTotal[] = [];
   currentData: ApiPayment[];
   sortOptions: SortOption[];
   clearCheckboxesSubscription: Subscription;
@@ -160,7 +162,7 @@ export class StockPaymentsListComponent implements OnInit, OnDestroy {
         }),
         tap((data: ApiPaginatedListApiPayment ) => {
           if (data) {
-            this.aggregatedTotalPaid = this.calculateAggregatedTotalPaid(data.items);
+            this.aggregatedTotals = this.calculateAggregatedTotals(data.items);
           }
         }),
         tap(() => this.globalEventManager.showLoading(false))
@@ -396,6 +398,10 @@ export class StockPaymentsListComponent implements OnInit, OnDestroy {
     return PaymentStatusEnum;
   }
 
+  get unknownCurrencyLabel(): string {
+    return $localize`:@@productLabelPayments.aggregated.unknownCurrency:Unknown currency`;
+  }
+
   onPageChange(event) {
     this.paging$.next(event);
   }
@@ -404,10 +410,27 @@ export class StockPaymentsListComponent implements OnInit, OnDestroy {
     this.reloadPingList$.next(true);
   }
   
-  calculateAggregatedTotalPaid(items: ApiPayment[]): number {
-    return items.reduce((acc: number, item: ApiPayment) => {
-      return item.amount + acc;
-    }, 0);
+  calculateAggregatedTotals(items: ApiPayment[]): PaymentCurrencyTotal[] {
+    const totals = new Map<string, PaymentCurrencyTotal>();
+
+    for (const item of items ?? []) {
+      if (item.amount === null || item.amount === undefined) continue;
+
+      const amount = Number(item.amount);
+      if (!Number.isFinite(amount)) continue;
+
+      const currency = item.currency?.trim() || null;
+      const key = currency ?? '';
+      const current = totals.get(key);
+
+      if (current) {
+        current.total += amount;
+      } else {
+        totals.set(key, { currency, total: amount });
+      }
+    }
+
+    return Array.from(totals.values());
   }
 
 }
