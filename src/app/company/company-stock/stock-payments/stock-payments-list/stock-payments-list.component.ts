@@ -118,7 +118,7 @@ export class StockPaymentsListComponent implements OnInit, OnDestroy {
             offset: (page - 1) * this.pageSize,
             limit: this.pageSize,
             ...sorting,
-            preferredWayOfPayment: wayOfPayment,
+            paymentType: wayOfPayment || undefined,
             productionDateStart: deliveryDates.from ? deliveryDates.from : null,
             productionDateEnd: deliveryDates.to ? deliveryDates.to : null,
             query: query ? query : null,
@@ -215,7 +215,7 @@ export class StockPaymentsListComponent implements OnInit, OnDestroy {
         hide: false
       },
       {
-        key: 'preferredWayOfPayment',
+        key: 'paymentType',
         name: $localize`:@@productLabelPayments.sortOptions.wayOfPayment.name:Way of payment`,
         inactive: true,
         hide: false
