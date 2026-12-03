@@ -68,6 +68,20 @@ describe('StockPaymentsListComponent', () => {
     return links.filter(link => link.textContent.trim() === 'Confirm');
   }
 
+  async function renderWith(rows: ApiPayment[]): Promise<void> {
+    api.listPaymentsByCompanyByMap.and.returnValue(of(response(rows)) as any);
+    fixture = TestBed.createComponent(StockPaymentsListComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+  }
+
+  function totalRows(): string[] {
+    return Array.from(fixture.nativeElement.querySelectorAll('.aggregated-orders-table tbody tr'))
+      .map((row: any) => row.textContent.replace(/\s+/g, ' ').trim());
+  }
+
   it('renders the recorded payment type rather than the delivery preference', () => {
     const rows = [
       payment({ id: 1, paymentType: 'OFFSETTING' as any, preferredWayOfPayment: 'CASH' as any }),
@@ -166,5 +180,80 @@ describe('StockPaymentsListComponent', () => {
     await Promise.all([component.confirmPayment(row), component.confirmPayment(row)]);
 
     expect(api.createOrUpdatePayment).toHaveBeenCalledTimes(1);
+  });
+
+  it('groups the page total by payment currency instead of adding currencies together', async () => {
+    await renderWith([
+      payment({ id: 1, amount: 100, currency: 'EUR' }),
+      payment({ id: 2, amount: 30, currency: 'USD' })
+    ]);
+
+    expect(component.aggregatedTotals).toEqual([
+      { currency: 'EUR', total: 100 },
+      { currency: 'USD', total: 30 }
+    ]);
+    expect(totalRows()).toEqual(['100 EUR', '30 USD']);
+  });
+
+  it('adds amounts that share a currency', async () => {
+    await renderWith([
+      payment({ id: 1, amount: 100, currency: 'EUR' }),
+      payment({ id: 2, amount: 50, currency: 'EUR' })
+    ]);
+
+    expect(component.aggregatedTotals).toEqual([{ currency: 'EUR', total: 150 }]);
+    expect(totalRows()).toEqual(['150 EUR']);
+  });
+
+  it('keeps a payment without a currency in its own group', async () => {
+    await renderWith([
+      payment({ id: 1, amount: 20, currency: null as any }),
+      payment({ id: 2, amount: 10, currency: 'EUR' })
+    ]);
+
+    expect(component.aggregatedTotals).toEqual([
+      { currency: null, total: 20 },
+      { currency: 'EUR', total: 10 }
+    ]);
+    expect(totalRows().length).toBe(2);
+    expect(totalRows()[0]).toContain('20');
+    expect(totalRows()[0]).toContain(component.unknownCurrencyLabel);
+  });
+
+  it('ignores missing or invalid amounts in the total', async () => {
+    await renderWith([
+      payment({ id: 1, amount: null as any, currency: 'EUR' }),
+      payment({ id: 2, amount: NaN, currency: 'USD' }),
+      payment({ id: 3, amount: 10, currency: 'EUR' })
+    ]);
+
+    expect(component.aggregatedTotals).toEqual([{ currency: 'EUR', total: 10 }]);
+  });
+
+  it('hides the total section when the page has no payments', async () => {
+    await renderWith([]);
+
+    expect(component.aggregatedTotals).toEqual([]);
+    expect(fixture.nativeElement.querySelector('.aggregated-orders-table')).toBeNull();
+  });
+
+  it('recalculates the total from the items of the selected page', async () => {
+    api.listPaymentsByCompanyByMap.and.returnValues(
+      of(response([payment({ id: 1, amount: 10, currency: 'EUR' })])) as any,
+      of(response([payment({ id: 2, amount: 20, currency: 'USD' })])) as any
+    );
+    fixture = TestBed.createComponent(StockPaymentsListComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(component.aggregatedTotals).toEqual([{ currency: 'EUR', total: 10 }]);
+
+    component.onPageChange(2);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(component.aggregatedTotals).toEqual([{ currency: 'USD', total: 20 }]);
+    expect(totalRows()).toEqual(['20 USD']);
   });
 });

@@ -90,19 +90,23 @@
       [rotate]="true">
     </ngb-pagination>
   </div>
-  <h4 class="text-color-primary" i18n="@@productLabelPurchaseOrder.aggregated.title">Summed up quantities</h4>
-  <div class="aggregated-orders">
-    <table class="aggregated-orders-table">
-      <thead>
-        <tr>
-          <th i18n="@@productLabelPurchaseOrder.aggregated.totalAmountPaid">Total amount paid</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>{{aggregatedTotalPaid | number : '1.0-2' }} {{ currency }}</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+  @if (aggregatedTotals.length > 0) {
+    <h4 class="text-color-primary" i18n="@@productLabelPayments.aggregated.title">Payment totals</h4>
+    <div class="aggregated-orders">
+      <table class="aggregated-orders-table">
+        <thead>
+          <tr>
+            <th i18n="@@productLabelPayments.aggregated.pageTotal">Total on this page</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (total of aggregatedTotals; track total.currency) {
+            <tr>
+              <td>{{ total.total | number : '1.0-2' }} {{ total.currency ?? unknownCurrencyLabel }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
 }
