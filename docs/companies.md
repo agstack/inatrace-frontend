@@ -23,6 +23,13 @@ Shows deliveries of semi-products from farmers and collectors. By selecting a fa
 
 This is where processing actions are recorded, e.g., roasting green coffee beans to make roasted coffee beans. Input and output items and quantity are defined and processing evidence can be added.
 
+A company administrator can reorder the facility cards so the screen follows the
+company's workflow. The order is shared by the company's users and survives a
+reload. Companies that never configured an order keep the default facility-type
+and name order; facilities added later appear at the end. Reordering requires a
+backend that provides the facility-order endpoint; against an older backend the
+cards keep the default order and the reorder action is rejected.
+
 ![Company_processing](images/inatrace_company_processing_action.png)
 ![Company_processing](images/inatrace_company_processing_action_quantities.png)
 
