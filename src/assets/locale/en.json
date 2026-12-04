@@ -258,6 +258,7 @@
     "generateQrCodeModal.field.finalProductLabel.placeholder": "Select final product label",
     "generateQrCodeModal.message.noLabelSelected": "Please select a final product label to view the QR code.",
     "companyUserRole.label.user": "User",
+    "companyUserRole.exactEmailHint": "Company administrators: enter the complete email address of an active user.",
     "companyUserRole.label.role": "Company role",
     "companyUserRole.textinput.user.error": "User is required",
     "companyUserRole.textinput.role.error": "Role is required",

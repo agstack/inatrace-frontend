@@ -2503,6 +2503,7 @@
     "productLabelPurchaseOrder.tableCol.approveRejectOrder": "Annehmen / ablehnen",
     "productLabelStock.tab.notAuth": "Nicht autorisiert den Inhalt zu sehen.",
     "companyUserRole.label.user": "Benutzer",
+    "companyUserRole.exactEmailHint": "Unternehmensadministratoren: Geben Sie die vollständige E-Mail-Adresse eines aktiven Benutzers ein.",
     "companyUserRole.label.role": "Unternehmensrolle",
     "companyUserRole.textinput.user.error": "Benutzer wird benötigt",
     "companyUserRole.textinput.role.error": "Rolle wird benötigt",

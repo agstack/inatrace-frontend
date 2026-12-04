@@ -22,7 +22,7 @@
                   label="Users with company roles"
                   [listEditorManager]="companyUserListManager"
                   addText="Add new"
-                  [canAdd]="isAdmin"
+                  [canAdd]="isAdmin || isCompanyAdmin"
                   i18n-label="@@companyDetail.list-editor.cooperatives.label"
                   i18n-addText="@@companyDetail.list-editor.cooperatives.addText"
                   [invalid]="submitted && companyUsersFormArray?.invalid">
@@ -35,7 +35,7 @@
                           [isOpen]="companyUserListManager.isOpen(i)"
                           [listEditorManager]="this.companyUserListManager"
                           [listEditorManagerPosition]="i"
-                          [readonly]="!isAdmin"
+                          [readonly]="!isAdmin && !!item.value?.id"
                           [disableDelete]="!isAdmin">
                         </app-company-user-role>
                       </div>

@@ -22,6 +22,9 @@
     @if (this.form) {
       <subform-layout>
         <subform-form>
+          @if (!readonly) {
+            <p i18n="@@companyUserRole.exactEmailHint">Company administrators: enter the complete email address of an active user.</p>
+          }
           <single-choice
             label="User"
             i18n-label="@@companyUserRole.label.user"

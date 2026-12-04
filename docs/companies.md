@@ -4,6 +4,15 @@ The day-to-day record of a cooperative: what came in from farmers, what was done
 
 The currently active company is displayed when opening the company tab. "Deliveries" tab of "My stock" is opened by default.
 
+## Company users
+
+On the company's Users tab, a company administrator can add an existing active
+account by entering its complete email address and choosing a company role.
+The account is associated immediately; this flow does not send an invitation.
+The exact-email lookup requires a backend that provides the company user-candidate
+endpoint. Editing or removing existing members remains available to system and
+regional administrators according to their existing permissions.
+
 ## Deliveries
 
 Shows deliveries of semi-products from farmers and collectors. By selecting a facility, new deliveries can be recorded by clicking "Add delivery" or "Add bulk delivery".
