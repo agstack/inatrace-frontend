@@ -24,19 +24,19 @@ import { ApiValidationErrorDetails } from './apiValidationErrorDetails';
 
 
 export interface ApiPaginatedResponseApiProductListResponse { 
-    /**
-     * Response status. OK for successful reponses.
-     */
-    status: ApiPaginatedResponseApiProductListResponse.StatusEnum;
-    /**
-     * Simple message to explain client developers the reason for error.
-     */
-    errorMessage?: string;
     data?: ApiPaginatedListApiProductListResponse;
     /**
      * Optional details for unexpected error responses.
      */
     errorDetails?: string;
+    /**
+     * Simple message to explain client developers the reason for error.
+     */
+    errorMessage?: string;
+    /**
+     * Response status. OK for successful reponses.
+     */
+    status: ApiPaginatedResponseApiProductListResponse.StatusEnum;
     validationErrorDetails?: ApiValidationErrorDetails;
 }
 
@@ -48,19 +48,19 @@ export namespace ApiPaginatedResponseApiProductListResponse {
      * All properties of ApiPaginatedResponseApiProductListResponse.
      */
     export enum Properties {
-        /**
-         * Response status. OK for successful reponses.
-         */
-        status = 'status',
-        /**
-         * Simple message to explain client developers the reason for error.
-         */
-        errorMessage = 'errorMessage',
         data = 'data',
         /**
          * Optional details for unexpected error responses.
          */
         errorDetails = 'errorDetails',
+        /**
+         * Simple message to explain client developers the reason for error.
+         */
+        errorMessage = 'errorMessage',
+        /**
+         * Response status. OK for successful reponses.
+         */
+        status = 'status',
         validationErrorDetails = 'validationErrorDetails'
     }
 
@@ -72,6 +72,8 @@ export namespace ApiPaginatedResponseApiProductListResponse {
         ERROR = 'ERROR',
         REQUESTBODYERROR = 'REQUEST_BODY_ERROR',
         VALIDATIONERROR = 'VALIDATION_ERROR',
+        PRODUCTASSOCIATIONREQUIRED = 'PRODUCT_ASSOCIATION_REQUIRED',
+        CONFLICT = 'CONFLICT',
         TOOMANYREQUESTS = 'TOO_MANY_REQUESTS',
         UNAUTHORIZED = 'UNAUTHORIZED',
         AUTHERROR = 'AUTH_ERROR',
@@ -88,29 +90,6 @@ export namespace ApiPaginatedResponseApiProductListResponse {
             metadata: formMetadata,
             classname: 'ApiPaginatedResponseApiProductListResponse',
             vars: [
-                {
-                    isReadOnly: false,
-                    isEnum: true,
-                    datatypeWithEnum: 'ApiPaginatedResponseApiProductListResponse.StatusEnum',
-                    required: true,
-                    name: 'status',
-                    classname: 'ApiPaginatedResponseApiProductListResponse',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'errorMessage',
-                    classname: 'ApiPaginatedResponseApiProductListResponse',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
                 {
                     metadata: ApiPaginatedListApiProductListResponse.formMetadata,
                     isReadOnly: false,
@@ -135,6 +114,29 @@ export namespace ApiPaginatedResponseApiProductListResponse {
                     complexType: ''
                 },
                 {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'errorMessage',
+                    classname: 'ApiPaginatedResponseApiProductListResponse',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: true,
+                    datatypeWithEnum: 'ApiPaginatedResponseApiProductListResponse.StatusEnum',
+                    required: true,
+                    name: 'status',
+                    classname: 'ApiPaginatedResponseApiProductListResponse',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
                     metadata: ApiValidationErrorDetails.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
@@ -148,14 +150,14 @@ export namespace ApiPaginatedResponseApiProductListResponse {
                 },
             ],
             validators: {
-                status: [
-                        ['required'],
-                ],
-                errorMessage: [
-                ],
                 data: [
                 ],
                 errorDetails: [
+                ],
+                errorMessage: [
+                ],
+                status: [
+                        ['required'],
                 ],
                 validationErrorDetails: [
                 ],
@@ -166,16 +168,16 @@ export namespace ApiPaginatedResponseApiProductListResponse {
   // export const ApiPaginatedResponseApiProductListResponseValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               status: {
+  //               data: {
+  //                   validators: []
+  //               },
+  //               errorDetails: {
   //                   validators: []
   //               },
   //               errorMessage: {
   //                   validators: []
   //               },
-  //               data: {
-  //                   validators: []
-  //               },
-  //               errorDetails: {
+  //               status: {
   //                   validators: []
   //               },
   //               validationErrorDetails: {

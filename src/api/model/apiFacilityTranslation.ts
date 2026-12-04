@@ -26,13 +26,13 @@
 
 export interface ApiFacilityTranslation { 
     /**
-     * Facility name
-     */
-    name?: string;
-    /**
      * Facility language
      */
     language?: ApiFacilityTranslation.LanguageEnum;
+    /**
+     * Facility name
+     */
+    name?: string;
 }
 
 /**
@@ -44,13 +44,13 @@ export namespace ApiFacilityTranslation {
      */
     export enum Properties {
         /**
-         * Facility name
-         */
-        name = 'name',
-        /**
          * Facility language
          */
-        language = 'language'
+        language = 'language',
+        /**
+         * Facility name
+         */
+        name = 'name'
     }
 
     /**
@@ -71,17 +71,6 @@ export namespace ApiFacilityTranslation {
             vars: [
                 {
                     isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'name',
-                    classname: 'ApiFacilityTranslation',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
                     isEnum: true,
                     datatypeWithEnum: 'ApiFacilityTranslation.LanguageEnum',
                     required: false,
@@ -92,11 +81,22 @@ export namespace ApiFacilityTranslation {
                     isListContainer: false,
                     complexType: ''
                 },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'name',
+                    classname: 'ApiFacilityTranslation',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
             ],
             validators: {
-                name: [
-                ],
                 language: [
+                ],
+                name: [
                 ],
             }
         }
@@ -105,10 +105,10 @@ export namespace ApiFacilityTranslation {
   // export const ApiFacilityTranslationValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               name: {
+  //               language: {
   //                   validators: []
   //               },
-  //               language: {
+  //               name: {
   //                   validators: []
   //               },
   //     }

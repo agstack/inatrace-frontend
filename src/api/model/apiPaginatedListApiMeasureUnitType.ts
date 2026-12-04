@@ -27,21 +27,21 @@ import { ApiMeasureUnitType } from './apiMeasureUnitType';
 
 export interface ApiPaginatedListApiMeasureUnitType { 
     /**
-     * Response items.
-     */
-    items?: Array<ApiMeasureUnitType>;
-    /**
      * Count of all items satisfying 'paginatable' request.
      */
     count?: number;
     /**
-     * Offset got from request
+     * Response items.
      */
-    offset?: number;
+    items?: Array<ApiMeasureUnitType>;
     /**
      * Limit got from request
      */
     limit?: number;
+    /**
+     * Offset got from request
+     */
+    offset?: number;
 }
 
 /**
@@ -53,21 +53,21 @@ export namespace ApiPaginatedListApiMeasureUnitType {
      */
     export enum Properties {
         /**
-         * Response items.
-         */
-        items = 'items',
-        /**
          * Count of all items satisfying 'paginatable' request.
          */
         count = 'count',
         /**
-         * Offset got from request
+         * Response items.
          */
-        offset = 'offset',
+        items = 'items',
         /**
          * Limit got from request
          */
-        limit = 'limit'
+        limit = 'limit',
+        /**
+         * Offset got from request
+         */
+        offset = 'offset'
     }
 
 
@@ -76,6 +76,17 @@ export namespace ApiPaginatedListApiMeasureUnitType {
             metadata: formMetadata,
             classname: 'ApiPaginatedListApiMeasureUnitType',
             vars: [
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'count',
+                    classname: 'ApiPaginatedListApiMeasureUnitType',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
                 {
                     metadata: ApiMeasureUnitType.formMetadata,
                     isReadOnly: false,
@@ -92,7 +103,7 @@ export namespace ApiPaginatedListApiMeasureUnitType {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'count',
+                    name: 'limit',
                     classname: 'ApiPaginatedListApiMeasureUnitType',
                     dataType: 'number',
                     isPrimitiveType: true,
@@ -110,26 +121,15 @@ export namespace ApiPaginatedListApiMeasureUnitType {
                     isListContainer: false,
                     complexType: ''
                 },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'limit',
-                    classname: 'ApiPaginatedListApiMeasureUnitType',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
             ],
             validators: {
-                items: [
-                ],
                 count: [
                 ],
-                offset: [
+                items: [
                 ],
                 limit: [
+                ],
+                offset: [
                 ],
             }
         }
@@ -138,16 +138,16 @@ export namespace ApiPaginatedListApiMeasureUnitType {
   // export const ApiPaginatedListApiMeasureUnitTypeValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               items: {
-  //                   validators: []
-  //               },
   //               count: {
   //                   validators: []
   //               },
-  //               offset: {
+  //               items: {
   //                   validators: []
   //               },
   //               limit: {
+  //                   validators: []
+  //               },
+  //               offset: {
   //                   validators: []
   //               },
   //     }

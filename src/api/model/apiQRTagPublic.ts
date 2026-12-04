@@ -28,42 +28,42 @@ import { ApiHistoryTimeline } from './apiHistoryTimeline';
 
 export interface ApiQRTagPublic { 
     /**
-     * The QR code tag
+     * List of certificates of the participating companies in this Stock order
      */
-    qrTag?: string;
-    /**
-     * The global (product) order of the Stock order
-     */
-    orderId?: string;
-    /**
-     * The Producer name
-     */
-    producerName?: string;
-    /**
-     * Price paid to producer in EUR/kg
-     */
-    priceToProducer?: number;
-    /**
-     * Price paid to farmers in EUR/kg
-     */
-    priceToFarmer?: number;
-    /**
-     * The cupping score entered during one of the processing actions
-     */
-    cuppingScore?: number;
+    certificates?: Array<ApiCertification>;
     /**
      * The cupping flavour entered during one of the processing actions
      */
     cuppingFlavour?: string;
     /**
+     * The cupping score entered during one of the processing actions
+     */
+    cuppingScore?: number;
+    historyTimeline?: ApiHistoryTimeline;
+    /**
+     * The global (product) order of the Stock order
+     */
+    orderId?: string;
+    /**
+     * Price paid to farmers in EUR/kg
+     */
+    priceToFarmer?: number;
+    /**
+     * Price paid to producer in EUR/kg
+     */
+    priceToProducer?: number;
+    /**
+     * The Producer name
+     */
+    producerName?: string;
+    /**
+     * The QR code tag
+     */
+    qrTag?: string;
+    /**
      * The roasting profile entered during one of the processing actions
      */
     roastingProfile?: string;
-    /**
-     * List of certificates of the participating companies in this Stock order
-     */
-    certificates?: Array<ApiCertification>;
-    historyTimeline?: ApiHistoryTimeline;
 }
 
 /**
@@ -75,42 +75,42 @@ export namespace ApiQRTagPublic {
      */
     export enum Properties {
         /**
-         * The QR code tag
+         * List of certificates of the participating companies in this Stock order
          */
-        qrTag = 'qrTag',
-        /**
-         * The global (product) order of the Stock order
-         */
-        orderId = 'orderId',
-        /**
-         * The Producer name
-         */
-        producerName = 'producerName',
-        /**
-         * Price paid to producer in EUR/kg
-         */
-        priceToProducer = 'priceToProducer',
-        /**
-         * Price paid to farmers in EUR/kg
-         */
-        priceToFarmer = 'priceToFarmer',
-        /**
-         * The cupping score entered during one of the processing actions
-         */
-        cuppingScore = 'cuppingScore',
+        certificates = 'certificates',
         /**
          * The cupping flavour entered during one of the processing actions
          */
         cuppingFlavour = 'cuppingFlavour',
         /**
+         * The cupping score entered during one of the processing actions
+         */
+        cuppingScore = 'cuppingScore',
+        historyTimeline = 'historyTimeline',
+        /**
+         * The global (product) order of the Stock order
+         */
+        orderId = 'orderId',
+        /**
+         * Price paid to farmers in EUR/kg
+         */
+        priceToFarmer = 'priceToFarmer',
+        /**
+         * Price paid to producer in EUR/kg
+         */
+        priceToProducer = 'priceToProducer',
+        /**
+         * The Producer name
+         */
+        producerName = 'producerName',
+        /**
+         * The QR code tag
+         */
+        qrTag = 'qrTag',
+        /**
          * The roasting profile entered during one of the processing actions
          */
-        roastingProfile = 'roastingProfile',
-        /**
-         * List of certificates of the participating companies in this Stock order
-         */
-        certificates = 'certificates',
-        historyTimeline = 'historyTimeline'
+        roastingProfile = 'roastingProfile'
     }
 
 
@@ -120,15 +120,50 @@ export namespace ApiQRTagPublic {
             classname: 'ApiQRTagPublic',
             vars: [
                 {
+                    metadata: ApiCertification.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'qrTag',
+                    name: 'certificates',
+                    classname: 'ApiQRTagPublic',
+                    dataType: 'Array&lt;ApiCertification&gt;',
+                    isPrimitiveType: false,
+                    isListContainer: true,
+                    complexType: 'ApiCertification'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'cuppingFlavour',
                     classname: 'ApiQRTagPublic',
                     dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'cuppingScore',
+                    classname: 'ApiQRTagPublic',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    metadata: ApiHistoryTimeline.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'historyTimeline',
+                    classname: 'ApiQRTagPublic',
+                    dataType: 'ApiHistoryTimeline',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiHistoryTimeline'
                 },
                 {
                     isReadOnly: false,
@@ -137,28 +172,6 @@ export namespace ApiQRTagPublic {
                     name: 'orderId',
                     classname: 'ApiQRTagPublic',
                     dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'producerName',
-                    classname: 'ApiQRTagPublic',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'priceToProducer',
-                    classname: 'ApiQRTagPublic',
-                    dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -178,7 +191,7 @@ export namespace ApiQRTagPublic {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'cuppingScore',
+                    name: 'priceToProducer',
                     classname: 'ApiQRTagPublic',
                     dataType: 'number',
                     isPrimitiveType: true,
@@ -189,7 +202,18 @@ export namespace ApiQRTagPublic {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'cuppingFlavour',
+                    name: 'producerName',
+                    classname: 'ApiQRTagPublic',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'qrTag',
                     classname: 'ApiQRTagPublic',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -207,51 +231,27 @@ export namespace ApiQRTagPublic {
                     isListContainer: false,
                     complexType: ''
                 },
-                {
-                    metadata: ApiCertification.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'certificates',
-                    classname: 'ApiQRTagPublic',
-                    dataType: 'Array&lt;ApiCertification&gt;',
-                    isPrimitiveType: false,
-                    isListContainer: true,
-                    complexType: 'ApiCertification'
-                },
-                {
-                    metadata: ApiHistoryTimeline.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'historyTimeline',
-                    classname: 'ApiQRTagPublic',
-                    dataType: 'ApiHistoryTimeline',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiHistoryTimeline'
-                },
             ],
             validators: {
-                qrTag: [
-                ],
-                orderId: [
-                ],
-                producerName: [
-                ],
-                priceToProducer: [
-                ],
-                priceToFarmer: [
-                ],
-                cuppingScore: [
+                certificates: [
                 ],
                 cuppingFlavour: [
                 ],
-                roastingProfile: [
-                ],
-                certificates: [
+                cuppingScore: [
                 ],
                 historyTimeline: [
+                ],
+                orderId: [
+                ],
+                priceToFarmer: [
+                ],
+                priceToProducer: [
+                ],
+                producerName: [
+                ],
+                qrTag: [
+                ],
+                roastingProfile: [
                 ],
             }
         }
@@ -260,34 +260,34 @@ export namespace ApiQRTagPublic {
   // export const ApiQRTagPublicValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               qrTag: {
-  //                   validators: []
-  //               },
-  //               orderId: {
-  //                   validators: []
-  //               },
-  //               producerName: {
-  //                   validators: []
-  //               },
-  //               priceToProducer: {
-  //                   validators: []
-  //               },
-  //               priceToFarmer: {
-  //                   validators: []
-  //               },
-  //               cuppingScore: {
+  //               certificates: {
   //                   validators: []
   //               },
   //               cuppingFlavour: {
   //                   validators: []
   //               },
-  //               roastingProfile: {
-  //                   validators: []
-  //               },
-  //               certificates: {
+  //               cuppingScore: {
   //                   validators: []
   //               },
   //               historyTimeline: {
+  //                   validators: []
+  //               },
+  //               orderId: {
+  //                   validators: []
+  //               },
+  //               priceToFarmer: {
+  //                   validators: []
+  //               },
+  //               priceToProducer: {
+  //                   validators: []
+  //               },
+  //               producerName: {
+  //                   validators: []
+  //               },
+  //               qrTag: {
+  //                   validators: []
+  //               },
+  //               roastingProfile: {
   //                   validators: []
   //               },
   //     }

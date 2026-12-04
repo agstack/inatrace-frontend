@@ -24,6 +24,6 @@ try {
   assert.notStrictEqual(failure.status, 0, 'missing operation must be rejected');
   assert(before.equals(fs.readFileSync(generatedFile)), '--check must not modify generated output');
 } finally {
-  fs.rmdirSync(temporary, { recursive: true });
+  fs.rmSync(temporary, { recursive: true, force: true });
 }
 console.log('Farmer import API contract checks passed.');

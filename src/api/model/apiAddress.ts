@@ -31,50 +31,50 @@ export interface ApiAddress {
      */
     address?: string;
     /**
-     * city
-     */
-    city?: string;
-    /**
-     * state / province / region
-     */
-    state?: string;
-    /**
-     * ZIP / postal code / p.p. box
-     */
-    zip?: string;
-    /**
      * Village cell
      */
     cell?: string;
     /**
-     * Village sector
+     * city
      */
-    sector?: string;
+    city?: string;
+    country?: ApiCountry;
     /**
-     * Village name
+     * Honduras department name
      */
-    village?: string;
-    /**
-     * Other/additional address field
-     */
-    otherAddress?: string;
+    hondurasDepartment?: string;
     /**
      * Honduras farm name
      */
     hondurasFarm?: string;
     /**
-     * Honduras village name
-     */
-    hondurasVillage?: string;
-    /**
      * Honduras municipality name
      */
     hondurasMunicipality?: string;
     /**
-     * Honduras department name
+     * Honduras village name
      */
-    hondurasDepartment?: string;
-    country?: ApiCountry;
+    hondurasVillage?: string;
+    /**
+     * Other/additional address field
+     */
+    otherAddress?: string;
+    /**
+     * Village sector
+     */
+    sector?: string;
+    /**
+     * state / province / region
+     */
+    state?: string;
+    /**
+     * Village name
+     */
+    village?: string;
+    /**
+     * ZIP / postal code / p.p. box
+     */
+    zip?: string;
 }
 
 /**
@@ -90,50 +90,50 @@ export namespace ApiAddress {
          */
         address = 'address',
         /**
-         * city
-         */
-        city = 'city',
-        /**
-         * state / province / region
-         */
-        state = 'state',
-        /**
-         * ZIP / postal code / p.p. box
-         */
-        zip = 'zip',
-        /**
          * Village cell
          */
         cell = 'cell',
         /**
-         * Village sector
+         * city
          */
-        sector = 'sector',
+        city = 'city',
+        country = 'country',
         /**
-         * Village name
+         * Honduras department name
          */
-        village = 'village',
-        /**
-         * Other/additional address field
-         */
-        otherAddress = 'otherAddress',
+        hondurasDepartment = 'hondurasDepartment',
         /**
          * Honduras farm name
          */
         hondurasFarm = 'hondurasFarm',
         /**
-         * Honduras village name
-         */
-        hondurasVillage = 'hondurasVillage',
-        /**
          * Honduras municipality name
          */
         hondurasMunicipality = 'hondurasMunicipality',
         /**
-         * Honduras department name
+         * Honduras village name
          */
-        hondurasDepartment = 'hondurasDepartment',
-        country = 'country'
+        hondurasVillage = 'hondurasVillage',
+        /**
+         * Other/additional address field
+         */
+        otherAddress = 'otherAddress',
+        /**
+         * Village sector
+         */
+        sector = 'sector',
+        /**
+         * state / province / region
+         */
+        state = 'state',
+        /**
+         * Village name
+         */
+        village = 'village',
+        /**
+         * ZIP / postal code / p.p. box
+         */
+        zip = 'zip'
     }
 
 
@@ -157,39 +157,6 @@ export namespace ApiAddress {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'city',
-                    classname: 'ApiAddress',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'state',
-                    classname: 'ApiAddress',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'zip',
-                    classname: 'ApiAddress',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
                     name: 'cell',
                     classname: 'ApiAddress',
                     dataType: 'string',
@@ -201,7 +168,7 @@ export namespace ApiAddress {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'sector',
+                    name: 'city',
                     classname: 'ApiAddress',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -209,21 +176,22 @@ export namespace ApiAddress {
                     complexType: ''
                 },
                 {
+                    metadata: ApiCountry.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'village',
+                    name: 'country',
                     classname: 'ApiAddress',
-                    dataType: 'string',
-                    isPrimitiveType: true,
+                    dataType: 'ApiCountry',
+                    isPrimitiveType: false,
                     isListContainer: false,
-                    complexType: ''
+                    complexType: 'ApiCountry'
                 },
                 {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'otherAddress',
+                    name: 'hondurasDepartment',
                     classname: 'ApiAddress',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -245,17 +213,6 @@ export namespace ApiAddress {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'hondurasVillage',
-                    classname: 'ApiAddress',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
                     name: 'hondurasMunicipality',
                     classname: 'ApiAddress',
                     dataType: 'string',
@@ -267,7 +224,7 @@ export namespace ApiAddress {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'hondurasDepartment',
+                    name: 'hondurasVillage',
                     classname: 'ApiAddress',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -275,16 +232,59 @@ export namespace ApiAddress {
                     complexType: ''
                 },
                 {
-                    metadata: ApiCountry.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'country',
+                    name: 'otherAddress',
                     classname: 'ApiAddress',
-                    dataType: 'ApiCountry',
-                    isPrimitiveType: false,
+                    dataType: 'string',
+                    isPrimitiveType: true,
                     isListContainer: false,
-                    complexType: 'ApiCountry'
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'sector',
+                    classname: 'ApiAddress',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'state',
+                    classname: 'ApiAddress',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'village',
+                    classname: 'ApiAddress',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'zip',
+                    classname: 'ApiAddress',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
                 },
             ],
             validators: {
@@ -292,39 +292,21 @@ export namespace ApiAddress {
                         ['minlength', 0],
                         ['maxlength', 255],
                 ],
-                city: [
-                        ['minlength', 0],
-                        ['maxlength', 255],
-                ],
-                state: [
-                        ['minlength', 0],
-                        ['maxlength', 255],
-                ],
-                zip: [
-                        ['minlength', 0],
-                        ['maxlength', 50],
-                ],
                 cell: [
                         ['minlength', 0],
                         ['maxlength', 255],
                 ],
-                sector: [
+                city: [
                         ['minlength', 0],
                         ['maxlength', 255],
                 ],
-                village: [
+                country: [
+                ],
+                hondurasDepartment: [
                         ['minlength', 0],
                         ['maxlength', 255],
-                ],
-                otherAddress: [
-                        ['minlength', 0],
-                        ['maxlength', 1000],
                 ],
                 hondurasFarm: [
-                        ['minlength', 0],
-                        ['maxlength', 255],
-                ],
-                hondurasVillage: [
                         ['minlength', 0],
                         ['maxlength', 255],
                 ],
@@ -332,11 +314,29 @@ export namespace ApiAddress {
                         ['minlength', 0],
                         ['maxlength', 255],
                 ],
-                hondurasDepartment: [
+                hondurasVillage: [
                         ['minlength', 0],
                         ['maxlength', 255],
                 ],
-                country: [
+                otherAddress: [
+                        ['minlength', 0],
+                        ['maxlength', 1000],
+                ],
+                sector: [
+                        ['minlength', 0],
+                        ['maxlength', 255],
+                ],
+                state: [
+                        ['minlength', 0],
+                        ['maxlength', 255],
+                ],
+                village: [
+                        ['minlength', 0],
+                        ['maxlength', 255],
+                ],
+                zip: [
+                        ['minlength', 0],
+                        ['maxlength', 50],
                 ],
             }
         }
@@ -348,40 +348,40 @@ export namespace ApiAddress {
   //               address: {
   //                   validators: []
   //               },
-  //               city: {
-  //                   validators: []
-  //               },
-  //               state: {
-  //                   validators: []
-  //               },
-  //               zip: {
-  //                   validators: []
-  //               },
   //               cell: {
   //                   validators: []
   //               },
-  //               sector: {
+  //               city: {
   //                   validators: []
   //               },
-  //               village: {
-  //                   validators: []
-  //               },
-  //               otherAddress: {
-  //                   validators: []
-  //               },
-  //               hondurasFarm: {
-  //                   validators: []
-  //               },
-  //               hondurasVillage: {
-  //                   validators: []
-  //               },
-  //               hondurasMunicipality: {
+  //               country: {
   //                   validators: []
   //               },
   //               hondurasDepartment: {
   //                   validators: []
   //               },
-  //               country: {
+  //               hondurasFarm: {
+  //                   validators: []
+  //               },
+  //               hondurasMunicipality: {
+  //                   validators: []
+  //               },
+  //               hondurasVillage: {
+  //                   validators: []
+  //               },
+  //               otherAddress: {
+  //                   validators: []
+  //               },
+  //               sector: {
+  //                   validators: []
+  //               },
+  //               state: {
+  //                   validators: []
+  //               },
+  //               village: {
+  //                   validators: []
+  //               },
+  //               zip: {
   //                   validators: []
   //               },
   //     }

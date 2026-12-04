@@ -26,33 +26,33 @@
 
 export interface ApiUser { 
     /**
+     * Email/username
+     */
+    email?: string;
+    /**
      * Entity id
      */
     id?: number;
     /**
-     * Email/username
+     * language
      */
-    email?: string;
+    language?: ApiUser.LanguageEnum;
     /**
      * Name
      */
     name?: string;
     /**
-     * Surname
+     * User role
      */
-    surname?: string;
+    role?: ApiUser.RoleEnum;
     /**
      * Status
      */
     status?: ApiUser.StatusEnum;
     /**
-     * User role
+     * Surname
      */
-    role?: ApiUser.RoleEnum;
-    /**
-     * language
-     */
-    language?: ApiUser.LanguageEnum;
+    surname?: string;
 }
 
 /**
@@ -64,52 +64,33 @@ export namespace ApiUser {
      */
     export enum Properties {
         /**
+         * Email/username
+         */
+        email = 'email',
+        /**
          * Entity id
          */
         id = 'id',
         /**
-         * Email/username
+         * language
          */
-        email = 'email',
+        language = 'language',
         /**
          * Name
          */
         name = 'name',
         /**
-         * Surname
+         * User role
          */
-        surname = 'surname',
+        role = 'role',
         /**
          * Status
          */
         status = 'status',
         /**
-         * User role
+         * Surname
          */
-        role = 'role',
-        /**
-         * language
-         */
-        language = 'language'
-    }
-
-    /**
-     * All possible values of status.
-     */
-    export enum StatusEnum {
-        UNCONFIRMED = 'UNCONFIRMED',
-        CONFIRMEDEMAIL = 'CONFIRMED_EMAIL',
-        ACTIVE = 'ACTIVE',
-        DEACTIVATED = 'DEACTIVATED'
-    }
-
-    /**
-     * All possible values of role.
-     */
-    export enum RoleEnum {
-        USER = 'USER',
-        SYSTEMADMIN = 'SYSTEM_ADMIN',
-        REGIONALADMIN = 'REGIONAL_ADMIN'
+        surname = 'surname'
     }
 
     /**
@@ -122,23 +103,31 @@ export namespace ApiUser {
         ES = 'ES'
     }
 
+    /**
+     * All possible values of role.
+     */
+    export enum RoleEnum {
+        USER = 'USER',
+        SYSTEMADMIN = 'SYSTEM_ADMIN',
+        REGIONALADMIN = 'REGIONAL_ADMIN'
+    }
+
+    /**
+     * All possible values of status.
+     */
+    export enum StatusEnum {
+        UNCONFIRMED = 'UNCONFIRMED',
+        CONFIRMEDEMAIL = 'CONFIRMED_EMAIL',
+        ACTIVE = 'ACTIVE',
+        DEACTIVATED = 'DEACTIVATED'
+    }
+
 
     export function formMetadata() {
         return  {
             metadata: formMetadata,
             classname: 'ApiUser',
             vars: [
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'id',
-                    classname: 'ApiUser',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
                 {
                     isReadOnly: false,
                     isEnum: false,
@@ -154,7 +143,19 @@ export namespace ApiUser {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'name',
+                    name: 'id',
+                    classname: 'ApiUser',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: true,
+                    datatypeWithEnum: 'ApiUser.LanguageEnum',
+                    required: false,
+                    name: 'language',
                     classname: 'ApiUser',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -165,19 +166,7 @@ export namespace ApiUser {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'surname',
-                    classname: 'ApiUser',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: true,
-                    datatypeWithEnum: 'ApiUser.StatusEnum',
-                    required: false,
-                    name: 'status',
+                    name: 'name',
                     classname: 'ApiUser',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -199,9 +188,20 @@ export namespace ApiUser {
                 {
                     isReadOnly: false,
                     isEnum: true,
-                    datatypeWithEnum: 'ApiUser.LanguageEnum',
+                    datatypeWithEnum: 'ApiUser.StatusEnum',
                     required: false,
-                    name: 'language',
+                    name: 'status',
+                    classname: 'ApiUser',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'surname',
                     classname: 'ApiUser',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -210,19 +210,19 @@ export namespace ApiUser {
                 },
             ],
             validators: {
+                email: [
+                ],
                 id: [
                 ],
-                email: [
+                language: [
                 ],
                 name: [
                 ],
-                surname: [
+                role: [
                 ],
                 status: [
                 ],
-                role: [
-                ],
-                language: [
+                surname: [
                 ],
             }
         }
@@ -231,25 +231,25 @@ export namespace ApiUser {
   // export const ApiUserValidationScheme = {
   //     validators: [],
   //     fields: {
+  //               email: {
+  //                   validators: []
+  //               },
   //               id: {
   //                   validators: []
   //               },
-  //               email: {
+  //               language: {
   //                   validators: []
   //               },
   //               name: {
   //                   validators: []
   //               },
-  //               surname: {
+  //               role: {
   //                   validators: []
   //               },
   //               status: {
   //                   validators: []
   //               },
-  //               role: {
-  //                   validators: []
-  //               },
-  //               language: {
+  //               surname: {
   //                   validators: []
   //               },
   //     }

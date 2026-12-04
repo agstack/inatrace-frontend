@@ -22,7 +22,8 @@
 import { Inject, Injectable, Optional }                      from '@angular/core';
 import { ValidatorFn, Validators } from '@angular/forms';
 
-import { HttpClient, HttpHeaders, HttpParams, HttpResponse, HttpEvent }                           from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams,
+         HttpResponse, HttpEvent }                           from '@angular/common/http';
 import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
 import { Observable }                                        from 'rxjs';
@@ -51,7 +52,7 @@ import { ApiResponseListApiPlot } from '../model/apiResponseListApiPlot';
 import { ApiResponseListApiUserBase } from '../model/apiResponseListApiUserBase';
 import { ApiUserCustomer } from '../model/apiUserCustomer';
 import { ApiUserCustomerImportResponse } from '../model/apiUserCustomerImportResponse';
-import { InlineObject } from '../model/inlineObject';
+import { InlineObject2 } from '../model/inlineObject2';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
@@ -93,6 +94,50 @@ export namespace AddUserCustomer {
               ['required', Validators.required],
       ],
       language: [
+      ],
+    };
+}
+
+/**
+ * Namespace for confirmImportedFarmerPlots.
+ */
+export namespace ConfirmImportedFarmerPlots {
+    /**
+     * Parameter map for confirmImportedFarmerPlots.
+     */
+    export interface PartialParamMap {
+      companyId: number;
+      documentId: number;
+      ApiUserCustomer: ApiUserCustomer;
+      language?: 'EN' | 'DE' | 'RW' | 'ES';
+      koboSelections?: Array<string>;
+    }
+
+    /**
+     * Enumeration of all parameters for confirmImportedFarmerPlots.
+     */
+    export enum Parameters {
+      companyId = 'companyId',
+      documentId = 'documentId',
+      ApiUserCustomer = 'ApiUserCustomer',
+      language = 'language',
+      koboSelections = 'koboSelections'
+    }
+
+    /**
+     * A map of tuples with error name and `ValidatorFn` for each parameter of confirmImportedFarmerPlots
+     * that does not have an own model.
+     */
+    export const ParamValidators: {[K in keyof ConfirmImportedFarmerPlots.PartialParamMap]?: [string, ValidatorFn][]} = {
+      companyId: [
+              ['required', Validators.required],
+      ],
+      documentId: [
+              ['required', Validators.required],
+      ],
+      language: [
+      ],
+      koboSelections: [
       ],
     };
 }
@@ -146,6 +191,50 @@ export namespace CreateCompanyCustomer {
      * that does not have an own model.
      */
     export const ParamValidators: {[K in keyof CreateCompanyCustomer.PartialParamMap]?: [string, ValidatorFn][]} = {
+    };
+}
+
+/**
+ * Namespace for createSeparateImportedFarmer.
+ */
+export namespace CreateSeparateImportedFarmer {
+    /**
+     * Parameter map for createSeparateImportedFarmer.
+     */
+    export interface PartialParamMap {
+      companyId: number;
+      documentId: number;
+      ApiUserCustomer: ApiUserCustomer;
+      language?: 'EN' | 'DE' | 'RW' | 'ES';
+      koboSelections?: Array<string>;
+    }
+
+    /**
+     * Enumeration of all parameters for createSeparateImportedFarmer.
+     */
+    export enum Parameters {
+      companyId = 'companyId',
+      documentId = 'documentId',
+      ApiUserCustomer = 'ApiUserCustomer',
+      language = 'language',
+      koboSelections = 'koboSelections'
+    }
+
+    /**
+     * A map of tuples with error name and `ValidatorFn` for each parameter of createSeparateImportedFarmer
+     * that does not have an own model.
+     */
+    export const ParamValidators: {[K in keyof CreateSeparateImportedFarmer.PartialParamMap]?: [string, ValidatorFn][]} = {
+      companyId: [
+              ['required', Validators.required],
+      ],
+      documentId: [
+              ['required', Validators.required],
+      ],
+      language: [
+      ],
+      koboSelections: [
+      ],
     };
 }
 
@@ -1254,6 +1343,7 @@ export namespace ImportFarmersSpreadsheet {
        */
       documentId: number;
       language?: 'EN' | 'DE' | 'RW' | 'ES';
+      koboSelections?: Array<string>;
     }
 
     /**
@@ -1268,7 +1358,8 @@ export namespace ImportFarmersSpreadsheet {
        * Document ID
        */
       documentId = 'documentId',
-      language = 'language'
+      language = 'language',
+      koboSelections = 'koboSelections'
     }
 
     /**
@@ -1283,6 +1374,8 @@ export namespace ImportFarmersSpreadsheet {
               ['required', Validators.required],
       ],
       language: [
+      ],
+      koboSelections: [
       ],
     };
 }
@@ -1643,7 +1736,7 @@ export namespace UploadUserCustomerGeoData {
        * User customer ID
        */
       id: number;
-      InlineObject?: InlineObject;
+      InlineObject2?: InlineObject2;
     }
 
     /**
@@ -1654,7 +1747,7 @@ export namespace UploadUserCustomerGeoData {
        * User customer ID
        */
       id = 'id',
-      InlineObject = 'InlineObject'
+      InlineObject2 = 'InlineObject2'
     }
 
     /**
@@ -1675,7 +1768,7 @@ export namespace UploadUserCustomerGeoData {
 })
 export class CompanyControllerService {
 
-    protected basePath = 'http://localhost:8080';
+    protected basePath = 'http://localhost';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -1798,6 +1891,119 @@ export class CompanyControllerService {
         );
         if(typeof this.configuration.errorHandler === 'function') {
           return handle.pipe(catchError(err => this.configuration.errorHandler(err, 'addUserCustomer')));
+        }
+        return handle;
+    }
+
+
+  /**
+   * Confirm imported plots for an existing farmer by map.
+   * 
+   * @param map parameters map to set partial amount of parameters easily
+   * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+   * @param reportProgress flag to report request and response progress.
+   */
+  public confirmImportedFarmerPlotsByMap(
+    map: ConfirmImportedFarmerPlots.PartialParamMap,
+    observe?: 'body',
+    reportProgress?: boolean): Observable<ApiDefaultResponse>;
+  public confirmImportedFarmerPlotsByMap(
+    map: ConfirmImportedFarmerPlots.PartialParamMap,
+    observe?: 'response',
+    reportProgress?: boolean): Observable<HttpResponse<ApiDefaultResponse>>;
+  public confirmImportedFarmerPlotsByMap(
+    map: ConfirmImportedFarmerPlots.PartialParamMap,
+    observe?: 'events',
+    reportProgress?: boolean): Observable<HttpEvent<ApiDefaultResponse>>;
+  public confirmImportedFarmerPlotsByMap(
+    map: ConfirmImportedFarmerPlots.PartialParamMap,
+    observe: any = 'body',
+    reportProgress: boolean = false): Observable<any> {
+    return this.confirmImportedFarmerPlots(
+      map.companyId,
+      map.documentId,
+      map.ApiUserCustomer,
+      map.language,
+      map.koboSelections,
+      observe,
+      reportProgress
+    );
+  }
+
+
+    /**
+     * Confirm imported plots for an existing farmer
+     * 
+     * @param companyId 
+     * @param documentId 
+     * @param ApiUserCustomer 
+     * @param language 
+     * @param koboSelections 
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public confirmImportedFarmerPlots(companyId: number, documentId: number, ApiUserCustomer: ApiUserCustomer, language?: 'EN' | 'DE' | 'RW' | 'ES', koboSelections?: Array<string>, observe?: 'body', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<ApiDefaultResponse>;
+    public confirmImportedFarmerPlots(companyId: number, documentId: number, ApiUserCustomer: ApiUserCustomer, language?: 'EN' | 'DE' | 'RW' | 'ES', koboSelections?: Array<string>, observe?: 'response', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<HttpResponse<ApiDefaultResponse>>;
+    public confirmImportedFarmerPlots(companyId: number, documentId: number, ApiUserCustomer: ApiUserCustomer, language?: 'EN' | 'DE' | 'RW' | 'ES', koboSelections?: Array<string>, observe?: 'events', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<HttpEvent<ApiDefaultResponse>>;
+    public confirmImportedFarmerPlots(companyId: number, documentId: number, ApiUserCustomer: ApiUserCustomer, language?: 'EN' | 'DE' | 'RW' | 'ES', koboSelections?: Array<string>, observe: any = 'body', reportProgress: boolean = false, additionalHeaders?: Array<Array<string>>): Observable<any> {
+        if (companyId === null || companyId === undefined) {
+            throw new Error('Required parameter companyId was null or undefined when calling confirmImportedFarmerPlots.');
+        }
+        if (documentId === null || documentId === undefined) {
+            throw new Error('Required parameter documentId was null or undefined when calling confirmImportedFarmerPlots.');
+        }
+        if (ApiUserCustomer === null || ApiUserCustomer === undefined) {
+            throw new Error('Required parameter ApiUserCustomer was null or undefined when calling confirmImportedFarmerPlots.');
+        }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (koboSelections) {
+            koboSelections.forEach((element) => {
+                queryParameters = queryParameters.append('koboSelections', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+        if (language !== undefined && language !== null) {
+            headers = headers.set('language', String(language));
+        }
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            'application/json'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected !== undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected !== undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+            if (additionalHeaders) {
+                for(let pair of additionalHeaders) {
+                    headers = headers.set(pair[0], pair[1]);
+                }
+            }
+
+        const handle = this.httpClient.post<ApiDefaultResponse>(`${this.configuration.basePath}/api/company/userCustomers/import/farmers/${encodeURIComponent(String(companyId))}/${encodeURIComponent(String(documentId))}/confirm-plots`,
+            ApiUserCustomer,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+        if(typeof this.configuration.errorHandler === 'function') {
+          return handle.pipe(catchError(err => this.configuration.errorHandler(err, 'confirmImportedFarmerPlots')));
         }
         return handle;
     }
@@ -1974,6 +2180,119 @@ export class CompanyControllerService {
         );
         if(typeof this.configuration.errorHandler === 'function') {
           return handle.pipe(catchError(err => this.configuration.errorHandler(err, 'createCompanyCustomer')));
+        }
+        return handle;
+    }
+
+
+  /**
+   * Create a separate farmer from an imported duplicate by map.
+   * 
+   * @param map parameters map to set partial amount of parameters easily
+   * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+   * @param reportProgress flag to report request and response progress.
+   */
+  public createSeparateImportedFarmerByMap(
+    map: CreateSeparateImportedFarmer.PartialParamMap,
+    observe?: 'body',
+    reportProgress?: boolean): Observable<ApiDefaultResponse>;
+  public createSeparateImportedFarmerByMap(
+    map: CreateSeparateImportedFarmer.PartialParamMap,
+    observe?: 'response',
+    reportProgress?: boolean): Observable<HttpResponse<ApiDefaultResponse>>;
+  public createSeparateImportedFarmerByMap(
+    map: CreateSeparateImportedFarmer.PartialParamMap,
+    observe?: 'events',
+    reportProgress?: boolean): Observable<HttpEvent<ApiDefaultResponse>>;
+  public createSeparateImportedFarmerByMap(
+    map: CreateSeparateImportedFarmer.PartialParamMap,
+    observe: any = 'body',
+    reportProgress: boolean = false): Observable<any> {
+    return this.createSeparateImportedFarmer(
+      map.companyId,
+      map.documentId,
+      map.ApiUserCustomer,
+      map.language,
+      map.koboSelections,
+      observe,
+      reportProgress
+    );
+  }
+
+
+    /**
+     * Create a separate farmer from an imported duplicate
+     * 
+     * @param companyId 
+     * @param documentId 
+     * @param ApiUserCustomer 
+     * @param language 
+     * @param koboSelections 
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public createSeparateImportedFarmer(companyId: number, documentId: number, ApiUserCustomer: ApiUserCustomer, language?: 'EN' | 'DE' | 'RW' | 'ES', koboSelections?: Array<string>, observe?: 'body', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<ApiDefaultResponse>;
+    public createSeparateImportedFarmer(companyId: number, documentId: number, ApiUserCustomer: ApiUserCustomer, language?: 'EN' | 'DE' | 'RW' | 'ES', koboSelections?: Array<string>, observe?: 'response', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<HttpResponse<ApiDefaultResponse>>;
+    public createSeparateImportedFarmer(companyId: number, documentId: number, ApiUserCustomer: ApiUserCustomer, language?: 'EN' | 'DE' | 'RW' | 'ES', koboSelections?: Array<string>, observe?: 'events', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<HttpEvent<ApiDefaultResponse>>;
+    public createSeparateImportedFarmer(companyId: number, documentId: number, ApiUserCustomer: ApiUserCustomer, language?: 'EN' | 'DE' | 'RW' | 'ES', koboSelections?: Array<string>, observe: any = 'body', reportProgress: boolean = false, additionalHeaders?: Array<Array<string>>): Observable<any> {
+        if (companyId === null || companyId === undefined) {
+            throw new Error('Required parameter companyId was null or undefined when calling createSeparateImportedFarmer.');
+        }
+        if (documentId === null || documentId === undefined) {
+            throw new Error('Required parameter documentId was null or undefined when calling createSeparateImportedFarmer.');
+        }
+        if (ApiUserCustomer === null || ApiUserCustomer === undefined) {
+            throw new Error('Required parameter ApiUserCustomer was null or undefined when calling createSeparateImportedFarmer.');
+        }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (koboSelections) {
+            koboSelections.forEach((element) => {
+                queryParameters = queryParameters.append('koboSelections', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+        if (language !== undefined && language !== null) {
+            headers = headers.set('language', String(language));
+        }
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            'application/json'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected !== undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected !== undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+            if (additionalHeaders) {
+                for(let pair of additionalHeaders) {
+                    headers = headers.set(pair[0], pair[1]);
+                }
+            }
+
+        const handle = this.httpClient.post<ApiDefaultResponse>(`${this.configuration.basePath}/api/company/userCustomers/import/farmers/${encodeURIComponent(String(companyId))}/${encodeURIComponent(String(documentId))}/create-separate`,
+            ApiUserCustomer,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+        if(typeof this.configuration.errorHandler === 'function') {
+          return handle.pipe(catchError(err => this.configuration.errorHandler(err, 'createSeparateImportedFarmer')));
         }
         return handle;
     }
@@ -2507,7 +2826,7 @@ export class CompanyControllerService {
 
   /**
    * Find an active user by exact email for company membership administration by map.
-   *
+   * 
    * @param map parameters map to set partial amount of parameters easily
    * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
    * @param reportProgress flag to report request and response progress.
@@ -2539,9 +2858,9 @@ export class CompanyControllerService {
 
     /**
      * Find an active user by exact email for company membership administration
-     *
-     * @param id
-     * @param email
+     * 
+     * @param id 
+     * @param email 
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
@@ -3886,7 +4205,7 @@ export class CompanyControllerService {
 
 
   /**
-   * Upload .xls or .xlsx spreadsheet of farmers to import into DB by map.
+   * Import farmers from an XLSX spreadsheet document by map.
    * 
    * @param map parameters map to set partial amount of parameters easily
    * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
@@ -3912,6 +4231,7 @@ export class CompanyControllerService {
       map.companyId,
       map.documentId,
       map.language,
+      map.koboSelections,
       observe,
       reportProgress
     );
@@ -3919,23 +4239,31 @@ export class CompanyControllerService {
 
 
     /**
-     * Upload .xls or .xlsx spreadsheet of farmers to import into DB
+     * Import farmers from an XLSX spreadsheet document
      * 
      * @param companyId Company ID
      * @param documentId Document ID
      * @param language 
+     * @param koboSelections 
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public importFarmersSpreadsheet(companyId: number, documentId: number, language?: 'EN' | 'DE' | 'RW' | 'ES', observe?: 'body', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<ApiUserCustomerImportResponse>;
-    public importFarmersSpreadsheet(companyId: number, documentId: number, language?: 'EN' | 'DE' | 'RW' | 'ES', observe?: 'response', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<HttpResponse<ApiUserCustomerImportResponse>>;
-    public importFarmersSpreadsheet(companyId: number, documentId: number, language?: 'EN' | 'DE' | 'RW' | 'ES', observe?: 'events', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<HttpEvent<ApiUserCustomerImportResponse>>;
-    public importFarmersSpreadsheet(companyId: number, documentId: number, language?: 'EN' | 'DE' | 'RW' | 'ES', observe: any = 'body', reportProgress: boolean = false, additionalHeaders?: Array<Array<string>>): Observable<any> {
+    public importFarmersSpreadsheet(companyId: number, documentId: number, language?: 'EN' | 'DE' | 'RW' | 'ES', koboSelections?: Array<string>, observe?: 'body', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<ApiUserCustomerImportResponse>;
+    public importFarmersSpreadsheet(companyId: number, documentId: number, language?: 'EN' | 'DE' | 'RW' | 'ES', koboSelections?: Array<string>, observe?: 'response', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<HttpResponse<ApiUserCustomerImportResponse>>;
+    public importFarmersSpreadsheet(companyId: number, documentId: number, language?: 'EN' | 'DE' | 'RW' | 'ES', koboSelections?: Array<string>, observe?: 'events', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<HttpEvent<ApiUserCustomerImportResponse>>;
+    public importFarmersSpreadsheet(companyId: number, documentId: number, language?: 'EN' | 'DE' | 'RW' | 'ES', koboSelections?: Array<string>, observe: any = 'body', reportProgress: boolean = false, additionalHeaders?: Array<Array<string>>): Observable<any> {
         if (companyId === null || companyId === undefined) {
             throw new Error('Required parameter companyId was null or undefined when calling importFarmersSpreadsheet.');
         }
         if (documentId === null || documentId === undefined) {
             throw new Error('Required parameter documentId was null or undefined when calling importFarmersSpreadsheet.');
+        }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (koboSelections) {
+            koboSelections.forEach((element) => {
+                queryParameters = queryParameters.append('koboSelections', <any>element);
+            })
         }
 
         let headers = this.defaultHeaders;
@@ -3965,6 +4293,7 @@ export class CompanyControllerService {
         const handle = this.httpClient.post<ApiUserCustomerImportResponse>(`${this.configuration.basePath}/api/company/userCustomers/import/farmers/${encodeURIComponent(String(companyId))}/${encodeURIComponent(String(documentId))}`,
             null,
             {
+                params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,
@@ -4605,7 +4934,7 @@ export class CompanyControllerService {
     reportProgress: boolean = false): Observable<any> {
     return this.uploadUserCustomerGeoData(
       map.id,
-      map.InlineObject,
+      map.InlineObject2,
       observe,
       reportProgress
     );
@@ -4616,14 +4945,14 @@ export class CompanyControllerService {
      * Upload Geo-data for the user customer with the provided ID
      * 
      * @param id User customer ID
-     * @param InlineObject 
+     * @param InlineObject2 
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public uploadUserCustomerGeoData(id: number, InlineObject?: InlineObject, observe?: 'body', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<ApiDefaultResponse>;
-    public uploadUserCustomerGeoData(id: number, InlineObject?: InlineObject, observe?: 'response', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<HttpResponse<ApiDefaultResponse>>;
-    public uploadUserCustomerGeoData(id: number, InlineObject?: InlineObject, observe?: 'events', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<HttpEvent<ApiDefaultResponse>>;
-    public uploadUserCustomerGeoData(id: number, InlineObject?: InlineObject, observe: any = 'body', reportProgress: boolean = false, additionalHeaders?: Array<Array<string>>): Observable<any> {
+    public uploadUserCustomerGeoData(id: number, InlineObject2?: InlineObject2, observe?: 'body', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<ApiDefaultResponse>;
+    public uploadUserCustomerGeoData(id: number, InlineObject2?: InlineObject2, observe?: 'response', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<HttpResponse<ApiDefaultResponse>>;
+    public uploadUserCustomerGeoData(id: number, InlineObject2?: InlineObject2, observe?: 'events', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<HttpEvent<ApiDefaultResponse>>;
+    public uploadUserCustomerGeoData(id: number, InlineObject2?: InlineObject2, observe: any = 'body', reportProgress: boolean = false, additionalHeaders?: Array<Array<string>>): Observable<any> {
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling uploadUserCustomerGeoData.');
         }
@@ -4655,7 +4984,7 @@ export class CompanyControllerService {
             }
 
         const handle = this.httpClient.post<ApiDefaultResponse>(`${this.configuration.basePath}/api/company/userCustomers/${encodeURIComponent(String(id))}/uploadGeoData`,
-            InlineObject,
+            InlineObject2,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,

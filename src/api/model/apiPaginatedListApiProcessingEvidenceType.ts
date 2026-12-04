@@ -27,21 +27,21 @@ import { ApiProcessingEvidenceType } from './apiProcessingEvidenceType';
 
 export interface ApiPaginatedListApiProcessingEvidenceType { 
     /**
-     * Response items.
-     */
-    items?: Array<ApiProcessingEvidenceType>;
-    /**
      * Count of all items satisfying 'paginatable' request.
      */
     count?: number;
     /**
-     * Offset got from request
+     * Response items.
      */
-    offset?: number;
+    items?: Array<ApiProcessingEvidenceType>;
     /**
      * Limit got from request
      */
     limit?: number;
+    /**
+     * Offset got from request
+     */
+    offset?: number;
 }
 
 /**
@@ -53,21 +53,21 @@ export namespace ApiPaginatedListApiProcessingEvidenceType {
      */
     export enum Properties {
         /**
-         * Response items.
-         */
-        items = 'items',
-        /**
          * Count of all items satisfying 'paginatable' request.
          */
         count = 'count',
         /**
-         * Offset got from request
+         * Response items.
          */
-        offset = 'offset',
+        items = 'items',
         /**
          * Limit got from request
          */
-        limit = 'limit'
+        limit = 'limit',
+        /**
+         * Offset got from request
+         */
+        offset = 'offset'
     }
 
 
@@ -76,6 +76,17 @@ export namespace ApiPaginatedListApiProcessingEvidenceType {
             metadata: formMetadata,
             classname: 'ApiPaginatedListApiProcessingEvidenceType',
             vars: [
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'count',
+                    classname: 'ApiPaginatedListApiProcessingEvidenceType',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
                 {
                     metadata: ApiProcessingEvidenceType.formMetadata,
                     isReadOnly: false,
@@ -92,7 +103,7 @@ export namespace ApiPaginatedListApiProcessingEvidenceType {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'count',
+                    name: 'limit',
                     classname: 'ApiPaginatedListApiProcessingEvidenceType',
                     dataType: 'number',
                     isPrimitiveType: true,
@@ -110,26 +121,15 @@ export namespace ApiPaginatedListApiProcessingEvidenceType {
                     isListContainer: false,
                     complexType: ''
                 },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'limit',
-                    classname: 'ApiPaginatedListApiProcessingEvidenceType',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
             ],
             validators: {
-                items: [
-                ],
                 count: [
                 ],
-                offset: [
+                items: [
                 ],
                 limit: [
+                ],
+                offset: [
                 ],
             }
         }
@@ -138,16 +138,16 @@ export namespace ApiPaginatedListApiProcessingEvidenceType {
   // export const ApiPaginatedListApiProcessingEvidenceTypeValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               items: {
-  //                   validators: []
-  //               },
   //               count: {
   //                   validators: []
   //               },
-  //               offset: {
+  //               items: {
   //                   validators: []
   //               },
   //               limit: {
+  //                   validators: []
+  //               },
+  //               offset: {
   //                   validators: []
   //               },
   //     }

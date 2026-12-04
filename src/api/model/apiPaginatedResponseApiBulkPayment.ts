@@ -24,19 +24,19 @@ import { ApiValidationErrorDetails } from './apiValidationErrorDetails';
 
 
 export interface ApiPaginatedResponseApiBulkPayment { 
-    /**
-     * Response status. OK for successful reponses.
-     */
-    status: ApiPaginatedResponseApiBulkPayment.StatusEnum;
-    /**
-     * Simple message to explain client developers the reason for error.
-     */
-    errorMessage?: string;
     data?: ApiPaginatedListApiBulkPayment;
     /**
      * Optional details for unexpected error responses.
      */
     errorDetails?: string;
+    /**
+     * Simple message to explain client developers the reason for error.
+     */
+    errorMessage?: string;
+    /**
+     * Response status. OK for successful reponses.
+     */
+    status: ApiPaginatedResponseApiBulkPayment.StatusEnum;
     validationErrorDetails?: ApiValidationErrorDetails;
 }
 
@@ -48,19 +48,19 @@ export namespace ApiPaginatedResponseApiBulkPayment {
      * All properties of ApiPaginatedResponseApiBulkPayment.
      */
     export enum Properties {
-        /**
-         * Response status. OK for successful reponses.
-         */
-        status = 'status',
-        /**
-         * Simple message to explain client developers the reason for error.
-         */
-        errorMessage = 'errorMessage',
         data = 'data',
         /**
          * Optional details for unexpected error responses.
          */
         errorDetails = 'errorDetails',
+        /**
+         * Simple message to explain client developers the reason for error.
+         */
+        errorMessage = 'errorMessage',
+        /**
+         * Response status. OK for successful reponses.
+         */
+        status = 'status',
         validationErrorDetails = 'validationErrorDetails'
     }
 
@@ -72,6 +72,8 @@ export namespace ApiPaginatedResponseApiBulkPayment {
         ERROR = 'ERROR',
         REQUESTBODYERROR = 'REQUEST_BODY_ERROR',
         VALIDATIONERROR = 'VALIDATION_ERROR',
+        PRODUCTASSOCIATIONREQUIRED = 'PRODUCT_ASSOCIATION_REQUIRED',
+        CONFLICT = 'CONFLICT',
         TOOMANYREQUESTS = 'TOO_MANY_REQUESTS',
         UNAUTHORIZED = 'UNAUTHORIZED',
         AUTHERROR = 'AUTH_ERROR',
@@ -88,29 +90,6 @@ export namespace ApiPaginatedResponseApiBulkPayment {
             metadata: formMetadata,
             classname: 'ApiPaginatedResponseApiBulkPayment',
             vars: [
-                {
-                    isReadOnly: false,
-                    isEnum: true,
-                    datatypeWithEnum: 'ApiPaginatedResponseApiBulkPayment.StatusEnum',
-                    required: true,
-                    name: 'status',
-                    classname: 'ApiPaginatedResponseApiBulkPayment',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'errorMessage',
-                    classname: 'ApiPaginatedResponseApiBulkPayment',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
                 {
                     metadata: ApiPaginatedListApiBulkPayment.formMetadata,
                     isReadOnly: false,
@@ -135,6 +114,29 @@ export namespace ApiPaginatedResponseApiBulkPayment {
                     complexType: ''
                 },
                 {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'errorMessage',
+                    classname: 'ApiPaginatedResponseApiBulkPayment',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: true,
+                    datatypeWithEnum: 'ApiPaginatedResponseApiBulkPayment.StatusEnum',
+                    required: true,
+                    name: 'status',
+                    classname: 'ApiPaginatedResponseApiBulkPayment',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
                     metadata: ApiValidationErrorDetails.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
@@ -148,14 +150,14 @@ export namespace ApiPaginatedResponseApiBulkPayment {
                 },
             ],
             validators: {
-                status: [
-                        ['required'],
-                ],
-                errorMessage: [
-                ],
                 data: [
                 ],
                 errorDetails: [
+                ],
+                errorMessage: [
+                ],
+                status: [
+                        ['required'],
                 ],
                 validationErrorDetails: [
                 ],
@@ -166,16 +168,16 @@ export namespace ApiPaginatedResponseApiBulkPayment {
   // export const ApiPaginatedResponseApiBulkPaymentValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               status: {
+  //               data: {
+  //                   validators: []
+  //               },
+  //               errorDetails: {
   //                   validators: []
   //               },
   //               errorMessage: {
   //                   validators: []
   //               },
-  //               data: {
-  //                   validators: []
-  //               },
-  //               errorDetails: {
+  //               status: {
   //                   validators: []
   //               },
   //               validationErrorDetails: {

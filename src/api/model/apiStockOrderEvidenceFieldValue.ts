@@ -26,9 +26,13 @@
 
 export interface ApiStockOrderEvidenceFieldValue { 
     /**
-     * Entity id
+     * Value holder of type Boolean
      */
-    id?: number;
+    booleanValue?: boolean;
+    /**
+     * Value holder of type Date
+     */
+    dateValue?: Date;
     /**
      * The id of the Processing evidence field from the codebook
      */
@@ -42,21 +46,17 @@ export interface ApiStockOrderEvidenceFieldValue {
      */
     evidenceFieldType?: ApiStockOrderEvidenceFieldValue.EvidenceFieldTypeEnum;
     /**
-     * Value holder of type String
+     * Entity id
      */
-    stringValue?: string;
+    id?: number;
     /**
      * Value holder of type Number
      */
     numericValue?: number;
     /**
-     * Value holder of type Boolean
+     * Value holder of type String
      */
-    booleanValue?: boolean;
-    /**
-     * Value holder of type Date
-     */
-    dateValue?: Date;
+    stringValue?: string;
 }
 
 /**
@@ -68,9 +68,13 @@ export namespace ApiStockOrderEvidenceFieldValue {
      */
     export enum Properties {
         /**
-         * Entity id
+         * Value holder of type Boolean
          */
-        id = 'id',
+        booleanValue = 'booleanValue',
+        /**
+         * Value holder of type Date
+         */
+        dateValue = 'dateValue',
         /**
          * The id of the Processing evidence field from the codebook
          */
@@ -84,21 +88,17 @@ export namespace ApiStockOrderEvidenceFieldValue {
          */
         evidenceFieldType = 'evidenceFieldType',
         /**
-         * Value holder of type String
+         * Entity id
          */
-        stringValue = 'stringValue',
+        id = 'id',
         /**
          * Value holder of type Number
          */
         numericValue = 'numericValue',
         /**
-         * Value holder of type Boolean
+         * Value holder of type String
          */
-        booleanValue = 'booleanValue',
-        /**
-         * Value holder of type Date
-         */
-        dateValue = 'dateValue'
+        stringValue = 'stringValue'
     }
 
     /**
@@ -126,9 +126,20 @@ export namespace ApiStockOrderEvidenceFieldValue {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'id',
+                    name: 'booleanValue',
                     classname: 'ApiStockOrderEvidenceFieldValue',
-                    dataType: 'number',
+                    dataType: 'boolean',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'dateValue',
+                    classname: 'ApiStockOrderEvidenceFieldValue',
+                    dataType: 'Date',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -171,9 +182,9 @@ export namespace ApiStockOrderEvidenceFieldValue {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'stringValue',
+                    name: 'id',
                     classname: 'ApiStockOrderEvidenceFieldValue',
-                    dataType: 'string',
+                    dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -193,27 +204,18 @@ export namespace ApiStockOrderEvidenceFieldValue {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'booleanValue',
+                    name: 'stringValue',
                     classname: 'ApiStockOrderEvidenceFieldValue',
-                    dataType: 'boolean',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'dateValue',
-                    classname: 'ApiStockOrderEvidenceFieldValue',
-                    dataType: 'Date',
+                    dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
                 },
             ],
             validators: {
-                id: [
+                booleanValue: [
+                ],
+                dateValue: [
                 ],
                 evidenceFieldId: [
                 ],
@@ -221,13 +223,11 @@ export namespace ApiStockOrderEvidenceFieldValue {
                 ],
                 evidenceFieldType: [
                 ],
-                stringValue: [
+                id: [
                 ],
                 numericValue: [
                 ],
-                booleanValue: [
-                ],
-                dateValue: [
+                stringValue: [
                 ],
             }
         }
@@ -236,7 +236,10 @@ export namespace ApiStockOrderEvidenceFieldValue {
   // export const ApiStockOrderEvidenceFieldValueValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
+  //               booleanValue: {
+  //                   validators: []
+  //               },
+  //               dateValue: {
   //                   validators: []
   //               },
   //               evidenceFieldId: {
@@ -248,16 +251,13 @@ export namespace ApiStockOrderEvidenceFieldValue {
   //               evidenceFieldType: {
   //                   validators: []
   //               },
-  //               stringValue: {
+  //               id: {
   //                   validators: []
   //               },
   //               numericValue: {
   //                   validators: []
   //               },
-  //               booleanValue: {
-  //                   validators: []
-  //               },
-  //               dateValue: {
+  //               stringValue: {
   //                   validators: []
   //               },
   //     }

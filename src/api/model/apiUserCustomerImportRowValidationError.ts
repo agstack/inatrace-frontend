@@ -23,8 +23,8 @@ import { ApiUserCustomerImportColumnValidationError } from './apiUserCustomerImp
 
 
 export interface ApiUserCustomerImportRowValidationError { 
-    rowIndex?: number;
     columnValidationErrors?: Array<ApiUserCustomerImportColumnValidationError>;
+    rowIndex?: number;
 }
 
 /**
@@ -35,8 +35,8 @@ export namespace ApiUserCustomerImportRowValidationError {
      * All properties of ApiUserCustomerImportRowValidationError.
      */
     export enum Properties {
-        rowIndex = 'rowIndex',
-        columnValidationErrors = 'columnValidationErrors'
+        columnValidationErrors = 'columnValidationErrors',
+        rowIndex = 'rowIndex'
     }
 
 
@@ -45,17 +45,6 @@ export namespace ApiUserCustomerImportRowValidationError {
             metadata: formMetadata,
             classname: 'ApiUserCustomerImportRowValidationError',
             vars: [
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'rowIndex',
-                    classname: 'ApiUserCustomerImportRowValidationError',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
                 {
                     metadata: ApiUserCustomerImportColumnValidationError.formMetadata,
                     isReadOnly: false,
@@ -68,11 +57,22 @@ export namespace ApiUserCustomerImportRowValidationError {
                     isListContainer: true,
                     complexType: 'ApiUserCustomerImportColumnValidationError'
                 },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'rowIndex',
+                    classname: 'ApiUserCustomerImportRowValidationError',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
             ],
             validators: {
-                rowIndex: [
-                ],
                 columnValidationErrors: [
+                ],
+                rowIndex: [
                 ],
             }
         }
@@ -81,10 +81,10 @@ export namespace ApiUserCustomerImportRowValidationError {
   // export const ApiUserCustomerImportRowValidationErrorValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               rowIndex: {
+  //               columnValidationErrors: {
   //                   validators: []
   //               },
-  //               columnValidationErrors: {
+  //               rowIndex: {
   //                   validators: []
   //               },
   //     }

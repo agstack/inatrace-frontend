@@ -27,19 +27,19 @@ import { ApiValidationErrorDetails } from './apiValidationErrorDetails';
  */
 
 export interface ApiResponseApiStockOrder { 
-    /**
-     * Response status. OK for successful reponses.
-     */
-    status: ApiResponseApiStockOrder.StatusEnum;
-    /**
-     * Simple message to explain client developers the reason for error.
-     */
-    errorMessage?: string;
     data?: ApiStockOrder;
     /**
      * Optional details for unexpected error responses.
      */
     errorDetails?: string;
+    /**
+     * Simple message to explain client developers the reason for error.
+     */
+    errorMessage?: string;
+    /**
+     * Response status. OK for successful reponses.
+     */
+    status: ApiResponseApiStockOrder.StatusEnum;
     validationErrorDetails?: ApiValidationErrorDetails;
 }
 
@@ -51,19 +51,19 @@ export namespace ApiResponseApiStockOrder {
      * All properties of ApiResponseApiStockOrder.
      */
     export enum Properties {
-        /**
-         * Response status. OK for successful reponses.
-         */
-        status = 'status',
-        /**
-         * Simple message to explain client developers the reason for error.
-         */
-        errorMessage = 'errorMessage',
         data = 'data',
         /**
          * Optional details for unexpected error responses.
          */
         errorDetails = 'errorDetails',
+        /**
+         * Simple message to explain client developers the reason for error.
+         */
+        errorMessage = 'errorMessage',
+        /**
+         * Response status. OK for successful reponses.
+         */
+        status = 'status',
         validationErrorDetails = 'validationErrorDetails'
     }
 
@@ -75,6 +75,8 @@ export namespace ApiResponseApiStockOrder {
         ERROR = 'ERROR',
         REQUESTBODYERROR = 'REQUEST_BODY_ERROR',
         VALIDATIONERROR = 'VALIDATION_ERROR',
+        PRODUCTASSOCIATIONREQUIRED = 'PRODUCT_ASSOCIATION_REQUIRED',
+        CONFLICT = 'CONFLICT',
         TOOMANYREQUESTS = 'TOO_MANY_REQUESTS',
         UNAUTHORIZED = 'UNAUTHORIZED',
         AUTHERROR = 'AUTH_ERROR',
@@ -91,29 +93,6 @@ export namespace ApiResponseApiStockOrder {
             metadata: formMetadata,
             classname: 'ApiResponseApiStockOrder',
             vars: [
-                {
-                    isReadOnly: false,
-                    isEnum: true,
-                    datatypeWithEnum: 'ApiResponseApiStockOrder.StatusEnum',
-                    required: true,
-                    name: 'status',
-                    classname: 'ApiResponseApiStockOrder',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'errorMessage',
-                    classname: 'ApiResponseApiStockOrder',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
                 {
                     metadata: ApiStockOrder.formMetadata,
                     isReadOnly: false,
@@ -138,6 +117,29 @@ export namespace ApiResponseApiStockOrder {
                     complexType: ''
                 },
                 {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'errorMessage',
+                    classname: 'ApiResponseApiStockOrder',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: true,
+                    datatypeWithEnum: 'ApiResponseApiStockOrder.StatusEnum',
+                    required: true,
+                    name: 'status',
+                    classname: 'ApiResponseApiStockOrder',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
                     metadata: ApiValidationErrorDetails.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
@@ -151,14 +153,14 @@ export namespace ApiResponseApiStockOrder {
                 },
             ],
             validators: {
-                status: [
-                        ['required'],
-                ],
-                errorMessage: [
-                ],
                 data: [
                 ],
                 errorDetails: [
+                ],
+                errorMessage: [
+                ],
+                status: [
+                        ['required'],
                 ],
                 validationErrorDetails: [
                 ],
@@ -169,16 +171,16 @@ export namespace ApiResponseApiStockOrder {
   // export const ApiResponseApiStockOrderValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               status: {
+  //               data: {
+  //                   validators: []
+  //               },
+  //               errorDetails: {
   //                   validators: []
   //               },
   //               errorMessage: {
   //                   validators: []
   //               },
-  //               data: {
-  //                   validators: []
-  //               },
-  //               errorDetails: {
+  //               status: {
   //                   validators: []
   //               },
   //               validationErrorDetails: {

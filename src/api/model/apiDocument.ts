@@ -26,25 +26,25 @@
 
 export interface ApiDocument { 
     /**
+     * content type
+     */
+    contentType?: string;
+    /**
      * Entity id
      */
     id?: number;
-    /**
-     * storage key (file on system, s3, ...).
-     */
-    storageKey: string;
     /**
      * document (file) name
      */
     name: string;
     /**
-     * content type
-     */
-    contentType?: string;
-    /**
      * size
      */
     size?: number;
+    /**
+     * storage key (file on system, s3, ...).
+     */
+    storageKey: string;
 }
 
 /**
@@ -56,25 +56,25 @@ export namespace ApiDocument {
      */
     export enum Properties {
         /**
+         * content type
+         */
+        contentType = 'contentType',
+        /**
          * Entity id
          */
         id = 'id',
-        /**
-         * storage key (file on system, s3, ...).
-         */
-        storageKey = 'storageKey',
         /**
          * document (file) name
          */
         name = 'name',
         /**
-         * content type
-         */
-        contentType = 'contentType',
-        /**
          * size
          */
-        size = 'size'
+        size = 'size',
+        /**
+         * storage key (file on system, s3, ...).
+         */
+        storageKey = 'storageKey'
     }
 
 
@@ -87,9 +87,9 @@ export namespace ApiDocument {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'id',
+                    name: 'contentType',
                     classname: 'ApiDocument',
-                    dataType: 'number',
+                    dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -97,10 +97,10 @@ export namespace ApiDocument {
                 {
                     isReadOnly: false,
                     isEnum: false,
-                    required: true,
-                    name: 'storageKey',
+                    required: false,
+                    name: 'id',
                     classname: 'ApiDocument',
-                    dataType: 'string',
+                    dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -120,17 +120,6 @@ export namespace ApiDocument {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'contentType',
-                    classname: 'ApiDocument',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
                     name: 'size',
                     classname: 'ApiDocument',
                     dataType: 'number',
@@ -138,19 +127,30 @@ export namespace ApiDocument {
                     isListContainer: false,
                     complexType: ''
                 },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: true,
+                    name: 'storageKey',
+                    classname: 'ApiDocument',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
             ],
             validators: {
-                id: [
+                contentType: [
                 ],
-                storageKey: [
-                        ['required'],
+                id: [
                 ],
                 name: [
                         ['required'],
                 ],
-                contentType: [
-                ],
                 size: [
+                ],
+                storageKey: [
+                        ['required'],
                 ],
             }
         }
@@ -159,19 +159,19 @@ export namespace ApiDocument {
   // export const ApiDocumentValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
+  //               contentType: {
   //                   validators: []
   //               },
-  //               storageKey: {
+  //               id: {
   //                   validators: []
   //               },
   //               name: {
   //                   validators: []
   //               },
-  //               contentType: {
+  //               size: {
   //                   validators: []
   //               },
-  //               size: {
+  //               storageKey: {
   //                   validators: []
   //               },
   //     }

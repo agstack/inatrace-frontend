@@ -26,22 +26,22 @@
 
 export interface ApiMeasureUnitType { 
     /**
-     * Entity id
-     */
-    id?: number;
-    /**
      * code
      */
     code: string;
     /**
+     * Entity id
+     */
+    id?: number;
+    /**
      * label
      */
     label: string;
+    underlyingMeasurementUnitType?: ApiMeasureUnitType;
     /**
      * the weight of the measurement unit type
      */
     weight?: number;
-    underlyingMeasurementUnitType?: ApiMeasureUnitType;
 }
 
 /**
@@ -53,22 +53,22 @@ export namespace ApiMeasureUnitType {
      */
     export enum Properties {
         /**
-         * Entity id
-         */
-        id = 'id',
-        /**
          * code
          */
         code = 'code',
         /**
+         * Entity id
+         */
+        id = 'id',
+        /**
          * label
          */
         label = 'label',
+        underlyingMeasurementUnitType = 'underlyingMeasurementUnitType',
         /**
          * the weight of the measurement unit type
          */
-        weight = 'weight',
-        underlyingMeasurementUnitType = 'underlyingMeasurementUnitType'
+        weight = 'weight'
     }
 
 
@@ -80,10 +80,10 @@ export namespace ApiMeasureUnitType {
                 {
                     isReadOnly: false,
                     isEnum: false,
-                    required: false,
-                    name: 'id',
+                    required: true,
+                    name: 'code',
                     classname: 'ApiMeasureUnitType',
-                    dataType: 'number',
+                    dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -91,10 +91,10 @@ export namespace ApiMeasureUnitType {
                 {
                     isReadOnly: false,
                     isEnum: false,
-                    required: true,
-                    name: 'code',
+                    required: false,
+                    name: 'id',
                     classname: 'ApiMeasureUnitType',
-                    dataType: 'string',
+                    dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -111,17 +111,6 @@ export namespace ApiMeasureUnitType {
                     complexType: ''
                 },
                 {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'weight',
-                    classname: 'ApiMeasureUnitType',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
                     metadata: ApiMeasureUnitType.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
@@ -133,19 +122,30 @@ export namespace ApiMeasureUnitType {
                     isListContainer: false,
                     complexType: 'ApiMeasureUnitType'
                 },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'weight',
+                    classname: 'ApiMeasureUnitType',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
             ],
             validators: {
-                id: [
-                ],
                 code: [
                         ['required'],
+                ],
+                id: [
                 ],
                 label: [
                         ['required'],
                 ],
-                weight: [
-                ],
                 underlyingMeasurementUnitType: [
+                ],
+                weight: [
                 ],
             }
         }
@@ -154,19 +154,19 @@ export namespace ApiMeasureUnitType {
   // export const ApiMeasureUnitTypeValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
+  //               code: {
   //                   validators: []
   //               },
-  //               code: {
+  //               id: {
   //                   validators: []
   //               },
   //               label: {
   //                   validators: []
   //               },
-  //               weight: {
+  //               underlyingMeasurementUnitType: {
   //                   validators: []
   //               },
-  //               underlyingMeasurementUnitType: {
+  //               weight: {
   //                   validators: []
   //               },
   //     }

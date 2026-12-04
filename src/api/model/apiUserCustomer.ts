@@ -31,68 +31,68 @@ import { ApiUserCustomerLocation } from './apiUserCustomerLocation';
 
 export interface ApiUserCustomer { 
     /**
-     * Entity id
-     */
-    id?: number;
-    /**
-     * Company id
-     */
-    companyId?: number;
-    /**
-     * Company internal farmer ID
-     */
-    farmerCompanyInternalId?: string;
-    /**
-     * Type
-     */
-    type?: ApiUserCustomer.TypeEnum;
-    /**
-     * Name
-     */
-    name?: string;
-    /**
-     * Surname
-     */
-    surname?: string;
-    /**
-     * Phone
-     */
-    phone?: string;
-    /**
-     * Email
-     */
-    email?: string;
-    /**
-     * Has smartphone
-     */
-    hasSmartphone?: boolean;
-    location?: ApiUserCustomerLocation;
-    /**
-     * Gender
-     */
-    gender?: ApiUserCustomer.GenderEnum;
-    bank?: ApiBankInformation;
-    farm?: ApiFarmInformation;
-    /**
      * List of associations
      */
     associations?: Array<ApiUserCustomerAssociation>;
-    /**
-     * List of cooperatives
-     */
-    cooperatives?: Array<ApiUserCustomerCooperative>;
+    bank?: ApiBankInformation;
     /**
      * User customer certifications
      */
     certifications?: Array<ApiCertification>;
     /**
-     * User customer product types
+     * Company id
      */
-    productTypes?: Array<ApiProductType>;
+    companyId?: number;
+    /**
+     * List of cooperatives
+     */
+    cooperatives?: Array<ApiUserCustomerCooperative>;
+    /**
+     * Email
+     */
+    email?: string;
+    farm?: ApiFarmInformation;
+    /**
+     * Company internal farmer ID
+     */
+    farmerCompanyInternalId?: string;
+    /**
+     * Gender
+     */
+    gender?: ApiUserCustomer.GenderEnum;
+    /**
+     * Has smartphone
+     */
+    hasSmartphone?: boolean;
+    /**
+     * Entity id
+     */
+    id?: number;
+    location?: ApiUserCustomerLocation;
+    /**
+     * Name
+     */
+    name?: string;
+    /**
+     * Phone
+     */
+    phone?: string;
     /**
      * Plots in possession of the user customer (only applicable for type FARMER)
      */
     plots?: Array<ApiPlot>;
+    /**
+     * User customer product types
+     */
+    productTypes?: Array<ApiProductType>;
+    /**
+     * Surname
+     */
+    surname?: string;
+    /**
+     * Type
+     */
+    type?: ApiUserCustomer.TypeEnum;
 }
 
 /**
@@ -104,76 +104,68 @@ export namespace ApiUserCustomer {
      */
     export enum Properties {
         /**
-         * Entity id
-         */
-        id = 'id',
-        /**
-         * Company id
-         */
-        companyId = 'companyId',
-        /**
-         * Company internal farmer ID
-         */
-        farmerCompanyInternalId = 'farmerCompanyInternalId',
-        /**
-         * Type
-         */
-        type = 'type',
-        /**
-         * Name
-         */
-        name = 'name',
-        /**
-         * Surname
-         */
-        surname = 'surname',
-        /**
-         * Phone
-         */
-        phone = 'phone',
-        /**
-         * Email
-         */
-        email = 'email',
-        /**
-         * Has smartphone
-         */
-        hasSmartphone = 'hasSmartphone',
-        location = 'location',
-        /**
-         * Gender
-         */
-        gender = 'gender',
-        bank = 'bank',
-        farm = 'farm',
-        /**
          * List of associations
          */
         associations = 'associations',
-        /**
-         * List of cooperatives
-         */
-        cooperatives = 'cooperatives',
+        bank = 'bank',
         /**
          * User customer certifications
          */
         certifications = 'certifications',
         /**
+         * Company id
+         */
+        companyId = 'companyId',
+        /**
+         * List of cooperatives
+         */
+        cooperatives = 'cooperatives',
+        /**
+         * Email
+         */
+        email = 'email',
+        farm = 'farm',
+        /**
+         * Company internal farmer ID
+         */
+        farmerCompanyInternalId = 'farmerCompanyInternalId',
+        /**
+         * Gender
+         */
+        gender = 'gender',
+        /**
+         * Has smartphone
+         */
+        hasSmartphone = 'hasSmartphone',
+        /**
+         * Entity id
+         */
+        id = 'id',
+        location = 'location',
+        /**
+         * Name
+         */
+        name = 'name',
+        /**
+         * Phone
+         */
+        phone = 'phone',
+        /**
+         * Plots in possession of the user customer (only applicable for type FARMER)
+         */
+        plots = 'plots',
+        /**
          * User customer product types
          */
         productTypes = 'productTypes',
         /**
-         * Plots in possession of the user customer (only applicable for type FARMER)
+         * Surname
          */
-        plots = 'plots'
-    }
-
-    /**
-     * All possible values of type.
-     */
-    export enum TypeEnum {
-        COLLECTOR = 'COLLECTOR',
-        FARMER = 'FARMER'
+        surname = 'surname',
+        /**
+         * Type
+         */
+        type = 'type'
     }
 
     /**
@@ -186,6 +178,14 @@ export namespace ApiUserCustomer {
         DIVERSE = 'DIVERSE'
     }
 
+    /**
+     * All possible values of type.
+     */
+    export enum TypeEnum {
+        COLLECTOR = 'COLLECTOR',
+        FARMER = 'FARMER'
+    }
+
 
     export function formMetadata() {
         return  {
@@ -193,15 +193,40 @@ export namespace ApiUserCustomer {
             classname: 'ApiUserCustomer',
             vars: [
                 {
+                    metadata: ApiUserCustomerAssociation.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'id',
+                    name: 'associations',
                     classname: 'ApiUserCustomer',
-                    dataType: 'number',
-                    isPrimitiveType: true,
+                    dataType: 'Array&lt;ApiUserCustomerAssociation&gt;',
+                    isPrimitiveType: false,
+                    isListContainer: true,
+                    complexType: 'ApiUserCustomerAssociation'
+                },
+                {
+                    metadata: ApiBankInformation.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'bank',
+                    classname: 'ApiUserCustomer',
+                    dataType: 'ApiBankInformation',
+                    isPrimitiveType: false,
                     isListContainer: false,
-                    complexType: ''
+                    complexType: 'ApiBankInformation'
+                },
+                {
+                    metadata: ApiCertification.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'certifications',
+                    classname: 'ApiUserCustomer',
+                    dataType: 'Array&lt;ApiCertification&gt;',
+                    isPrimitiveType: false,
+                    isListContainer: true,
+                    complexType: 'ApiCertification'
                 },
                 {
                     isReadOnly: false,
@@ -213,6 +238,41 @@ export namespace ApiUserCustomer {
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
+                },
+                {
+                    metadata: ApiUserCustomerCooperative.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'cooperatives',
+                    classname: 'ApiUserCustomer',
+                    dataType: 'Array&lt;ApiUserCustomerCooperative&gt;',
+                    isPrimitiveType: false,
+                    isListContainer: true,
+                    complexType: 'ApiUserCustomerCooperative'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'email',
+                    classname: 'ApiUserCustomer',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    metadata: ApiFarmInformation.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'farm',
+                    classname: 'ApiUserCustomer',
+                    dataType: 'ApiFarmInformation',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiFarmInformation'
                 },
                 {
                     isReadOnly: false,
@@ -228,53 +288,9 @@ export namespace ApiUserCustomer {
                 {
                     isReadOnly: false,
                     isEnum: true,
-                    datatypeWithEnum: 'ApiUserCustomer.TypeEnum',
+                    datatypeWithEnum: 'ApiUserCustomer.GenderEnum',
                     required: false,
-                    name: 'type',
-                    classname: 'ApiUserCustomer',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'name',
-                    classname: 'ApiUserCustomer',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'surname',
-                    classname: 'ApiUserCustomer',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'phone',
-                    classname: 'ApiUserCustomer',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'email',
+                    name: 'gender',
                     classname: 'ApiUserCustomer',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -293,6 +309,17 @@ export namespace ApiUserCustomer {
                     complexType: ''
                 },
                 {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'id',
+                    classname: 'ApiUserCustomer',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
                     metadata: ApiUserCustomerLocation.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
@@ -306,10 +333,9 @@ export namespace ApiUserCustomer {
                 },
                 {
                     isReadOnly: false,
-                    isEnum: true,
-                    datatypeWithEnum: 'ApiUserCustomer.GenderEnum',
+                    isEnum: false,
                     required: false,
-                    name: 'gender',
+                    name: 'name',
                     classname: 'ApiUserCustomer',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -317,64 +343,27 @@ export namespace ApiUserCustomer {
                     complexType: ''
                 },
                 {
-                    metadata: ApiBankInformation.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'bank',
+                    name: 'phone',
                     classname: 'ApiUserCustomer',
-                    dataType: 'ApiBankInformation',
-                    isPrimitiveType: false,
+                    dataType: 'string',
+                    isPrimitiveType: true,
                     isListContainer: false,
-                    complexType: 'ApiBankInformation'
+                    complexType: ''
                 },
                 {
-                    metadata: ApiFarmInformation.formMetadata,
+                    metadata: ApiPlot.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'farm',
+                    name: 'plots',
                     classname: 'ApiUserCustomer',
-                    dataType: 'ApiFarmInformation',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiFarmInformation'
-                },
-                {
-                    metadata: ApiUserCustomerAssociation.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'associations',
-                    classname: 'ApiUserCustomer',
-                    dataType: 'Array&lt;ApiUserCustomerAssociation&gt;',
+                    dataType: 'Array&lt;ApiPlot&gt;',
                     isPrimitiveType: false,
                     isListContainer: true,
-                    complexType: 'ApiUserCustomerAssociation'
-                },
-                {
-                    metadata: ApiUserCustomerCooperative.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'cooperatives',
-                    classname: 'ApiUserCustomer',
-                    dataType: 'Array&lt;ApiUserCustomerCooperative&gt;',
-                    isPrimitiveType: false,
-                    isListContainer: true,
-                    complexType: 'ApiUserCustomerCooperative'
-                },
-                {
-                    metadata: ApiCertification.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'certifications',
-                    classname: 'ApiUserCustomer',
-                    dataType: 'Array&lt;ApiCertification&gt;',
-                    isPrimitiveType: false,
-                    isListContainer: true,
-                    complexType: 'ApiCertification'
+                    complexType: 'ApiPlot'
                 },
                 {
                     metadata: ApiProductType.formMetadata,
@@ -389,32 +378,57 @@ export namespace ApiUserCustomer {
                     complexType: 'ApiProductType'
                 },
                 {
-                    metadata: ApiPlot.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'plots',
+                    name: 'surname',
                     classname: 'ApiUserCustomer',
-                    dataType: 'Array&lt;ApiPlot&gt;',
-                    isPrimitiveType: false,
-                    isListContainer: true,
-                    complexType: 'ApiPlot'
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: true,
+                    datatypeWithEnum: 'ApiUserCustomer.TypeEnum',
+                    required: false,
+                    name: 'type',
+                    classname: 'ApiUserCustomer',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
                 },
             ],
             validators: {
-                id: [
+                associations: [
+                ],
+                bank: [
+                ],
+                certifications: [
                 ],
                 companyId: [
                 ],
-                farmerCompanyInternalId: [
+                cooperatives: [
                 ],
-                type: [
-                ],
-                name: [
+                email: [
                         ['minlength', 0],
                         ['maxlength', 255],
                 ],
-                surname: [
+                farm: [
+                ],
+                farmerCompanyInternalId: [
+                ],
+                gender: [
+                ],
+                hasSmartphone: [
+                ],
+                id: [
+                ],
+                location: [
+                ],
+                name: [
                         ['minlength', 0],
                         ['maxlength', 255],
                 ],
@@ -422,29 +436,15 @@ export namespace ApiUserCustomer {
                         ['minlength', 0],
                         ['maxlength', 20],
                 ],
-                email: [
-                        ['minlength', 0],
-                        ['maxlength', 255],
-                ],
-                hasSmartphone: [
-                ],
-                location: [
-                ],
-                gender: [
-                ],
-                bank: [
-                ],
-                farm: [
-                ],
-                associations: [
-                ],
-                cooperatives: [
-                ],
-                certifications: [
+                plots: [
                 ],
                 productTypes: [
                 ],
-                plots: [
+                surname: [
+                        ['minlength', 0],
+                        ['maxlength', 255],
+                ],
+                type: [
                 ],
             }
         }
@@ -453,58 +453,58 @@ export namespace ApiUserCustomer {
   // export const ApiUserCustomerValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
-  //                   validators: []
-  //               },
-  //               companyId: {
-  //                   validators: []
-  //               },
-  //               farmerCompanyInternalId: {
-  //                   validators: []
-  //               },
-  //               type: {
-  //                   validators: []
-  //               },
-  //               name: {
-  //                   validators: []
-  //               },
-  //               surname: {
-  //                   validators: []
-  //               },
-  //               phone: {
-  //                   validators: []
-  //               },
-  //               email: {
-  //                   validators: []
-  //               },
-  //               hasSmartphone: {
-  //                   validators: []
-  //               },
-  //               location: {
-  //                   validators: []
-  //               },
-  //               gender: {
+  //               associations: {
   //                   validators: []
   //               },
   //               bank: {
   //                   validators: []
   //               },
-  //               farm: {
+  //               certifications: {
   //                   validators: []
   //               },
-  //               associations: {
+  //               companyId: {
   //                   validators: []
   //               },
   //               cooperatives: {
   //                   validators: []
   //               },
-  //               certifications: {
+  //               email: {
+  //                   validators: []
+  //               },
+  //               farm: {
+  //                   validators: []
+  //               },
+  //               farmerCompanyInternalId: {
+  //                   validators: []
+  //               },
+  //               gender: {
+  //                   validators: []
+  //               },
+  //               hasSmartphone: {
+  //                   validators: []
+  //               },
+  //               id: {
+  //                   validators: []
+  //               },
+  //               location: {
+  //                   validators: []
+  //               },
+  //               name: {
+  //                   validators: []
+  //               },
+  //               phone: {
+  //                   validators: []
+  //               },
+  //               plots: {
   //                   validators: []
   //               },
   //               productTypes: {
   //                   validators: []
   //               },
-  //               plots: {
+  //               surname: {
+  //                   validators: []
+  //               },
+  //               type: {
   //                   validators: []
   //               },
   //     }

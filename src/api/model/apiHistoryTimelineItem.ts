@@ -25,15 +25,15 @@
  */
 
 export interface ApiHistoryTimelineItem { 
-    type?: string;
-    name?: string;
     date?: string;
+    iconType?: ApiHistoryTimelineItem.IconTypeEnum;
+    latitude?: number;
     location?: string;
     longitude?: number;
-    latitude?: number;
+    name?: string;
     step?: number;
     steps?: number;
-    iconType?: ApiHistoryTimelineItem.IconTypeEnum;
+    type?: string;
 }
 
 /**
@@ -44,15 +44,15 @@ export namespace ApiHistoryTimelineItem {
      * All properties of ApiHistoryTimelineItem.
      */
     export enum Properties {
-        type = 'type',
-        name = 'name',
         date = 'date',
+        iconType = 'iconType',
+        latitude = 'latitude',
         location = 'location',
         longitude = 'longitude',
-        latitude = 'latitude',
+        name = 'name',
         step = 'step',
         steps = 'steps',
-        iconType = 'iconType'
+        type = 'type'
     }
 
     /**
@@ -76,31 +76,32 @@ export namespace ApiHistoryTimelineItem {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'type',
-                    classname: 'ApiHistoryTimelineItem',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'name',
-                    classname: 'ApiHistoryTimelineItem',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
                     name: 'date',
                     classname: 'ApiHistoryTimelineItem',
                     dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: true,
+                    datatypeWithEnum: 'ApiHistoryTimelineItem.IconTypeEnum',
+                    required: false,
+                    name: 'iconType',
+                    classname: 'ApiHistoryTimelineItem',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'latitude',
+                    classname: 'ApiHistoryTimelineItem',
+                    dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -131,9 +132,9 @@ export namespace ApiHistoryTimelineItem {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'latitude',
+                    name: 'name',
                     classname: 'ApiHistoryTimelineItem',
-                    dataType: 'number',
+                    dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -162,10 +163,9 @@ export namespace ApiHistoryTimelineItem {
                 },
                 {
                     isReadOnly: false,
-                    isEnum: true,
-                    datatypeWithEnum: 'ApiHistoryTimelineItem.IconTypeEnum',
+                    isEnum: false,
                     required: false,
-                    name: 'iconType',
+                    name: 'type',
                     classname: 'ApiHistoryTimelineItem',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -174,23 +174,23 @@ export namespace ApiHistoryTimelineItem {
                 },
             ],
             validators: {
-                type: [
-                ],
-                name: [
-                ],
                 date: [
+                ],
+                iconType: [
+                ],
+                latitude: [
                 ],
                 location: [
                 ],
                 longitude: [
                 ],
-                latitude: [
+                name: [
                 ],
                 step: [
                 ],
                 steps: [
                 ],
-                iconType: [
+                type: [
                 ],
             }
         }
@@ -199,13 +199,13 @@ export namespace ApiHistoryTimelineItem {
   // export const ApiHistoryTimelineItemValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               type: {
-  //                   validators: []
-  //               },
-  //               name: {
-  //                   validators: []
-  //               },
   //               date: {
+  //                   validators: []
+  //               },
+  //               iconType: {
+  //                   validators: []
+  //               },
+  //               latitude: {
   //                   validators: []
   //               },
   //               location: {
@@ -214,7 +214,7 @@ export namespace ApiHistoryTimelineItem {
   //               longitude: {
   //                   validators: []
   //               },
-  //               latitude: {
+  //               name: {
   //                   validators: []
   //               },
   //               step: {
@@ -223,7 +223,7 @@ export namespace ApiHistoryTimelineItem {
   //               steps: {
   //                   validators: []
   //               },
-  //               iconType: {
+  //               type: {
   //                   validators: []
   //               },
   //     }

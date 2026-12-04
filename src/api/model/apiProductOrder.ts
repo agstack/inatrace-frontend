@@ -28,36 +28,36 @@ import { ApiStockOrder } from './apiStockOrder';
  */
 
 export interface ApiProductOrder { 
+    customer?: ApiCompanyCustomer;
+    /**
+     * The delivery deadline of this order
+     */
+    deliveryDeadline?: string;
+    facility?: ApiFacility;
     /**
      * Entity id
      */
     id?: number;
     /**
+     * The ordered items(final products) of this order
+     */
+    items?: Array<ApiStockOrder>;
+    /**
      * The order ID entered by the user
      */
     orderId?: string;
-    /**
-     * Timestamp indicates when product order have been updated
-     */
-    updateTimestamp?: Date;
-    facility?: ApiFacility;
-    /**
-     * The delivery deadline of this order
-     */
-    deliveryDeadline?: string;
-    customer?: ApiCompanyCustomer;
-    /**
-     * Require only women's coffee
-     */
-    requiredWomensOnly?: boolean;
     /**
      * Require organic coffee
      */
     requiredOrganic?: boolean;
     /**
-     * The ordered items(final products) of this order
+     * Require only women's coffee
      */
-    items?: Array<ApiStockOrder>;
+    requiredWomensOnly?: boolean;
+    /**
+     * Timestamp indicates when product order have been updated
+     */
+    updateTimestamp?: Date;
 }
 
 /**
@@ -68,36 +68,36 @@ export namespace ApiProductOrder {
      * All properties of ApiProductOrder.
      */
     export enum Properties {
+        customer = 'customer',
+        /**
+         * The delivery deadline of this order
+         */
+        deliveryDeadline = 'deliveryDeadline',
+        facility = 'facility',
         /**
          * Entity id
          */
         id = 'id',
         /**
+         * The ordered items(final products) of this order
+         */
+        items = 'items',
+        /**
          * The order ID entered by the user
          */
         orderId = 'orderId',
-        /**
-         * Timestamp indicates when product order have been updated
-         */
-        updateTimestamp = 'updateTimestamp',
-        facility = 'facility',
-        /**
-         * The delivery deadline of this order
-         */
-        deliveryDeadline = 'deliveryDeadline',
-        customer = 'customer',
-        /**
-         * Require only women's coffee
-         */
-        requiredWomensOnly = 'requiredWomensOnly',
         /**
          * Require organic coffee
          */
         requiredOrganic = 'requiredOrganic',
         /**
-         * The ordered items(final products) of this order
+         * Require only women's coffee
          */
-        items = 'items'
+        requiredWomensOnly = 'requiredWomensOnly',
+        /**
+         * Timestamp indicates when product order have been updated
+         */
+        updateTimestamp = 'updateTimestamp'
     }
 
 
@@ -107,34 +107,24 @@ export namespace ApiProductOrder {
             classname: 'ApiProductOrder',
             vars: [
                 {
+                    metadata: ApiCompanyCustomer.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'id',
+                    name: 'customer',
                     classname: 'ApiProductOrder',
-                    dataType: 'number',
-                    isPrimitiveType: true,
+                    dataType: 'ApiCompanyCustomer',
+                    isPrimitiveType: false,
                     isListContainer: false,
-                    complexType: ''
+                    complexType: 'ApiCompanyCustomer'
                 },
                 {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'orderId',
+                    name: 'deliveryDeadline',
                     classname: 'ApiProductOrder',
                     dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'updateTimestamp',
-                    classname: 'ApiProductOrder',
-                    dataType: 'Date',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -155,43 +145,9 @@ export namespace ApiProductOrder {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'deliveryDeadline',
+                    name: 'id',
                     classname: 'ApiProductOrder',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    metadata: ApiCompanyCustomer.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'customer',
-                    classname: 'ApiProductOrder',
-                    dataType: 'ApiCompanyCustomer',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiCompanyCustomer'
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'requiredWomensOnly',
-                    classname: 'ApiProductOrder',
-                    dataType: 'boolean',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'requiredOrganic',
-                    classname: 'ApiProductOrder',
-                    dataType: 'boolean',
+                    dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -208,25 +164,69 @@ export namespace ApiProductOrder {
                     isListContainer: true,
                     complexType: 'ApiStockOrder'
                 },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'orderId',
+                    classname: 'ApiProductOrder',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'requiredOrganic',
+                    classname: 'ApiProductOrder',
+                    dataType: 'boolean',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'requiredWomensOnly',
+                    classname: 'ApiProductOrder',
+                    dataType: 'boolean',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'updateTimestamp',
+                    classname: 'ApiProductOrder',
+                    dataType: 'Date',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
             ],
             validators: {
-                id: [
-                ],
-                orderId: [
-                ],
-                updateTimestamp: [
-                ],
-                facility: [
+                customer: [
                 ],
                 deliveryDeadline: [
                 ],
-                customer: [
+                facility: [
                 ],
-                requiredWomensOnly: [
+                id: [
+                ],
+                items: [
+                ],
+                orderId: [
                 ],
                 requiredOrganic: [
                 ],
-                items: [
+                requiredWomensOnly: [
+                ],
+                updateTimestamp: [
                 ],
             }
         }
@@ -235,31 +235,31 @@ export namespace ApiProductOrder {
   // export const ApiProductOrderValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
-  //                   validators: []
-  //               },
-  //               orderId: {
-  //                   validators: []
-  //               },
-  //               updateTimestamp: {
-  //                   validators: []
-  //               },
-  //               facility: {
+  //               customer: {
   //                   validators: []
   //               },
   //               deliveryDeadline: {
   //                   validators: []
   //               },
-  //               customer: {
+  //               facility: {
   //                   validators: []
   //               },
-  //               requiredWomensOnly: {
+  //               id: {
+  //                   validators: []
+  //               },
+  //               items: {
+  //                   validators: []
+  //               },
+  //               orderId: {
   //                   validators: []
   //               },
   //               requiredOrganic: {
   //                   validators: []
   //               },
-  //               items: {
+  //               requiredWomensOnly: {
+  //                   validators: []
+  //               },
+  //               updateTimestamp: {
   //                   validators: []
   //               },
   //     }

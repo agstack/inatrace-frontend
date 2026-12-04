@@ -23,13 +23,13 @@
 
 export interface ApiLoginRequest { 
     /**
-     * Email (username).
-     */
-    username: string;
-    /**
      * Password.
      */
     password?: string;
+    /**
+     * Email (username).
+     */
+    username: string;
 }
 
 /**
@@ -41,13 +41,13 @@ export namespace ApiLoginRequest {
      */
     export enum Properties {
         /**
-         * Email (username).
-         */
-        username = 'username',
-        /**
          * Password.
          */
-        password = 'password'
+        password = 'password',
+        /**
+         * Email (username).
+         */
+        username = 'username'
     }
 
 
@@ -59,8 +59,8 @@ export namespace ApiLoginRequest {
                 {
                     isReadOnly: false,
                     isEnum: false,
-                    required: true,
-                    name: 'username',
+                    required: false,
+                    name: 'password',
                     classname: 'ApiLoginRequest',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -70,8 +70,8 @@ export namespace ApiLoginRequest {
                 {
                     isReadOnly: false,
                     isEnum: false,
-                    required: false,
-                    name: 'password',
+                    required: true,
+                    name: 'username',
                     classname: 'ApiLoginRequest',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -80,10 +80,10 @@ export namespace ApiLoginRequest {
                 },
             ],
             validators: {
+                password: [
+                ],
                 username: [
                         ['required'],
-                ],
-                password: [
                 ],
             }
         }
@@ -92,10 +92,10 @@ export namespace ApiLoginRequest {
   // export const ApiLoginRequestValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               username: {
+  //               password: {
   //                   validators: []
   //               },
-  //               password: {
+  //               username: {
   //                   validators: []
   //               },
   //     }

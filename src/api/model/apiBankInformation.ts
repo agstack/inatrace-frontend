@@ -34,13 +34,13 @@ export interface ApiBankInformation {
      */
     accountNumber?: string;
     /**
-     * Bank name
-     */
-    bankName?: string;
-    /**
      * Additional information
      */
     additionalInformation?: string;
+    /**
+     * Bank name
+     */
+    bankName?: string;
 }
 
 /**
@@ -60,13 +60,13 @@ export namespace ApiBankInformation {
          */
         accountNumber = 'accountNumber',
         /**
-         * Bank name
-         */
-        bankName = 'bankName',
-        /**
          * Additional information
          */
-        additionalInformation = 'additionalInformation'
+        additionalInformation = 'additionalInformation',
+        /**
+         * Bank name
+         */
+        bankName = 'bankName'
     }
 
 
@@ -101,7 +101,7 @@ export namespace ApiBankInformation {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'bankName',
+                    name: 'additionalInformation',
                     classname: 'ApiBankInformation',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -112,7 +112,7 @@ export namespace ApiBankInformation {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'additionalInformation',
+                    name: 'bankName',
                     classname: 'ApiBankInformation',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -125,9 +125,9 @@ export namespace ApiBankInformation {
                 ],
                 accountNumber: [
                 ],
-                bankName: [
-                ],
                 additionalInformation: [
+                ],
+                bankName: [
                 ],
             }
         }
@@ -142,10 +142,10 @@ export namespace ApiBankInformation {
   //               accountNumber: {
   //                   validators: []
   //               },
-  //               bankName: {
+  //               additionalInformation: {
   //                   validators: []
   //               },
-  //               additionalInformation: {
+  //               bankName: {
   //                   validators: []
   //               },
   //     }

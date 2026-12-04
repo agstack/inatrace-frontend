@@ -29,6 +29,10 @@ import { ApiTransaction } from './apiTransaction';
 
 export interface ApiProcessingOrder { 
     /**
+     * Timestamp indicates when processing order have been created
+     */
+    creationTimestamp?: Date;
+    /**
      * Entity id
      */
     id?: number;
@@ -37,18 +41,14 @@ export interface ApiProcessingOrder {
      */
     initiatorUserId?: number;
     /**
-     * Timestamp indicates when processing order have been created
+     * Input transactions
      */
-    creationTimestamp?: Date;
+    inputTransactions?: Array<ApiTransaction>;
     processingAction?: ApiProcessingAction;
     /**
      * Processing date
      */
     processingDate?: string;
-    /**
-     * Input transactions
-     */
-    inputTransactions?: Array<ApiTransaction>;
     /**
      * Target stock orders
      */
@@ -64,6 +64,10 @@ export namespace ApiProcessingOrder {
      */
     export enum Properties {
         /**
+         * Timestamp indicates when processing order have been created
+         */
+        creationTimestamp = 'creationTimestamp',
+        /**
          * Entity id
          */
         id = 'id',
@@ -72,18 +76,14 @@ export namespace ApiProcessingOrder {
          */
         initiatorUserId = 'initiatorUserId',
         /**
-         * Timestamp indicates when processing order have been created
+         * Input transactions
          */
-        creationTimestamp = 'creationTimestamp',
+        inputTransactions = 'inputTransactions',
         processingAction = 'processingAction',
         /**
          * Processing date
          */
         processingDate = 'processingDate',
-        /**
-         * Input transactions
-         */
-        inputTransactions = 'inputTransactions',
         /**
          * Target stock orders
          */
@@ -96,6 +96,17 @@ export namespace ApiProcessingOrder {
             metadata: formMetadata,
             classname: 'ApiProcessingOrder',
             vars: [
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'creationTimestamp',
+                    classname: 'ApiProcessingOrder',
+                    dataType: 'Date',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
                 {
                     isReadOnly: false,
                     isEnum: false,
@@ -119,15 +130,16 @@ export namespace ApiProcessingOrder {
                     complexType: ''
                 },
                 {
+                    metadata: ApiTransaction.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'creationTimestamp',
+                    name: 'inputTransactions',
                     classname: 'ApiProcessingOrder',
-                    dataType: 'Date',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
+                    dataType: 'Array&lt;ApiTransaction&gt;',
+                    isPrimitiveType: false,
+                    isListContainer: true,
+                    complexType: 'ApiTransaction'
                 },
                 {
                     metadata: ApiProcessingAction.formMetadata,
@@ -153,18 +165,6 @@ export namespace ApiProcessingOrder {
                     complexType: ''
                 },
                 {
-                    metadata: ApiTransaction.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'inputTransactions',
-                    classname: 'ApiProcessingOrder',
-                    dataType: 'Array&lt;ApiTransaction&gt;',
-                    isPrimitiveType: false,
-                    isListContainer: true,
-                    complexType: 'ApiTransaction'
-                },
-                {
                     metadata: ApiStockOrder.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
@@ -178,17 +178,17 @@ export namespace ApiProcessingOrder {
                 },
             ],
             validators: {
+                creationTimestamp: [
+                ],
                 id: [
                 ],
                 initiatorUserId: [
                 ],
-                creationTimestamp: [
+                inputTransactions: [
                 ],
                 processingAction: [
                 ],
                 processingDate: [
-                ],
-                inputTransactions: [
                 ],
                 targetStockOrders: [
                 ],
@@ -199,22 +199,22 @@ export namespace ApiProcessingOrder {
   // export const ApiProcessingOrderValidationScheme = {
   //     validators: [],
   //     fields: {
+  //               creationTimestamp: {
+  //                   validators: []
+  //               },
   //               id: {
   //                   validators: []
   //               },
   //               initiatorUserId: {
   //                   validators: []
   //               },
-  //               creationTimestamp: {
+  //               inputTransactions: {
   //                   validators: []
   //               },
   //               processingAction: {
   //                   validators: []
   //               },
   //               processingDate: {
-  //                   validators: []
-  //               },
-  //               inputTransactions: {
   //                   validators: []
   //               },
   //               targetStockOrders: {

@@ -32,72 +32,72 @@ import { ApiValueChain } from './apiValueChain';
 
 export interface ApiCompany { 
     /**
-     * Entity id
-     */
-    id?: number;
-    /**
-     * company name
-     */
-    name?: string;
-    /**
      * company abbreviation
      */
     abbreviation?: string;
-    headquarters?: ApiAddress;
     /**
      * about the company
      */
     about?: string;
     /**
-     * name of manager / CEO
+     * Is company allowed to export orders to Beyco platform
      */
-    manager?: string;
+    allowBeycoIntegration?: boolean;
     /**
-     * webpage
+     * company certifications
      */
-    webPage?: string;
+    certifications?: Array<ApiCertification>;
+    currency?: ApiCurrencyType;
     /**
      * Display preferred way of payment on purchase order form
      */
     displayPrefferedWayOfPayment?: boolean;
     /**
-     * Enable adding multiple farmers for one proof document on purchase order form
+     * company documents
      */
-    purchaseProofDocumentMultipleFarmers?: boolean;
+    documents?: Array<ApiCompanyDocument>;
     /**
      * email
      */
     email?: string;
+    headquarters?: ApiAddress;
+    /**
+     * Entity id
+     */
+    id?: number;
+    /**
+     * interview
+     */
+    interview?: string;
+    logo?: ApiDocument;
+    /**
+     * name of manager / CEO
+     */
+    manager?: string;
+    /**
+     * social media URL links (Facebook, Instagram, Twitter, YouTube, ...)
+     */
+    mediaLinks?: { [key: string]: string; };
+    /**
+     * company name
+     */
+    name?: string;
     /**
      * webpage
      */
     phone?: string;
     /**
-     * social media URL links (Facebook, Instagram, Twitter, YouTube, ...)
+     * Enable adding multiple farmers for one proof document on purchase order form
      */
-    mediaLinks?: { [key: string]: string; };
-    logo?: ApiDocument;
-    /**
-     * interview
-     */
-    interview?: string;
-    /**
-     * company documents
-     */
-    documents?: Array<ApiCompanyDocument>;
-    /**
-     * company certifications
-     */
-    certifications?: Array<ApiCertification>;
+    purchaseProofDocumentMultipleFarmers?: boolean;
     /**
      * company value chains
      */
     valueChains?: Array<ApiValueChain>;
-    currency?: ApiCurrencyType;
     /**
-     * Is company allowed to export orders to Beyco platform
+     * webpage
      */
-    allowBeycoIntegration?: boolean;
+    webPage?: string;
 }
 
 /**
@@ -109,72 +109,72 @@ export namespace ApiCompany {
      */
     export enum Properties {
         /**
-         * Entity id
-         */
-        id = 'id',
-        /**
-         * company name
-         */
-        name = 'name',
-        /**
          * company abbreviation
          */
         abbreviation = 'abbreviation',
-        headquarters = 'headquarters',
         /**
          * about the company
          */
         about = 'about',
         /**
-         * name of manager / CEO
+         * Is company allowed to export orders to Beyco platform
          */
-        manager = 'manager',
+        allowBeycoIntegration = 'allowBeycoIntegration',
         /**
-         * webpage
+         * company certifications
          */
-        webPage = 'webPage',
+        certifications = 'certifications',
+        currency = 'currency',
         /**
          * Display preferred way of payment on purchase order form
          */
         displayPrefferedWayOfPayment = 'displayPrefferedWayOfPayment',
         /**
-         * Enable adding multiple farmers for one proof document on purchase order form
+         * company documents
          */
-        purchaseProofDocumentMultipleFarmers = 'purchaseProofDocumentMultipleFarmers',
+        documents = 'documents',
         /**
          * email
          */
         email = 'email',
+        headquarters = 'headquarters',
+        /**
+         * Entity id
+         */
+        id = 'id',
+        /**
+         * interview
+         */
+        interview = 'interview',
+        logo = 'logo',
+        /**
+         * name of manager / CEO
+         */
+        manager = 'manager',
+        /**
+         * social media URL links (Facebook, Instagram, Twitter, YouTube, ...)
+         */
+        mediaLinks = 'mediaLinks',
+        /**
+         * company name
+         */
+        name = 'name',
         /**
          * webpage
          */
         phone = 'phone',
         /**
-         * social media URL links (Facebook, Instagram, Twitter, YouTube, ...)
+         * Enable adding multiple farmers for one proof document on purchase order form
          */
-        mediaLinks = 'mediaLinks',
-        logo = 'logo',
-        /**
-         * interview
-         */
-        interview = 'interview',
-        /**
-         * company documents
-         */
-        documents = 'documents',
-        /**
-         * company certifications
-         */
-        certifications = 'certifications',
+        purchaseProofDocumentMultipleFarmers = 'purchaseProofDocumentMultipleFarmers',
         /**
          * company value chains
          */
         valueChains = 'valueChains',
-        currency = 'currency',
         /**
-         * Is company allowed to export orders to Beyco platform
+         * webpage
          */
-        allowBeycoIntegration = 'allowBeycoIntegration'
+        webPage = 'webPage'
     }
 
 
@@ -187,18 +187,7 @@ export namespace ApiCompany {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'id',
-                    classname: 'ApiCompany',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'name',
+                    name: 'abbreviation',
                     classname: 'ApiCompany',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -209,7 +198,76 @@ export namespace ApiCompany {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'abbreviation',
+                    name: 'about',
+                    classname: 'ApiCompany',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'allowBeycoIntegration',
+                    classname: 'ApiCompany',
+                    dataType: 'boolean',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    metadata: ApiCertification.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'certifications',
+                    classname: 'ApiCompany',
+                    dataType: 'Array&lt;ApiCertification&gt;',
+                    isPrimitiveType: false,
+                    isListContainer: true,
+                    complexType: 'ApiCertification'
+                },
+                {
+                    metadata: ApiCurrencyType.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'currency',
+                    classname: 'ApiCompany',
+                    dataType: 'ApiCurrencyType',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiCurrencyType'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'displayPrefferedWayOfPayment',
+                    classname: 'ApiCompany',
+                    dataType: 'boolean',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    metadata: ApiCompanyDocument.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'documents',
+                    classname: 'ApiCompany',
+                    dataType: 'Array&lt;ApiCompanyDocument&gt;',
+                    isPrimitiveType: false,
+                    isListContainer: true,
+                    complexType: 'ApiCompanyDocument'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'email',
                     classname: 'ApiCompany',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -232,12 +290,35 @@ export namespace ApiCompany {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'about',
+                    name: 'id',
+                    classname: 'ApiCompany',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'interview',
                     classname: 'ApiCompany',
                     dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
+                },
+                {
+                    metadata: ApiDocument.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'logo',
+                    classname: 'ApiCompany',
+                    dataType: 'ApiDocument',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiDocument'
                 },
                 {
                     isReadOnly: false,
@@ -254,9 +335,9 @@ export namespace ApiCompany {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'webPage',
+                    name: 'mediaLinks',
                     classname: 'ApiCompany',
-                    dataType: 'string',
+                    dataType: '{ [key: string]: string; }',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -265,29 +346,7 @@ export namespace ApiCompany {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'displayPrefferedWayOfPayment',
-                    classname: 'ApiCompany',
-                    dataType: 'boolean',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'purchaseProofDocumentMultipleFarmers',
-                    classname: 'ApiCompany',
-                    dataType: 'boolean',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'email',
+                    name: 'name',
                     classname: 'ApiCompany',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -309,59 +368,12 @@ export namespace ApiCompany {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'mediaLinks',
+                    name: 'purchaseProofDocumentMultipleFarmers',
                     classname: 'ApiCompany',
-                    dataType: '{ [key: string]: string; }',
+                    dataType: 'boolean',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
-                },
-                {
-                    metadata: ApiDocument.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'logo',
-                    classname: 'ApiCompany',
-                    dataType: 'ApiDocument',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiDocument'
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'interview',
-                    classname: 'ApiCompany',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    metadata: ApiCompanyDocument.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'documents',
-                    classname: 'ApiCompany',
-                    dataType: 'Array&lt;ApiCompanyDocument&gt;',
-                    isPrimitiveType: false,
-                    isListContainer: true,
-                    complexType: 'ApiCompanyDocument'
-                },
-                {
-                    metadata: ApiCertification.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'certifications',
-                    classname: 'ApiCompany',
-                    dataType: 'Array&lt;ApiCertification&gt;',
-                    isPrimitiveType: false,
-                    isListContainer: true,
-                    complexType: 'ApiCertification'
                 },
                 {
                     metadata: ApiValueChain.formMetadata,
@@ -376,59 +388,57 @@ export namespace ApiCompany {
                     complexType: 'ApiValueChain'
                 },
                 {
-                    metadata: ApiCurrencyType.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'currency',
+                    name: 'webPage',
                     classname: 'ApiCompany',
-                    dataType: 'ApiCurrencyType',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiCurrencyType'
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'allowBeycoIntegration',
-                    classname: 'ApiCompany',
-                    dataType: 'boolean',
+                    dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
                 },
             ],
             validators: {
-                id: [
-                ],
-                name: [
-                        ['minlength', 0],
-                        ['maxlength', 255],
-                ],
                 abbreviation: [
                         ['minlength', 0],
                         ['maxlength', 255],
-                ],
-                headquarters: [
                 ],
                 about: [
                         ['minlength', 0],
                         ['maxlength', 2000],
                 ],
+                allowBeycoIntegration: [
+                ],
+                certifications: [
+                ],
+                currency: [
+                ],
+                displayPrefferedWayOfPayment: [
+                ],
+                documents: [
+                ],
+                email: [
+                        ['minlength', 0],
+                        ['maxlength', 255],
+                ],
+                headquarters: [
+                ],
+                id: [
+                ],
+                interview: [
+                        ['minlength', 0],
+                        ['maxlength', 2000],
+                ],
+                logo: [
+                ],
                 manager: [
                         ['minlength', 0],
                         ['maxlength', 255],
                 ],
-                webPage: [
-                        ['minlength', 0],
-                        ['maxlength', 255],
+                mediaLinks: [
                 ],
-                displayPrefferedWayOfPayment: [
-                ],
-                purchaseProofDocumentMultipleFarmers: [
-                ],
-                email: [
+                name: [
                         ['minlength', 0],
                         ['maxlength', 255],
                 ],
@@ -436,23 +446,13 @@ export namespace ApiCompany {
                         ['minlength', 0],
                         ['maxlength', 20],
                 ],
-                mediaLinks: [
-                ],
-                logo: [
-                ],
-                interview: [
-                        ['minlength', 0],
-                        ['maxlength', 2000],
-                ],
-                documents: [
-                ],
-                certifications: [
+                purchaseProofDocumentMultipleFarmers: [
                 ],
                 valueChains: [
                 ],
-                currency: [
-                ],
-                allowBeycoIntegration: [
+                webPage: [
+                        ['minlength', 0],
+                        ['maxlength', 255],
                 ],
             }
         }
@@ -461,61 +461,61 @@ export namespace ApiCompany {
   // export const ApiCompanyValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
-  //                   validators: []
-  //               },
-  //               name: {
-  //                   validators: []
-  //               },
   //               abbreviation: {
-  //                   validators: []
-  //               },
-  //               headquarters: {
   //                   validators: []
   //               },
   //               about: {
   //                   validators: []
   //               },
-  //               manager: {
-  //                   validators: []
-  //               },
-  //               webPage: {
-  //                   validators: []
-  //               },
-  //               displayPrefferedWayOfPayment: {
-  //                   validators: []
-  //               },
-  //               purchaseProofDocumentMultipleFarmers: {
-  //                   validators: []
-  //               },
-  //               email: {
-  //                   validators: []
-  //               },
-  //               phone: {
-  //                   validators: []
-  //               },
-  //               mediaLinks: {
-  //                   validators: []
-  //               },
-  //               logo: {
-  //                   validators: []
-  //               },
-  //               interview: {
-  //                   validators: []
-  //               },
-  //               documents: {
+  //               allowBeycoIntegration: {
   //                   validators: []
   //               },
   //               certifications: {
   //                   validators: []
   //               },
-  //               valueChains: {
-  //                   validators: []
-  //               },
   //               currency: {
   //                   validators: []
   //               },
-  //               allowBeycoIntegration: {
+  //               displayPrefferedWayOfPayment: {
+  //                   validators: []
+  //               },
+  //               documents: {
+  //                   validators: []
+  //               },
+  //               email: {
+  //                   validators: []
+  //               },
+  //               headquarters: {
+  //                   validators: []
+  //               },
+  //               id: {
+  //                   validators: []
+  //               },
+  //               interview: {
+  //                   validators: []
+  //               },
+  //               logo: {
+  //                   validators: []
+  //               },
+  //               manager: {
+  //                   validators: []
+  //               },
+  //               mediaLinks: {
+  //                   validators: []
+  //               },
+  //               name: {
+  //                   validators: []
+  //               },
+  //               phone: {
+  //                   validators: []
+  //               },
+  //               purchaseProofDocumentMultipleFarmers: {
+  //                   validators: []
+  //               },
+  //               valueChains: {
+  //                   validators: []
+  //               },
+  //               webPage: {
   //                   validators: []
   //               },
   //     }

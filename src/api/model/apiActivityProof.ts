@@ -26,23 +26,23 @@ import { ApiDocument } from './apiDocument';
  */
 
 export interface ApiActivityProof { 
-    /**
-     * Entity id
-     */
-    id?: number;
+    document?: ApiDocument;
     /**
      * The formal creation date of the document
      */
     formalCreationDate?: Date;
     /**
-     * Date until the document is valid
+     * Entity id
      */
-    validUntil?: Date;
+    id?: number;
     /**
      * The type of the activity proof
      */
     type?: string;
-    document?: ApiDocument;
+    /**
+     * Date until the document is valid
+     */
+    validUntil?: Date;
 }
 
 /**
@@ -53,23 +53,23 @@ export namespace ApiActivityProof {
      * All properties of ApiActivityProof.
      */
     export enum Properties {
-        /**
-         * Entity id
-         */
-        id = 'id',
+        document = 'document',
         /**
          * The formal creation date of the document
          */
         formalCreationDate = 'formalCreationDate',
         /**
-         * Date until the document is valid
+         * Entity id
          */
-        validUntil = 'validUntil',
+        id = 'id',
         /**
          * The type of the activity proof
          */
         type = 'type',
-        document = 'document'
+        /**
+         * Date until the document is valid
+         */
+        validUntil = 'validUntil'
     }
 
 
@@ -79,15 +79,16 @@ export namespace ApiActivityProof {
             classname: 'ApiActivityProof',
             vars: [
                 {
+                    metadata: ApiDocument.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'id',
+                    name: 'document',
                     classname: 'ApiActivityProof',
-                    dataType: 'number',
-                    isPrimitiveType: true,
+                    dataType: 'ApiDocument',
+                    isPrimitiveType: false,
                     isListContainer: false,
-                    complexType: ''
+                    complexType: 'ApiDocument'
                 },
                 {
                     isReadOnly: false,
@@ -104,9 +105,9 @@ export namespace ApiActivityProof {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'validUntil',
+                    name: 'id',
                     classname: 'ApiActivityProof',
-                    dataType: 'Date',
+                    dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -123,28 +124,27 @@ export namespace ApiActivityProof {
                     complexType: ''
                 },
                 {
-                    metadata: ApiDocument.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'document',
+                    name: 'validUntil',
                     classname: 'ApiActivityProof',
-                    dataType: 'ApiDocument',
-                    isPrimitiveType: false,
+                    dataType: 'Date',
+                    isPrimitiveType: true,
                     isListContainer: false,
-                    complexType: 'ApiDocument'
+                    complexType: ''
                 },
             ],
             validators: {
-                id: [
+                document: [
                 ],
                 formalCreationDate: [
                 ],
-                validUntil: [
+                id: [
                 ],
                 type: [
                 ],
-                document: [
+                validUntil: [
                 ],
             }
         }
@@ -153,19 +153,19 @@ export namespace ApiActivityProof {
   // export const ApiActivityProofValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
+  //               document: {
   //                   validators: []
   //               },
   //               formalCreationDate: {
   //                   validators: []
   //               },
-  //               validUntil: {
+  //               id: {
   //                   validators: []
   //               },
   //               type: {
   //                   validators: []
   //               },
-  //               document: {
+  //               validUntil: {
   //                   validators: []
   //               },
   //     }

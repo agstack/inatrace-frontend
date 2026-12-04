@@ -27,12 +27,12 @@ import { ApiUserCustomer } from './apiUserCustomer';
  */
 
 export interface ApiUserCustomerAssociation { 
+    company?: ApiCompany;
     /**
      * Entity id
      */
     id?: number;
     userCustomer?: ApiUserCustomer;
-    company?: ApiCompany;
 }
 
 /**
@@ -43,12 +43,12 @@ export namespace ApiUserCustomerAssociation {
      * All properties of ApiUserCustomerAssociation.
      */
     export enum Properties {
+        company = 'company',
         /**
          * Entity id
          */
         id = 'id',
-        userCustomer = 'userCustomer',
-        company = 'company'
+        userCustomer = 'userCustomer'
     }
 
 
@@ -57,6 +57,18 @@ export namespace ApiUserCustomerAssociation {
             metadata: formMetadata,
             classname: 'ApiUserCustomerAssociation',
             vars: [
+                {
+                    metadata: ApiCompany.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'company',
+                    classname: 'ApiUserCustomerAssociation',
+                    dataType: 'ApiCompany',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiCompany'
+                },
                 {
                     isReadOnly: false,
                     isEnum: false,
@@ -80,25 +92,13 @@ export namespace ApiUserCustomerAssociation {
                     isListContainer: false,
                     complexType: 'ApiUserCustomer'
                 },
-                {
-                    metadata: ApiCompany.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'company',
-                    classname: 'ApiUserCustomerAssociation',
-                    dataType: 'ApiCompany',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiCompany'
-                },
             ],
             validators: {
+                company: [
+                ],
                 id: [
                 ],
                 userCustomer: [
-                ],
-                company: [
                 ],
             }
         }
@@ -107,13 +107,13 @@ export namespace ApiUserCustomerAssociation {
   // export const ApiUserCustomerAssociationValidationScheme = {
   //     validators: [],
   //     fields: {
+  //               company: {
+  //                   validators: []
+  //               },
   //               id: {
   //                   validators: []
   //               },
   //               userCustomer: {
-  //                   validators: []
-  //               },
-  //               company: {
   //                   validators: []
   //               },
   //     }

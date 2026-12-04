@@ -26,17 +26,17 @@
 
 export interface ApiSustainability { 
     /**
-     * environmentally friendly production, max 1000 chars
+     * CO2 footprint - If you have calculated your company CO2 footprint, please add this information
      */
-    production?: string;
+    co2Footprint?: string;
     /**
      * sustainable packaging - Describe the environmental sustainability of your packaging, max 1000 chars
      */
     packaging?: string;
     /**
-     * CO2 footprint - If you have calculated your company CO2 footprint, please add this information
+     * environmentally friendly production, max 1000 chars
      */
-    co2Footprint?: string;
+    production?: string;
 }
 
 /**
@@ -48,17 +48,17 @@ export namespace ApiSustainability {
      */
     export enum Properties {
         /**
-         * environmentally friendly production, max 1000 chars
+         * CO2 footprint - If you have calculated your company CO2 footprint, please add this information
          */
-        production = 'production',
+        co2Footprint = 'co2Footprint',
         /**
          * sustainable packaging - Describe the environmental sustainability of your packaging, max 1000 chars
          */
         packaging = 'packaging',
         /**
-         * CO2 footprint - If you have calculated your company CO2 footprint, please add this information
+         * environmentally friendly production, max 1000 chars
          */
-        co2Footprint = 'co2Footprint'
+        production = 'production'
     }
 
 
@@ -71,7 +71,7 @@ export namespace ApiSustainability {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'production',
+                    name: 'co2Footprint',
                     classname: 'ApiSustainability',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -93,7 +93,7 @@ export namespace ApiSustainability {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'co2Footprint',
+                    name: 'production',
                     classname: 'ApiSustainability',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -102,17 +102,17 @@ export namespace ApiSustainability {
                 },
             ],
             validators: {
-                production: [
+                co2Footprint: [
                         ['minlength', 0],
-                        ['maxlength', 1000],
+                        ['maxlength', 255],
                 ],
                 packaging: [
                         ['minlength', 0],
                         ['maxlength', 1000],
                 ],
-                co2Footprint: [
+                production: [
                         ['minlength', 0],
-                        ['maxlength', 255],
+                        ['maxlength', 1000],
                 ],
             }
         }
@@ -121,13 +121,13 @@ export namespace ApiSustainability {
   // export const ApiSustainabilityValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               production: {
+  //               co2Footprint: {
   //                   validators: []
   //               },
   //               packaging: {
   //                   validators: []
   //               },
-  //               co2Footprint: {
+  //               production: {
   //                   validators: []
   //               },
   //     }

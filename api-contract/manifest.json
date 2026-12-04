@@ -1,0 +1,14 @@
+{
+  "schema_version" : 1,
+  "repository" : "agstack/inatrace-backend",
+  "source_revision" : "5b819e616cf9190a3061337914ce8a0199fd15cc",
+  "source_state" : "clean",
+  "spec_file" : "openapi.json",
+  "spec_sha256" : "cb1554536d8a689c4d80c43c08de3d0a805a24aebe21d0e94f98665e4ec6a1a2",
+  "openapi_version" : "3.0.1",
+  "normalization_version" : "inatrace-openapi-v1",
+  "runtime" : {
+    "java" : "25.0.5.1",
+    "springdoc" : "3.2.0"
+  }
+}

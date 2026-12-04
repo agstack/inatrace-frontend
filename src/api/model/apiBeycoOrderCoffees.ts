@@ -28,17 +28,21 @@ import { ApiBeycoCoffee } from './apiBeycoCoffee';
 export interface ApiBeycoOrderCoffees { 
     coffee?: ApiBeycoCoffee;
     /**
-     * Is fixed price
+     * Used currency
      */
-    isFixedPrice?: boolean;
+    currency?: ApiBeycoOrderCoffees.CurrencyEnum;
+    /**
+     * Custom incoterms
+     */
+    customIncoterms?: string;
     /**
      * Incoterms
      */
     incoterms?: ApiBeycoOrderCoffees.IncotermsEnum;
     /**
-     * Custom incoterms
+     * Is fixed price
      */
-    customIncoterms?: string;
+    isFixedPrice?: boolean;
     /**
      * Price of order
      */
@@ -47,10 +51,6 @@ export interface ApiBeycoOrderCoffees {
      * Price unit
      */
     priceUnit?: ApiBeycoOrderCoffees.PriceUnitEnum;
-    /**
-     * Used currency
-     */
-    currency?: ApiBeycoOrderCoffees.CurrencyEnum;
 }
 
 /**
@@ -63,17 +63,21 @@ export namespace ApiBeycoOrderCoffees {
     export enum Properties {
         coffee = 'coffee',
         /**
-         * Is fixed price
+         * Used currency
          */
-        isFixedPrice = 'isFixedPrice',
+        currency = 'currency',
+        /**
+         * Custom incoterms
+         */
+        customIncoterms = 'customIncoterms',
         /**
          * Incoterms
          */
         incoterms = 'incoterms',
         /**
-         * Custom incoterms
+         * Is fixed price
          */
-        customIncoterms = 'customIncoterms',
+        isFixedPrice = 'isFixedPrice',
         /**
          * Price of order
          */
@@ -81,11 +85,16 @@ export namespace ApiBeycoOrderCoffees {
         /**
          * Price unit
          */
-        priceUnit = 'priceUnit',
-        /**
-         * Used currency
-         */
-        currency = 'currency'
+        priceUnit = 'priceUnit'
+    }
+
+    /**
+     * All possible values of currency.
+     */
+    export enum CurrencyEnum {
+        Usd = 'Usd',
+        UsdCt = 'UsdCt',
+        Eur = 'Eur'
     }
 
     /**
@@ -117,15 +126,6 @@ export namespace ApiBeycoOrderCoffees {
         Kg = 'Kg'
     }
 
-    /**
-     * All possible values of currency.
-     */
-    export enum CurrencyEnum {
-        Usd = 'Usd',
-        UsdCt = 'UsdCt',
-        Eur = 'Eur'
-    }
-
 
     export function formMetadata() {
         return  {
@@ -146,11 +146,23 @@ export namespace ApiBeycoOrderCoffees {
                 },
                 {
                     isReadOnly: false,
+                    isEnum: true,
+                    datatypeWithEnum: 'ApiBeycoOrderCoffees.CurrencyEnum',
+                    required: false,
+                    name: 'currency',
+                    classname: 'ApiBeycoOrderCoffees',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'isFixedPrice',
+                    name: 'customIncoterms',
                     classname: 'ApiBeycoOrderCoffees',
-                    dataType: 'boolean',
+                    dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -171,9 +183,9 @@ export namespace ApiBeycoOrderCoffees {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'customIncoterms',
+                    name: 'isFixedPrice',
                     classname: 'ApiBeycoOrderCoffees',
-                    dataType: 'string',
+                    dataType: 'boolean',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -201,35 +213,23 @@ export namespace ApiBeycoOrderCoffees {
                     isListContainer: false,
                     complexType: ''
                 },
-                {
-                    isReadOnly: false,
-                    isEnum: true,
-                    datatypeWithEnum: 'ApiBeycoOrderCoffees.CurrencyEnum',
-                    required: false,
-                    name: 'currency',
-                    classname: 'ApiBeycoOrderCoffees',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
             ],
             validators: {
                 coffee: [
                 ],
-                isFixedPrice: [
+                currency: [
+                ],
+                customIncoterms: [
                 ],
                 incoterms: [
                 ],
-                customIncoterms: [
+                isFixedPrice: [
                 ],
                 price: [
                         ['min', 0],
                         ['max', 999999999999999999],
                 ],
                 priceUnit: [
-                ],
-                currency: [
                 ],
             }
         }
@@ -241,22 +241,22 @@ export namespace ApiBeycoOrderCoffees {
   //               coffee: {
   //                   validators: []
   //               },
-  //               isFixedPrice: {
+  //               currency: {
+  //                   validators: []
+  //               },
+  //               customIncoterms: {
   //                   validators: []
   //               },
   //               incoterms: {
   //                   validators: []
   //               },
-  //               customIncoterms: {
+  //               isFixedPrice: {
   //                   validators: []
   //               },
   //               price: {
   //                   validators: []
   //               },
   //               priceUnit: {
-  //                   validators: []
-  //               },
-  //               currency: {
   //                   validators: []
   //               },
   //     }

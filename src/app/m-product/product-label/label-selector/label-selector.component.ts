@@ -1,7 +1,7 @@
 import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild, ChangeDetectionStrategy, OnDestroy } from '@angular/core';
 import { faChevronLeft, faChevronRight, faPlus, faPlusSquare } from '@fortawesome/free-solid-svg-icons';
 import { BehaviorSubject, Observable, Subscription } from 'rxjs';
-import { ApiProductLabelGet } from 'src/api/model/apiProductLabelGet';
+import { ApiProductLabelBase } from 'src/api/model/apiProductLabelBase';
 import { ThemeService } from 'src/app/shared-services/theme.service';
 import { environment } from 'src/environments/environment';
 import { UntypedFormControl } from '@angular/forms';
@@ -20,8 +20,8 @@ export class LabelSelectorComponent implements OnInit, OnDestroy {
   firstSelect = true;
   currentLabel = null;
 
-  _labels: ApiProductLabelGet[] = null
-  @Input() set labels(value: ApiProductLabelGet[]) {
+  _labels: ApiProductLabelBase[] = null
+  @Input() set labels(value: ApiProductLabelBase[]) {
     this._labels = value;
     if(this.firstSelect && value && value.length > 0) {
       this.selectItem({label: value[0], preventEmit: false})
@@ -29,7 +29,7 @@ export class LabelSelectorComponent implements OnInit, OnDestroy {
     }
   }
 
-  get labels(): ApiProductLabelGet[] {
+  get labels(): ApiProductLabelBase[] {
     return this._labels;
   }
 

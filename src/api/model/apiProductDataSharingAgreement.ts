@@ -27,14 +27,14 @@ import { ApiDocument } from './apiDocument';
 
 export interface ApiProductDataSharingAgreement { 
     /**
-     * Entity id
-     */
-    id?: number;
-    /**
      * Description of this document
      */
     description?: string;
     document?: ApiDocument;
+    /**
+     * Entity id
+     */
+    id?: number;
 }
 
 /**
@@ -46,14 +46,14 @@ export namespace ApiProductDataSharingAgreement {
      */
     export enum Properties {
         /**
-         * Entity id
-         */
-        id = 'id',
-        /**
          * Description of this document
          */
         description = 'description',
-        document = 'document'
+        document = 'document',
+        /**
+         * Entity id
+         */
+        id = 'id'
     }
 
 
@@ -62,17 +62,6 @@ export namespace ApiProductDataSharingAgreement {
             metadata: formMetadata,
             classname: 'ApiProductDataSharingAgreement',
             vars: [
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'id',
-                    classname: 'ApiProductDataSharingAgreement',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
                 {
                     isReadOnly: false,
                     isEnum: false,
@@ -96,13 +85,24 @@ export namespace ApiProductDataSharingAgreement {
                     isListContainer: false,
                     complexType: 'ApiDocument'
                 },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'id',
+                    classname: 'ApiProductDataSharingAgreement',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
             ],
             validators: {
-                id: [
-                ],
                 description: [
                 ],
                 document: [
+                ],
+                id: [
                 ],
             }
         }
@@ -111,13 +111,13 @@ export namespace ApiProductDataSharingAgreement {
   // export const ApiProductDataSharingAgreementValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
-  //                   validators: []
-  //               },
   //               description: {
   //                   validators: []
   //               },
   //               document: {
+  //                   validators: []
+  //               },
+  //               id: {
   //                   validators: []
   //               },
   //     }

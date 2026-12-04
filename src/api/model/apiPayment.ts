@@ -32,28 +32,6 @@ import { ApiUserCustomer } from './apiUserCustomer';
 
 export interface ApiPayment { 
     /**
-     * Entity id
-     */
-    id?: number;
-    /**
-     * Last updated timestamp
-     */
-    updatedTimestamp?: Date;
-    createdBy?: ApiUser;
-    updatedBy?: ApiUser;
-    /**
-     * Payment type
-     */
-    paymentType?: ApiPayment.PaymentTypeEnum;
-    /**
-     * Payment's currency
-     */
-    currency?: string;
-    /**
-     * Quantity purchased to be paid
-     */
-    purchased?: number;
-    /**
      * Payment amount paid (to a farmer or recipient company)
      */
     amount?: number;
@@ -61,24 +39,25 @@ export interface ApiPayment {
      * Payment amount paid to the collector
      */
     amountPaidToTheCollector?: number;
+    createdBy?: ApiUser;
     /**
-     * Payment total amount
+     * Payment's currency
      */
-    totalPaid?: number;
-    stockOrder?: ApiStockOrder;
+    currency?: string;
     /**
-     * Recipient type
+     * Formal creation date (for example: date on receipt)
      */
-    recipientType?: ApiPayment.RecipientTypeEnum;
+    formalCreationTime?: string;
     /**
-     * Receipt number
+     * Entity id
      */
-    receiptNumber?: string;
-    receiptDocument?: ApiDocument;
+    id?: number;
+    payingCompany?: ApiCompany;
     /**
-     * Receipt document type
+     * Payment time confirmation
      */
-    receiptDocumentType?: ApiPayment.ReceiptDocumentTypeEnum;
+    paymentConfirmedAtTime?: Date;
+    paymentConfirmedByUser?: ApiUser;
     /**
      * Payment purpose type
      */
@@ -87,15 +66,10 @@ export interface ApiPayment {
      * Payment status
      */
     paymentStatus?: ApiPayment.PaymentStatusEnum;
-    paymentConfirmedByUser?: ApiUser;
     /**
-     * Payment time confirmation
+     * Payment type
      */
-    paymentConfirmedAtTime?: Date;
-    /**
-     * Formal creation date (for example: date on receipt)
-     */
-    formalCreationTime?: string;
+    paymentType?: ApiPayment.PaymentTypeEnum;
     /**
      * Preferred way of payment
      */
@@ -104,10 +78,36 @@ export interface ApiPayment {
      * Production date
      */
     productionDate?: string;
-    payingCompany?: ApiCompany;
+    /**
+     * Quantity purchased to be paid
+     */
+    purchased?: number;
+    receiptDocument?: ApiDocument;
+    /**
+     * Receipt document type
+     */
+    receiptDocumentType?: ApiPayment.ReceiptDocumentTypeEnum;
+    /**
+     * Receipt number
+     */
+    receiptNumber?: string;
     recipientCompany?: ApiCompanyBase;
+    /**
+     * Recipient type
+     */
+    recipientType?: ApiPayment.RecipientTypeEnum;
     recipientUserCustomer?: ApiUserCustomer;
     representativeOfRecipientUserCustomer?: ApiUserCustomer;
+    stockOrder?: ApiStockOrder;
+    /**
+     * Payment total amount
+     */
+    totalPaid?: number;
+    updatedBy?: ApiUser;
+    /**
+     * Last updated timestamp
+     */
+    updatedTimestamp?: Date;
 }
 
 /**
@@ -119,28 +119,6 @@ export namespace ApiPayment {
      */
     export enum Properties {
         /**
-         * Entity id
-         */
-        id = 'id',
-        /**
-         * Last updated timestamp
-         */
-        updatedTimestamp = 'updatedTimestamp',
-        createdBy = 'createdBy',
-        updatedBy = 'updatedBy',
-        /**
-         * Payment type
-         */
-        paymentType = 'paymentType',
-        /**
-         * Payment's currency
-         */
-        currency = 'currency',
-        /**
-         * Quantity purchased to be paid
-         */
-        purchased = 'purchased',
-        /**
          * Payment amount paid (to a farmer or recipient company)
          */
         amount = 'amount',
@@ -148,24 +126,25 @@ export namespace ApiPayment {
          * Payment amount paid to the collector
          */
         amountPaidToTheCollector = 'amountPaidToTheCollector',
+        createdBy = 'createdBy',
         /**
-         * Payment total amount
+         * Payment's currency
          */
-        totalPaid = 'totalPaid',
-        stockOrder = 'stockOrder',
+        currency = 'currency',
         /**
-         * Recipient type
+         * Formal creation date (for example: date on receipt)
          */
-        recipientType = 'recipientType',
+        formalCreationTime = 'formalCreationTime',
         /**
-         * Receipt number
+         * Entity id
          */
-        receiptNumber = 'receiptNumber',
-        receiptDocument = 'receiptDocument',
+        id = 'id',
+        payingCompany = 'payingCompany',
         /**
-         * Receipt document type
+         * Payment time confirmation
          */
-        receiptDocumentType = 'receiptDocumentType',
+        paymentConfirmedAtTime = 'paymentConfirmedAtTime',
+        paymentConfirmedByUser = 'paymentConfirmedByUser',
         /**
          * Payment purpose type
          */
@@ -174,15 +153,10 @@ export namespace ApiPayment {
          * Payment status
          */
         paymentStatus = 'paymentStatus',
-        paymentConfirmedByUser = 'paymentConfirmedByUser',
         /**
-         * Payment time confirmation
+         * Payment type
          */
-        paymentConfirmedAtTime = 'paymentConfirmedAtTime',
-        /**
-         * Formal creation date (for example: date on receipt)
-         */
-        formalCreationTime = 'formalCreationTime',
+        paymentType = 'paymentType',
         /**
          * Preferred way of payment
          */
@@ -191,37 +165,36 @@ export namespace ApiPayment {
          * Production date
          */
         productionDate = 'productionDate',
-        payingCompany = 'payingCompany',
+        /**
+         * Quantity purchased to be paid
+         */
+        purchased = 'purchased',
+        receiptDocument = 'receiptDocument',
+        /**
+         * Receipt document type
+         */
+        receiptDocumentType = 'receiptDocumentType',
+        /**
+         * Receipt number
+         */
+        receiptNumber = 'receiptNumber',
         recipientCompany = 'recipientCompany',
+        /**
+         * Recipient type
+         */
+        recipientType = 'recipientType',
         recipientUserCustomer = 'recipientUserCustomer',
-        representativeOfRecipientUserCustomer = 'representativeOfRecipientUserCustomer'
-    }
-
-    /**
-     * All possible values of paymentType.
-     */
-    export enum PaymentTypeEnum {
-        CASH = 'CASH',
-        CASHVIACOLLECTOR = 'CASH_VIA_COLLECTOR',
-        BANKTRANSFER = 'BANK_TRANSFER',
-        CHEQUE = 'CHEQUE',
-        OFFSETTING = 'OFFSETTING'
-    }
-
-    /**
-     * All possible values of recipientType.
-     */
-    export enum RecipientTypeEnum {
-        COMPANY = 'COMPANY',
-        USERCUSTOMER = 'USER_CUSTOMER'
-    }
-
-    /**
-     * All possible values of receiptDocumentType.
-     */
-    export enum ReceiptDocumentTypeEnum {
-        PURCHASESHEET = 'PURCHASE_SHEET',
-        RECEIPT = 'RECEIPT'
+        representativeOfRecipientUserCustomer = 'representativeOfRecipientUserCustomer',
+        stockOrder = 'stockOrder',
+        /**
+         * Payment total amount
+         */
+        totalPaid = 'totalPaid',
+        updatedBy = 'updatedBy',
+        /**
+         * Last updated timestamp
+         */
+        updatedTimestamp = 'updatedTimestamp'
     }
 
     /**
@@ -244,6 +217,17 @@ export namespace ApiPayment {
     }
 
     /**
+     * All possible values of paymentType.
+     */
+    export enum PaymentTypeEnum {
+        CASH = 'CASH',
+        CASHVIACOLLECTOR = 'CASH_VIA_COLLECTOR',
+        BANKTRANSFER = 'BANK_TRANSFER',
+        CHEQUE = 'CHEQUE',
+        OFFSETTING = 'OFFSETTING'
+    }
+
+    /**
      * All possible values of preferredWayOfPayment.
      */
     export enum PreferredWayOfPaymentEnum {
@@ -255,92 +239,28 @@ export namespace ApiPayment {
         UNKNOWN = 'UNKNOWN'
     }
 
+    /**
+     * All possible values of receiptDocumentType.
+     */
+    export enum ReceiptDocumentTypeEnum {
+        PURCHASESHEET = 'PURCHASE_SHEET',
+        RECEIPT = 'RECEIPT'
+    }
+
+    /**
+     * All possible values of recipientType.
+     */
+    export enum RecipientTypeEnum {
+        COMPANY = 'COMPANY',
+        USERCUSTOMER = 'USER_CUSTOMER'
+    }
+
 
     export function formMetadata() {
         return  {
             metadata: formMetadata,
             classname: 'ApiPayment',
             vars: [
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'id',
-                    classname: 'ApiPayment',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'updatedTimestamp',
-                    classname: 'ApiPayment',
-                    dataType: 'Date',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    metadata: ApiUser.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'createdBy',
-                    classname: 'ApiPayment',
-                    dataType: 'ApiUser',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiUser'
-                },
-                {
-                    metadata: ApiUser.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'updatedBy',
-                    classname: 'ApiPayment',
-                    dataType: 'ApiUser',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiUser'
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: true,
-                    datatypeWithEnum: 'ApiPayment.PaymentTypeEnum',
-                    required: false,
-                    name: 'paymentType',
-                    classname: 'ApiPayment',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'currency',
-                    classname: 'ApiPayment',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'purchased',
-                    classname: 'ApiPayment',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
                 {
                     isReadOnly: false,
                     isEnum: false,
@@ -364,10 +284,44 @@ export namespace ApiPayment {
                     complexType: ''
                 },
                 {
+                    metadata: ApiUser.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'totalPaid',
+                    name: 'createdBy',
+                    classname: 'ApiPayment',
+                    dataType: 'ApiUser',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiUser'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'currency',
+                    classname: 'ApiPayment',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'formalCreationTime',
+                    classname: 'ApiPayment',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'id',
                     classname: 'ApiPayment',
                     dataType: 'number',
                     isPrimitiveType: true,
@@ -375,63 +329,39 @@ export namespace ApiPayment {
                     complexType: ''
                 },
                 {
-                    metadata: ApiStockOrder.formMetadata,
+                    metadata: ApiCompany.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'stockOrder',
+                    name: 'payingCompany',
                     classname: 'ApiPayment',
-                    dataType: 'ApiStockOrder',
+                    dataType: 'ApiCompany',
                     isPrimitiveType: false,
                     isListContainer: false,
-                    complexType: 'ApiStockOrder'
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: true,
-                    datatypeWithEnum: 'ApiPayment.RecipientTypeEnum',
-                    required: false,
-                    name: 'recipientType',
-                    classname: 'ApiPayment',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
+                    complexType: 'ApiCompany'
                 },
                 {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'receiptNumber',
+                    name: 'paymentConfirmedAtTime',
                     classname: 'ApiPayment',
-                    dataType: 'string',
+                    dataType: 'Date',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
                 },
                 {
-                    metadata: ApiDocument.formMetadata,
+                    metadata: ApiUser.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'receiptDocument',
+                    name: 'paymentConfirmedByUser',
                     classname: 'ApiPayment',
-                    dataType: 'ApiDocument',
+                    dataType: 'ApiUser',
                     isPrimitiveType: false,
                     isListContainer: false,
-                    complexType: 'ApiDocument'
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: true,
-                    datatypeWithEnum: 'ApiPayment.ReceiptDocumentTypeEnum',
-                    required: false,
-                    name: 'receiptDocumentType',
-                    classname: 'ApiPayment',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
+                    complexType: 'ApiUser'
                 },
                 {
                     isReadOnly: false,
@@ -458,33 +388,11 @@ export namespace ApiPayment {
                     complexType: ''
                 },
                 {
-                    metadata: ApiUser.formMetadata,
                     isReadOnly: false,
-                    isEnum: false,
+                    isEnum: true,
+                    datatypeWithEnum: 'ApiPayment.PaymentTypeEnum',
                     required: false,
-                    name: 'paymentConfirmedByUser',
-                    classname: 'ApiPayment',
-                    dataType: 'ApiUser',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiUser'
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'paymentConfirmedAtTime',
-                    classname: 'ApiPayment',
-                    dataType: 'Date',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'formalCreationTime',
+                    name: 'paymentType',
                     classname: 'ApiPayment',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -515,16 +423,50 @@ export namespace ApiPayment {
                     complexType: ''
                 },
                 {
-                    metadata: ApiCompany.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'payingCompany',
+                    name: 'purchased',
                     classname: 'ApiPayment',
-                    dataType: 'ApiCompany',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    metadata: ApiDocument.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'receiptDocument',
+                    classname: 'ApiPayment',
+                    dataType: 'ApiDocument',
                     isPrimitiveType: false,
                     isListContainer: false,
-                    complexType: 'ApiCompany'
+                    complexType: 'ApiDocument'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: true,
+                    datatypeWithEnum: 'ApiPayment.ReceiptDocumentTypeEnum',
+                    required: false,
+                    name: 'receiptDocumentType',
+                    classname: 'ApiPayment',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'receiptNumber',
+                    classname: 'ApiPayment',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
                 },
                 {
                     metadata: ApiCompanyBase.formMetadata,
@@ -537,6 +479,18 @@ export namespace ApiPayment {
                     isPrimitiveType: false,
                     isListContainer: false,
                     complexType: 'ApiCompanyBase'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: true,
+                    datatypeWithEnum: 'ApiPayment.RecipientTypeEnum',
+                    required: false,
+                    name: 'recipientType',
+                    classname: 'ApiPayment',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
                 },
                 {
                     metadata: ApiUserCustomer.formMetadata,
@@ -562,59 +516,105 @@ export namespace ApiPayment {
                     isListContainer: false,
                     complexType: 'ApiUserCustomer'
                 },
+                {
+                    metadata: ApiStockOrder.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'stockOrder',
+                    classname: 'ApiPayment',
+                    dataType: 'ApiStockOrder',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiStockOrder'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'totalPaid',
+                    classname: 'ApiPayment',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    metadata: ApiUser.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'updatedBy',
+                    classname: 'ApiPayment',
+                    dataType: 'ApiUser',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiUser'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'updatedTimestamp',
+                    classname: 'ApiPayment',
+                    dataType: 'Date',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
             ],
             validators: {
-                id: [
-                ],
-                updatedTimestamp: [
-                ],
-                createdBy: [
-                ],
-                updatedBy: [
-                ],
-                paymentType: [
-                ],
-                currency: [
-                ],
-                purchased: [
-                ],
                 amount: [
                 ],
                 amountPaidToTheCollector: [
                 ],
-                totalPaid: [
+                createdBy: [
                 ],
-                stockOrder: [
+                currency: [
                 ],
-                recipientType: [
+                formalCreationTime: [
                 ],
-                receiptNumber: [
+                id: [
                 ],
-                receiptDocument: [
+                payingCompany: [
                 ],
-                receiptDocumentType: [
+                paymentConfirmedAtTime: [
+                ],
+                paymentConfirmedByUser: [
                 ],
                 paymentPurposeType: [
                 ],
                 paymentStatus: [
                 ],
-                paymentConfirmedByUser: [
-                ],
-                paymentConfirmedAtTime: [
-                ],
-                formalCreationTime: [
+                paymentType: [
                 ],
                 preferredWayOfPayment: [
                 ],
                 productionDate: [
                 ],
-                payingCompany: [
+                purchased: [
+                ],
+                receiptDocument: [
+                ],
+                receiptDocumentType: [
+                ],
+                receiptNumber: [
                 ],
                 recipientCompany: [
+                ],
+                recipientType: [
                 ],
                 recipientUserCustomer: [
                 ],
                 representativeOfRecipientUserCustomer: [
+                ],
+                stockOrder: [
+                ],
+                totalPaid: [
+                ],
+                updatedBy: [
+                ],
+                updatedTimestamp: [
                 ],
             }
         }
@@ -623,49 +623,31 @@ export namespace ApiPayment {
   // export const ApiPaymentValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
-  //                   validators: []
-  //               },
-  //               updatedTimestamp: {
-  //                   validators: []
-  //               },
-  //               createdBy: {
-  //                   validators: []
-  //               },
-  //               updatedBy: {
-  //                   validators: []
-  //               },
-  //               paymentType: {
-  //                   validators: []
-  //               },
-  //               currency: {
-  //                   validators: []
-  //               },
-  //               purchased: {
-  //                   validators: []
-  //               },
   //               amount: {
   //                   validators: []
   //               },
   //               amountPaidToTheCollector: {
   //                   validators: []
   //               },
-  //               totalPaid: {
+  //               createdBy: {
   //                   validators: []
   //               },
-  //               stockOrder: {
+  //               currency: {
   //                   validators: []
   //               },
-  //               recipientType: {
+  //               formalCreationTime: {
   //                   validators: []
   //               },
-  //               receiptNumber: {
+  //               id: {
   //                   validators: []
   //               },
-  //               receiptDocument: {
+  //               payingCompany: {
   //                   validators: []
   //               },
-  //               receiptDocumentType: {
+  //               paymentConfirmedAtTime: {
+  //                   validators: []
+  //               },
+  //               paymentConfirmedByUser: {
   //                   validators: []
   //               },
   //               paymentPurposeType: {
@@ -674,13 +656,7 @@ export namespace ApiPayment {
   //               paymentStatus: {
   //                   validators: []
   //               },
-  //               paymentConfirmedByUser: {
-  //                   validators: []
-  //               },
-  //               paymentConfirmedAtTime: {
-  //                   validators: []
-  //               },
-  //               formalCreationTime: {
+  //               paymentType: {
   //                   validators: []
   //               },
   //               preferredWayOfPayment: {
@@ -689,16 +665,40 @@ export namespace ApiPayment {
   //               productionDate: {
   //                   validators: []
   //               },
-  //               payingCompany: {
+  //               purchased: {
+  //                   validators: []
+  //               },
+  //               receiptDocument: {
+  //                   validators: []
+  //               },
+  //               receiptDocumentType: {
+  //                   validators: []
+  //               },
+  //               receiptNumber: {
   //                   validators: []
   //               },
   //               recipientCompany: {
+  //                   validators: []
+  //               },
+  //               recipientType: {
   //                   validators: []
   //               },
   //               recipientUserCustomer: {
   //                   validators: []
   //               },
   //               representativeOfRecipientUserCustomer: {
+  //                   validators: []
+  //               },
+  //               stockOrder: {
+  //                   validators: []
+  //               },
+  //               totalPaid: {
+  //                   validators: []
+  //               },
+  //               updatedBy: {
+  //                   validators: []
+  //               },
+  //               updatedTimestamp: {
   //                   validators: []
   //               },
   //     }

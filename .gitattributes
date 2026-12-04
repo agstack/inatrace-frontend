@@ -1,0 +1,4 @@
+# The Angular client is generated output. Keep the generator's formatting, do
+# not report its trailing whitespace in git diff --check, and let GitHub collapse
+# it under "Generated files" during review.
+src/api/** -whitespace linguist-generated=true

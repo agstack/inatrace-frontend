@@ -41,160 +41,45 @@ import { ApiUserCustomer } from './apiUserCustomer';
 
 export interface ApiStockOrder { 
     /**
-     * Entity id
-     */
-    id?: number;
-    /**
-     * Stock order identifier
-     */
-    identifier?: string;
-    /**
-     * Timestamp indicates when stock order have been created
-     */
-    creationTimestamp?: Date;
-    /**
-     * Timestamp indicates when stock order have been updated
-     */
-    updateTimestamp?: Date;
-    createdBy?: ApiUser;
-    updatedBy?: ApiUser;
-    /**
-     * ID of the user who has created the stock order
-     */
-    creatorId?: number;
-    representativeOfProducerUserCustomer?: ApiUserCustomer;
-    producerUserCustomer?: ApiUserCustomer;
-    productionLocation?: ApiStockOrderLocation;
-    /**
      * Activity proofs
      */
     activityProofs?: Array<ApiActivityProof>;
-    /**
-     * Processing evidence fields stored values for this stock order
-     */
-    requiredEvidenceFieldValues?: Array<ApiStockOrderEvidenceFieldValue>;
-    /**
-     * Processing evidence types stored values for this stock order
-     */
-    requiredEvidenceTypeValues?: Array<ApiStockOrderEvidenceTypeValue>;
-    /**
-     * Other processing evidence documents - evidence types that can be provided but are not mandatory
-     */
-    otherEvidenceDocuments?: Array<ApiStockOrderEvidenceTypeValue>;
-    semiProduct?: ApiSemiProduct;
-    /**
-     * Option to determine price later after taking delivery
-     */
-    priceDeterminedLater?: boolean;
-    finalProduct?: ApiFinalProduct;
-    facility?: ApiFacility;
-    company?: ApiCompany;
-    measureUnitType?: ApiMeasureUnitType;
-    /**
-     * Total quantity
-     */
-    totalQuantity?: number;
-    /**
-     * Total gross quantity
-     */
-    totalGrossQuantity?: number;
-    /**
-     * Fulfilled quantity
-     */
-    fulfilledQuantity?: number;
+    available?: boolean;
     /**
      * Available quantity
      */
     availableQuantity?: number;
     /**
-     * Is stock available
+     * Balance
      */
-    isAvailable?: boolean;
+    balance?: number;
     /**
-     * Total quantity of this stock order is not within the expected range
+     * Comments
      */
-    outQuantityNotInRange?: boolean;
+    comments?: string;
+    company?: ApiCompany;
+    consumerCompanyCustomer?: ApiCompanyCustomer;
     /**
-     * Production date
+     * Cost
      */
-    productionDate?: string;
+    cost?: number;
+    createdBy?: ApiUser;
     /**
-     * Delivery time
+     * Timestamp indicates when stock order have been created
      */
-    deliveryTime?: string;
-    productOrder?: ApiProductOrder;
+    creationTimestamp?: Date;
     /**
-     * User entered Order ID when placing Quote order
+     * ID of the user who has created the stock order
      */
-    orderId?: string;
-    processingOrder?: ApiProcessingOrder;
-    /**
-     * Price per unit
-     */
-    pricePerUnit?: number;
+    creatorId?: number;
     /**
      * Currency
      */
     currency?: string;
     /**
-     * Order type
-     */
-    orderType?: ApiStockOrder.OrderTypeEnum;
-    /**
-     * The prefix for the LOT name - retrieved from the Processing action
-     */
-    lotPrefix?: string;
-    /**
-     * Internal LOT number
-     */
-    internalLotNumber?: string;
-    /**
-     * Comments
-     */
-    comments?: string;
-    /**
-     * Is women share
-     */
-    womenShare?: boolean;
-    /**
-     * Cost
-     */
-    cost?: number;
-    /**
-     * Paid
-     */
-    paid?: number;
-    /**
-     * Balance
-     */
-    balance?: number;
-    /**
-     * Preferred way of payment
-     */
-    preferredWayOfPayment?: ApiStockOrder.PreferredWayOfPaymentEnum;
-    /**
-     * SAC number
-     */
-    sacNumber?: number;
-    quoteFacility?: ApiFacility;
-    quoteCompany?: ApiCompany;
-    consumerCompanyCustomer?: ApiCompanyCustomer;
-    /**
-     * Price per unit for end customer
-     */
-    pricePerUnitForEndCustomer?: number;
-    /**
      * Currency for price per unit for end customer
      */
     currencyForEndCustomer?: string;
-    /**
-     * Organic
-     */
-    organic?: boolean;
-    /**
-     * Tare
-     */
-    tare?: number;
     /**
      * Damaged price deduction
      */
@@ -204,21 +89,136 @@ export interface ApiStockOrder {
      */
     damagedWeightDeduction?: number;
     /**
-     * Generated UUID tag for this stock order QR code
+     * Delivery time
      */
-    qrCodeTag?: string;
-    qrCodeTagFinalProduct?: ApiFinalProduct;
+    deliveryTime?: string;
+    facility?: ApiFacility;
+    finalProduct?: ApiFinalProduct;
+    /**
+     * Fulfilled quantity
+     */
+    fulfilledQuantity?: number;
+    /**
+     * Entity id
+     */
+    id?: number;
+    /**
+     * Stock order identifier
+     */
+    identifier?: string;
+    /**
+     * Internal LOT number
+     */
+    internalLotNumber?: string;
+    /**
+     * Is stock available
+     */
+    isAvailable?: boolean;
+    /**
+     * The prefix for the LOT name - retrieved from the Processing action
+     */
+    lotPrefix?: string;
+    measureUnitType?: ApiMeasureUnitType;
+    openOrder?: boolean;
+    /**
+     * User entered Order ID when placing Quote order
+     */
+    orderId?: string;
+    /**
+     * Order type
+     */
+    orderType?: ApiStockOrder.OrderTypeEnum;
+    /**
+     * Organic
+     */
+    organic?: boolean;
+    /**
+     * Other processing evidence documents - evidence types that can be provided but are not mandatory
+     */
+    otherEvidenceDocuments?: Array<ApiStockOrderEvidenceTypeValue>;
+    /**
+     * Total quantity of this stock order is not within the expected range
+     */
+    outQuantityNotInRange?: boolean;
+    /**
+     * Paid
+     */
+    paid?: number;
     /**
      * Payments for stock order
      */
     payments?: Array<ApiPayment>;
     /**
+     * Preferred way of payment
+     */
+    preferredWayOfPayment?: ApiStockOrder.PreferredWayOfPaymentEnum;
+    /**
+     * Option to determine price later after taking delivery
+     */
+    priceDeterminedLater?: boolean;
+    /**
+     * Price per unit
+     */
+    pricePerUnit?: number;
+    /**
+     * Price per unit for end customer
+     */
+    pricePerUnitForEndCustomer?: number;
+    processingOrder?: ApiProcessingOrder;
+    producerUserCustomer?: ApiUserCustomer;
+    productOrder?: ApiProductOrder;
+    /**
+     * Production date
+     */
+    productionDate?: string;
+    productionLocation?: ApiStockOrderLocation;
+    purchaseOrder?: boolean;
+    /**
+     * Generated UUID tag for this stock order QR code
+     */
+    qrCodeTag?: string;
+    qrCodeTagFinalProduct?: ApiFinalProduct;
+    quoteCompany?: ApiCompany;
+    quoteFacility?: ApiFacility;
+    /**
      * The ID from which this repacked stock order was created; This ID is generated and provided by the client; Only applicable for repacked stock orders
      */
     repackedOriginStockOrderId?: string;
-    available?: boolean;
-    purchaseOrder?: boolean;
-    openOrder?: boolean;
+    representativeOfProducerUserCustomer?: ApiUserCustomer;
+    /**
+     * Processing evidence fields stored values for this stock order
+     */
+    requiredEvidenceFieldValues?: Array<ApiStockOrderEvidenceFieldValue>;
+    /**
+     * Processing evidence types stored values for this stock order
+     */
+    requiredEvidenceTypeValues?: Array<ApiStockOrderEvidenceTypeValue>;
+    /**
+     * SAC number
+     */
+    sacNumber?: number;
+    semiProduct?: ApiSemiProduct;
+    /**
+     * Tare
+     */
+    tare?: number;
+    /**
+     * Total gross quantity
+     */
+    totalGrossQuantity?: number;
+    /**
+     * Total quantity
+     */
+    totalQuantity?: number;
+    /**
+     * Timestamp indicates when stock order have been updated
+     */
+    updateTimestamp?: Date;
+    updatedBy?: ApiUser;
+    /**
+     * Is women share
+     */
+    womenShare?: boolean;
 }
 
 /**
@@ -230,160 +230,45 @@ export namespace ApiStockOrder {
      */
     export enum Properties {
         /**
-         * Entity id
-         */
-        id = 'id',
-        /**
-         * Stock order identifier
-         */
-        identifier = 'identifier',
-        /**
-         * Timestamp indicates when stock order have been created
-         */
-        creationTimestamp = 'creationTimestamp',
-        /**
-         * Timestamp indicates when stock order have been updated
-         */
-        updateTimestamp = 'updateTimestamp',
-        createdBy = 'createdBy',
-        updatedBy = 'updatedBy',
-        /**
-         * ID of the user who has created the stock order
-         */
-        creatorId = 'creatorId',
-        representativeOfProducerUserCustomer = 'representativeOfProducerUserCustomer',
-        producerUserCustomer = 'producerUserCustomer',
-        productionLocation = 'productionLocation',
-        /**
          * Activity proofs
          */
         activityProofs = 'activityProofs',
-        /**
-         * Processing evidence fields stored values for this stock order
-         */
-        requiredEvidenceFieldValues = 'requiredEvidenceFieldValues',
-        /**
-         * Processing evidence types stored values for this stock order
-         */
-        requiredEvidenceTypeValues = 'requiredEvidenceTypeValues',
-        /**
-         * Other processing evidence documents - evidence types that can be provided but are not mandatory
-         */
-        otherEvidenceDocuments = 'otherEvidenceDocuments',
-        semiProduct = 'semiProduct',
-        /**
-         * Option to determine price later after taking delivery
-         */
-        priceDeterminedLater = 'priceDeterminedLater',
-        finalProduct = 'finalProduct',
-        facility = 'facility',
-        company = 'company',
-        measureUnitType = 'measureUnitType',
-        /**
-         * Total quantity
-         */
-        totalQuantity = 'totalQuantity',
-        /**
-         * Total gross quantity
-         */
-        totalGrossQuantity = 'totalGrossQuantity',
-        /**
-         * Fulfilled quantity
-         */
-        fulfilledQuantity = 'fulfilledQuantity',
+        available = 'available',
         /**
          * Available quantity
          */
         availableQuantity = 'availableQuantity',
         /**
-         * Is stock available
+         * Balance
          */
-        isAvailable = 'isAvailable',
+        balance = 'balance',
         /**
-         * Total quantity of this stock order is not within the expected range
+         * Comments
          */
-        outQuantityNotInRange = 'outQuantityNotInRange',
+        comments = 'comments',
+        company = 'company',
+        consumerCompanyCustomer = 'consumerCompanyCustomer',
         /**
-         * Production date
+         * Cost
          */
-        productionDate = 'productionDate',
+        cost = 'cost',
+        createdBy = 'createdBy',
         /**
-         * Delivery time
+         * Timestamp indicates when stock order have been created
          */
-        deliveryTime = 'deliveryTime',
-        productOrder = 'productOrder',
+        creationTimestamp = 'creationTimestamp',
         /**
-         * User entered Order ID when placing Quote order
+         * ID of the user who has created the stock order
          */
-        orderId = 'orderId',
-        processingOrder = 'processingOrder',
-        /**
-         * Price per unit
-         */
-        pricePerUnit = 'pricePerUnit',
+        creatorId = 'creatorId',
         /**
          * Currency
          */
         currency = 'currency',
         /**
-         * Order type
-         */
-        orderType = 'orderType',
-        /**
-         * The prefix for the LOT name - retrieved from the Processing action
-         */
-        lotPrefix = 'lotPrefix',
-        /**
-         * Internal LOT number
-         */
-        internalLotNumber = 'internalLotNumber',
-        /**
-         * Comments
-         */
-        comments = 'comments',
-        /**
-         * Is women share
-         */
-        womenShare = 'womenShare',
-        /**
-         * Cost
-         */
-        cost = 'cost',
-        /**
-         * Paid
-         */
-        paid = 'paid',
-        /**
-         * Balance
-         */
-        balance = 'balance',
-        /**
-         * Preferred way of payment
-         */
-        preferredWayOfPayment = 'preferredWayOfPayment',
-        /**
-         * SAC number
-         */
-        sacNumber = 'sacNumber',
-        quoteFacility = 'quoteFacility',
-        quoteCompany = 'quoteCompany',
-        consumerCompanyCustomer = 'consumerCompanyCustomer',
-        /**
-         * Price per unit for end customer
-         */
-        pricePerUnitForEndCustomer = 'pricePerUnitForEndCustomer',
-        /**
          * Currency for price per unit for end customer
          */
         currencyForEndCustomer = 'currencyForEndCustomer',
-        /**
-         * Organic
-         */
-        organic = 'organic',
-        /**
-         * Tare
-         */
-        tare = 'tare',
         /**
          * Damaged price deduction
          */
@@ -393,21 +278,136 @@ export namespace ApiStockOrder {
          */
         damagedWeightDeduction = 'damagedWeightDeduction',
         /**
-         * Generated UUID tag for this stock order QR code
+         * Delivery time
          */
-        qrCodeTag = 'qrCodeTag',
-        qrCodeTagFinalProduct = 'qrCodeTagFinalProduct',
+        deliveryTime = 'deliveryTime',
+        facility = 'facility',
+        finalProduct = 'finalProduct',
+        /**
+         * Fulfilled quantity
+         */
+        fulfilledQuantity = 'fulfilledQuantity',
+        /**
+         * Entity id
+         */
+        id = 'id',
+        /**
+         * Stock order identifier
+         */
+        identifier = 'identifier',
+        /**
+         * Internal LOT number
+         */
+        internalLotNumber = 'internalLotNumber',
+        /**
+         * Is stock available
+         */
+        isAvailable = 'isAvailable',
+        /**
+         * The prefix for the LOT name - retrieved from the Processing action
+         */
+        lotPrefix = 'lotPrefix',
+        measureUnitType = 'measureUnitType',
+        openOrder = 'openOrder',
+        /**
+         * User entered Order ID when placing Quote order
+         */
+        orderId = 'orderId',
+        /**
+         * Order type
+         */
+        orderType = 'orderType',
+        /**
+         * Organic
+         */
+        organic = 'organic',
+        /**
+         * Other processing evidence documents - evidence types that can be provided but are not mandatory
+         */
+        otherEvidenceDocuments = 'otherEvidenceDocuments',
+        /**
+         * Total quantity of this stock order is not within the expected range
+         */
+        outQuantityNotInRange = 'outQuantityNotInRange',
+        /**
+         * Paid
+         */
+        paid = 'paid',
         /**
          * Payments for stock order
          */
         payments = 'payments',
         /**
+         * Preferred way of payment
+         */
+        preferredWayOfPayment = 'preferredWayOfPayment',
+        /**
+         * Option to determine price later after taking delivery
+         */
+        priceDeterminedLater = 'priceDeterminedLater',
+        /**
+         * Price per unit
+         */
+        pricePerUnit = 'pricePerUnit',
+        /**
+         * Price per unit for end customer
+         */
+        pricePerUnitForEndCustomer = 'pricePerUnitForEndCustomer',
+        processingOrder = 'processingOrder',
+        producerUserCustomer = 'producerUserCustomer',
+        productOrder = 'productOrder',
+        /**
+         * Production date
+         */
+        productionDate = 'productionDate',
+        productionLocation = 'productionLocation',
+        purchaseOrder = 'purchaseOrder',
+        /**
+         * Generated UUID tag for this stock order QR code
+         */
+        qrCodeTag = 'qrCodeTag',
+        qrCodeTagFinalProduct = 'qrCodeTagFinalProduct',
+        quoteCompany = 'quoteCompany',
+        quoteFacility = 'quoteFacility',
+        /**
          * The ID from which this repacked stock order was created; This ID is generated and provided by the client; Only applicable for repacked stock orders
          */
         repackedOriginStockOrderId = 'repackedOriginStockOrderId',
-        available = 'available',
-        purchaseOrder = 'purchaseOrder',
-        openOrder = 'openOrder'
+        representativeOfProducerUserCustomer = 'representativeOfProducerUserCustomer',
+        /**
+         * Processing evidence fields stored values for this stock order
+         */
+        requiredEvidenceFieldValues = 'requiredEvidenceFieldValues',
+        /**
+         * Processing evidence types stored values for this stock order
+         */
+        requiredEvidenceTypeValues = 'requiredEvidenceTypeValues',
+        /**
+         * SAC number
+         */
+        sacNumber = 'sacNumber',
+        semiProduct = 'semiProduct',
+        /**
+         * Tare
+         */
+        tare = 'tare',
+        /**
+         * Total gross quantity
+         */
+        totalGrossQuantity = 'totalGrossQuantity',
+        /**
+         * Total quantity
+         */
+        totalQuantity = 'totalQuantity',
+        /**
+         * Timestamp indicates when stock order have been updated
+         */
+        updateTimestamp = 'updateTimestamp',
+        updatedBy = 'updatedBy',
+        /**
+         * Is women share
+         */
+        womenShare = 'womenShare'
     }
 
     /**
@@ -439,121 +439,6 @@ export namespace ApiStockOrder {
             classname: 'ApiStockOrder',
             vars: [
                 {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'id',
-                    classname: 'ApiStockOrder',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'identifier',
-                    classname: 'ApiStockOrder',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'creationTimestamp',
-                    classname: 'ApiStockOrder',
-                    dataType: 'Date',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'updateTimestamp',
-                    classname: 'ApiStockOrder',
-                    dataType: 'Date',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    metadata: ApiUser.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'createdBy',
-                    classname: 'ApiStockOrder',
-                    dataType: 'ApiUser',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiUser'
-                },
-                {
-                    metadata: ApiUser.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'updatedBy',
-                    classname: 'ApiStockOrder',
-                    dataType: 'ApiUser',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiUser'
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'creatorId',
-                    classname: 'ApiStockOrder',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    metadata: ApiUserCustomer.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'representativeOfProducerUserCustomer',
-                    classname: 'ApiStockOrder',
-                    dataType: 'ApiUserCustomer',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiUserCustomer'
-                },
-                {
-                    metadata: ApiUserCustomer.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'producerUserCustomer',
-                    classname: 'ApiStockOrder',
-                    dataType: 'ApiUserCustomer',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiUserCustomer'
-                },
-                {
-                    metadata: ApiStockOrderLocation.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'productionLocation',
-                    classname: 'ApiStockOrder',
-                    dataType: 'ApiStockOrderLocation',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiStockOrderLocation'
-                },
-                {
                     metadata: ApiActivityProof.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
@@ -566,141 +451,12 @@ export namespace ApiStockOrder {
                     complexType: 'ApiActivityProof'
                 },
                 {
-                    metadata: ApiStockOrderEvidenceFieldValue.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'requiredEvidenceFieldValues',
-                    classname: 'ApiStockOrder',
-                    dataType: 'Array&lt;ApiStockOrderEvidenceFieldValue&gt;',
-                    isPrimitiveType: false,
-                    isListContainer: true,
-                    complexType: 'ApiStockOrderEvidenceFieldValue'
-                },
-                {
-                    metadata: ApiStockOrderEvidenceTypeValue.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'requiredEvidenceTypeValues',
-                    classname: 'ApiStockOrder',
-                    dataType: 'Array&lt;ApiStockOrderEvidenceTypeValue&gt;',
-                    isPrimitiveType: false,
-                    isListContainer: true,
-                    complexType: 'ApiStockOrderEvidenceTypeValue'
-                },
-                {
-                    metadata: ApiStockOrderEvidenceTypeValue.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'otherEvidenceDocuments',
-                    classname: 'ApiStockOrder',
-                    dataType: 'Array&lt;ApiStockOrderEvidenceTypeValue&gt;',
-                    isPrimitiveType: false,
-                    isListContainer: true,
-                    complexType: 'ApiStockOrderEvidenceTypeValue'
-                },
-                {
-                    metadata: ApiSemiProduct.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'semiProduct',
-                    classname: 'ApiStockOrder',
-                    dataType: 'ApiSemiProduct',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiSemiProduct'
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'priceDeterminedLater',
+                    name: 'available',
                     classname: 'ApiStockOrder',
                     dataType: 'boolean',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    metadata: ApiFinalProduct.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'finalProduct',
-                    classname: 'ApiStockOrder',
-                    dataType: 'ApiFinalProduct',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiFinalProduct'
-                },
-                {
-                    metadata: ApiFacility.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'facility',
-                    classname: 'ApiStockOrder',
-                    dataType: 'ApiFacility',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiFacility'
-                },
-                {
-                    metadata: ApiCompany.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'company',
-                    classname: 'ApiStockOrder',
-                    dataType: 'ApiCompany',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiCompany'
-                },
-                {
-                    metadata: ApiMeasureUnitType.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'measureUnitType',
-                    classname: 'ApiStockOrder',
-                    dataType: 'ApiMeasureUnitType',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiMeasureUnitType'
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'totalQuantity',
-                    classname: 'ApiStockOrder',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'totalGrossQuantity',
-                    classname: 'ApiStockOrder',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'fulfilledQuantity',
-                    classname: 'ApiStockOrder',
-                    dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -720,133 +476,9 @@ export namespace ApiStockOrder {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'isAvailable',
-                    classname: 'ApiStockOrder',
-                    dataType: 'boolean',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'outQuantityNotInRange',
-                    classname: 'ApiStockOrder',
-                    dataType: 'boolean',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'productionDate',
-                    classname: 'ApiStockOrder',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'deliveryTime',
-                    classname: 'ApiStockOrder',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    metadata: ApiProductOrder.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'productOrder',
-                    classname: 'ApiStockOrder',
-                    dataType: 'ApiProductOrder',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiProductOrder'
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'orderId',
-                    classname: 'ApiStockOrder',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    metadata: ApiProcessingOrder.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'processingOrder',
-                    classname: 'ApiStockOrder',
-                    dataType: 'ApiProcessingOrder',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiProcessingOrder'
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'pricePerUnit',
+                    name: 'balance',
                     classname: 'ApiStockOrder',
                     dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'currency',
-                    classname: 'ApiStockOrder',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: true,
-                    datatypeWithEnum: 'ApiStockOrder.OrderTypeEnum',
-                    required: false,
-                    name: 'orderType',
-                    classname: 'ApiStockOrder',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'lotPrefix',
-                    classname: 'ApiStockOrder',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'internalLotNumber',
-                    classname: 'ApiStockOrder',
-                    dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -863,90 +495,11 @@ export namespace ApiStockOrder {
                     complexType: ''
                 },
                 {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'womenShare',
-                    classname: 'ApiStockOrder',
-                    dataType: 'boolean',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'cost',
-                    classname: 'ApiStockOrder',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'paid',
-                    classname: 'ApiStockOrder',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'balance',
-                    classname: 'ApiStockOrder',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: true,
-                    datatypeWithEnum: 'ApiStockOrder.PreferredWayOfPaymentEnum',
-                    required: false,
-                    name: 'preferredWayOfPayment',
-                    classname: 'ApiStockOrder',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'sacNumber',
-                    classname: 'ApiStockOrder',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    metadata: ApiFacility.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'quoteFacility',
-                    classname: 'ApiStockOrder',
-                    dataType: 'ApiFacility',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiFacility'
-                },
-                {
                     metadata: ApiCompany.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'quoteCompany',
+                    name: 'company',
                     classname: 'ApiStockOrder',
                     dataType: 'ApiCompany',
                     isPrimitiveType: false,
@@ -969,9 +522,54 @@ export namespace ApiStockOrder {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'pricePerUnitForEndCustomer',
+                    name: 'cost',
                     classname: 'ApiStockOrder',
                     dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    metadata: ApiUser.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'createdBy',
+                    classname: 'ApiStockOrder',
+                    dataType: 'ApiUser',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiUser'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'creationTimestamp',
+                    classname: 'ApiStockOrder',
+                    dataType: 'Date',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'creatorId',
+                    classname: 'ApiStockOrder',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'currency',
+                    classname: 'ApiStockOrder',
+                    dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -983,28 +581,6 @@ export namespace ApiStockOrder {
                     name: 'currencyForEndCustomer',
                     classname: 'ApiStockOrder',
                     dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'organic',
-                    classname: 'ApiStockOrder',
-                    dataType: 'boolean',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'tare',
-                    classname: 'ApiStockOrder',
-                    dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -1035,6 +611,325 @@ export namespace ApiStockOrder {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
+                    name: 'deliveryTime',
+                    classname: 'ApiStockOrder',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    metadata: ApiFacility.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'facility',
+                    classname: 'ApiStockOrder',
+                    dataType: 'ApiFacility',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiFacility'
+                },
+                {
+                    metadata: ApiFinalProduct.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'finalProduct',
+                    classname: 'ApiStockOrder',
+                    dataType: 'ApiFinalProduct',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiFinalProduct'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'fulfilledQuantity',
+                    classname: 'ApiStockOrder',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'id',
+                    classname: 'ApiStockOrder',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'identifier',
+                    classname: 'ApiStockOrder',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'internalLotNumber',
+                    classname: 'ApiStockOrder',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'isAvailable',
+                    classname: 'ApiStockOrder',
+                    dataType: 'boolean',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'lotPrefix',
+                    classname: 'ApiStockOrder',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    metadata: ApiMeasureUnitType.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'measureUnitType',
+                    classname: 'ApiStockOrder',
+                    dataType: 'ApiMeasureUnitType',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiMeasureUnitType'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'openOrder',
+                    classname: 'ApiStockOrder',
+                    dataType: 'boolean',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'orderId',
+                    classname: 'ApiStockOrder',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: true,
+                    datatypeWithEnum: 'ApiStockOrder.OrderTypeEnum',
+                    required: false,
+                    name: 'orderType',
+                    classname: 'ApiStockOrder',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'organic',
+                    classname: 'ApiStockOrder',
+                    dataType: 'boolean',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    metadata: ApiStockOrderEvidenceTypeValue.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'otherEvidenceDocuments',
+                    classname: 'ApiStockOrder',
+                    dataType: 'Array&lt;ApiStockOrderEvidenceTypeValue&gt;',
+                    isPrimitiveType: false,
+                    isListContainer: true,
+                    complexType: 'ApiStockOrderEvidenceTypeValue'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'outQuantityNotInRange',
+                    classname: 'ApiStockOrder',
+                    dataType: 'boolean',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'paid',
+                    classname: 'ApiStockOrder',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    metadata: ApiPayment.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'payments',
+                    classname: 'ApiStockOrder',
+                    dataType: 'Array&lt;ApiPayment&gt;',
+                    isPrimitiveType: false,
+                    isListContainer: true,
+                    complexType: 'ApiPayment'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: true,
+                    datatypeWithEnum: 'ApiStockOrder.PreferredWayOfPaymentEnum',
+                    required: false,
+                    name: 'preferredWayOfPayment',
+                    classname: 'ApiStockOrder',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'priceDeterminedLater',
+                    classname: 'ApiStockOrder',
+                    dataType: 'boolean',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'pricePerUnit',
+                    classname: 'ApiStockOrder',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'pricePerUnitForEndCustomer',
+                    classname: 'ApiStockOrder',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    metadata: ApiProcessingOrder.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'processingOrder',
+                    classname: 'ApiStockOrder',
+                    dataType: 'ApiProcessingOrder',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiProcessingOrder'
+                },
+                {
+                    metadata: ApiUserCustomer.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'producerUserCustomer',
+                    classname: 'ApiStockOrder',
+                    dataType: 'ApiUserCustomer',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiUserCustomer'
+                },
+                {
+                    metadata: ApiProductOrder.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'productOrder',
+                    classname: 'ApiStockOrder',
+                    dataType: 'ApiProductOrder',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiProductOrder'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'productionDate',
+                    classname: 'ApiStockOrder',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    metadata: ApiStockOrderLocation.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'productionLocation',
+                    classname: 'ApiStockOrder',
+                    dataType: 'ApiStockOrderLocation',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiStockOrderLocation'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'purchaseOrder',
+                    classname: 'ApiStockOrder',
+                    dataType: 'boolean',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
                     name: 'qrCodeTag',
                     classname: 'ApiStockOrder',
                     dataType: 'string',
@@ -1055,16 +950,28 @@ export namespace ApiStockOrder {
                     complexType: 'ApiFinalProduct'
                 },
                 {
-                    metadata: ApiPayment.formMetadata,
+                    metadata: ApiCompany.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'payments',
+                    name: 'quoteCompany',
                     classname: 'ApiStockOrder',
-                    dataType: 'Array&lt;ApiPayment&gt;',
+                    dataType: 'ApiCompany',
                     isPrimitiveType: false,
-                    isListContainer: true,
-                    complexType: 'ApiPayment'
+                    isListContainer: false,
+                    complexType: 'ApiCompany'
+                },
+                {
+                    metadata: ApiFacility.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'quoteFacility',
+                    classname: 'ApiStockOrder',
+                    dataType: 'ApiFacility',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiFacility'
                 },
                 {
                     isReadOnly: false,
@@ -1078,12 +985,71 @@ export namespace ApiStockOrder {
                     complexType: ''
                 },
                 {
+                    metadata: ApiUserCustomer.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'available',
+                    name: 'representativeOfProducerUserCustomer',
                     classname: 'ApiStockOrder',
-                    dataType: 'boolean',
+                    dataType: 'ApiUserCustomer',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiUserCustomer'
+                },
+                {
+                    metadata: ApiStockOrderEvidenceFieldValue.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'requiredEvidenceFieldValues',
+                    classname: 'ApiStockOrder',
+                    dataType: 'Array&lt;ApiStockOrderEvidenceFieldValue&gt;',
+                    isPrimitiveType: false,
+                    isListContainer: true,
+                    complexType: 'ApiStockOrderEvidenceFieldValue'
+                },
+                {
+                    metadata: ApiStockOrderEvidenceTypeValue.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'requiredEvidenceTypeValues',
+                    classname: 'ApiStockOrder',
+                    dataType: 'Array&lt;ApiStockOrderEvidenceTypeValue&gt;',
+                    isPrimitiveType: false,
+                    isListContainer: true,
+                    complexType: 'ApiStockOrderEvidenceTypeValue'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'sacNumber',
+                    classname: 'ApiStockOrder',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    metadata: ApiSemiProduct.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'semiProduct',
+                    classname: 'ApiStockOrder',
+                    dataType: 'ApiSemiProduct',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiSemiProduct'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'tare',
+                    classname: 'ApiStockOrder',
+                    dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -1092,9 +1058,9 @@ export namespace ApiStockOrder {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'purchaseOrder',
+                    name: 'totalGrossQuantity',
                     classname: 'ApiStockOrder',
-                    dataType: 'boolean',
+                    dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -1103,7 +1069,41 @@ export namespace ApiStockOrder {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'openOrder',
+                    name: 'totalQuantity',
+                    classname: 'ApiStockOrder',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'updateTimestamp',
+                    classname: 'ApiStockOrder',
+                    dataType: 'Date',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    metadata: ApiUser.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'updatedBy',
+                    classname: 'ApiStockOrder',
+                    dataType: 'ApiUser',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiUser'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'womenShare',
                     classname: 'ApiStockOrder',
                     dataType: 'boolean',
                     isPrimitiveType: true,
@@ -1112,123 +1112,123 @@ export namespace ApiStockOrder {
                 },
             ],
             validators: {
-                id: [
-                ],
-                identifier: [
-                ],
-                creationTimestamp: [
-                ],
-                updateTimestamp: [
-                ],
-                createdBy: [
-                ],
-                updatedBy: [
-                ],
-                creatorId: [
-                ],
-                representativeOfProducerUserCustomer: [
-                ],
-                producerUserCustomer: [
-                ],
-                productionLocation: [
-                ],
                 activityProofs: [
                 ],
-                requiredEvidenceFieldValues: [
-                ],
-                requiredEvidenceTypeValues: [
-                ],
-                otherEvidenceDocuments: [
-                ],
-                semiProduct: [
-                ],
-                priceDeterminedLater: [
-                ],
-                finalProduct: [
-                ],
-                facility: [
-                ],
-                company: [
-                ],
-                measureUnitType: [
-                ],
-                totalQuantity: [
-                ],
-                totalGrossQuantity: [
-                ],
-                fulfilledQuantity: [
+                available: [
                 ],
                 availableQuantity: [
                 ],
-                isAvailable: [
-                ],
-                outQuantityNotInRange: [
-                ],
-                productionDate: [
-                ],
-                deliveryTime: [
-                ],
-                productOrder: [
-                ],
-                orderId: [
-                ],
-                processingOrder: [
-                ],
-                pricePerUnit: [
-                ],
-                currency: [
-                ],
-                orderType: [
-                ],
-                lotPrefix: [
-                ],
-                internalLotNumber: [
+                balance: [
                 ],
                 comments: [
                 ],
-                womenShare: [
-                ],
-                cost: [
-                ],
-                paid: [
-                ],
-                balance: [
-                ],
-                preferredWayOfPayment: [
-                ],
-                sacNumber: [
-                ],
-                quoteFacility: [
-                ],
-                quoteCompany: [
+                company: [
                 ],
                 consumerCompanyCustomer: [
                 ],
-                pricePerUnitForEndCustomer: [
+                cost: [
+                ],
+                createdBy: [
+                ],
+                creationTimestamp: [
+                ],
+                creatorId: [
+                ],
+                currency: [
                 ],
                 currencyForEndCustomer: [
-                ],
-                organic: [
-                ],
-                tare: [
                 ],
                 damagedPriceDeduction: [
                 ],
                 damagedWeightDeduction: [
                 ],
+                deliveryTime: [
+                ],
+                facility: [
+                ],
+                finalProduct: [
+                ],
+                fulfilledQuantity: [
+                ],
+                id: [
+                ],
+                identifier: [
+                ],
+                internalLotNumber: [
+                ],
+                isAvailable: [
+                ],
+                lotPrefix: [
+                ],
+                measureUnitType: [
+                ],
+                openOrder: [
+                ],
+                orderId: [
+                ],
+                orderType: [
+                ],
+                organic: [
+                ],
+                otherEvidenceDocuments: [
+                ],
+                outQuantityNotInRange: [
+                ],
+                paid: [
+                ],
+                payments: [
+                ],
+                preferredWayOfPayment: [
+                ],
+                priceDeterminedLater: [
+                ],
+                pricePerUnit: [
+                ],
+                pricePerUnitForEndCustomer: [
+                ],
+                processingOrder: [
+                ],
+                producerUserCustomer: [
+                ],
+                productOrder: [
+                ],
+                productionDate: [
+                ],
+                productionLocation: [
+                ],
+                purchaseOrder: [
+                ],
                 qrCodeTag: [
                 ],
                 qrCodeTagFinalProduct: [
                 ],
-                payments: [
+                quoteCompany: [
+                ],
+                quoteFacility: [
                 ],
                 repackedOriginStockOrderId: [
                 ],
-                available: [
+                representativeOfProducerUserCustomer: [
                 ],
-                purchaseOrder: [
+                requiredEvidenceFieldValues: [
                 ],
-                openOrder: [
+                requiredEvidenceTypeValues: [
+                ],
+                sacNumber: [
+                ],
+                semiProduct: [
+                ],
+                tare: [
+                ],
+                totalGrossQuantity: [
+                ],
+                totalQuantity: [
+                ],
+                updateTimestamp: [
+                ],
+                updatedBy: [
+                ],
+                womenShare: [
                 ],
             }
         }
@@ -1237,154 +1237,43 @@ export namespace ApiStockOrder {
   // export const ApiStockOrderValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
-  //                   validators: []
-  //               },
-  //               identifier: {
-  //                   validators: []
-  //               },
-  //               creationTimestamp: {
-  //                   validators: []
-  //               },
-  //               updateTimestamp: {
-  //                   validators: []
-  //               },
-  //               createdBy: {
-  //                   validators: []
-  //               },
-  //               updatedBy: {
-  //                   validators: []
-  //               },
-  //               creatorId: {
-  //                   validators: []
-  //               },
-  //               representativeOfProducerUserCustomer: {
-  //                   validators: []
-  //               },
-  //               producerUserCustomer: {
-  //                   validators: []
-  //               },
-  //               productionLocation: {
-  //                   validators: []
-  //               },
   //               activityProofs: {
   //                   validators: []
   //               },
-  //               requiredEvidenceFieldValues: {
-  //                   validators: []
-  //               },
-  //               requiredEvidenceTypeValues: {
-  //                   validators: []
-  //               },
-  //               otherEvidenceDocuments: {
-  //                   validators: []
-  //               },
-  //               semiProduct: {
-  //                   validators: []
-  //               },
-  //               priceDeterminedLater: {
-  //                   validators: []
-  //               },
-  //               finalProduct: {
-  //                   validators: []
-  //               },
-  //               facility: {
-  //                   validators: []
-  //               },
-  //               company: {
-  //                   validators: []
-  //               },
-  //               measureUnitType: {
-  //                   validators: []
-  //               },
-  //               totalQuantity: {
-  //                   validators: []
-  //               },
-  //               totalGrossQuantity: {
-  //                   validators: []
-  //               },
-  //               fulfilledQuantity: {
+  //               available: {
   //                   validators: []
   //               },
   //               availableQuantity: {
   //                   validators: []
   //               },
-  //               isAvailable: {
-  //                   validators: []
-  //               },
-  //               outQuantityNotInRange: {
-  //                   validators: []
-  //               },
-  //               productionDate: {
-  //                   validators: []
-  //               },
-  //               deliveryTime: {
-  //                   validators: []
-  //               },
-  //               productOrder: {
-  //                   validators: []
-  //               },
-  //               orderId: {
-  //                   validators: []
-  //               },
-  //               processingOrder: {
-  //                   validators: []
-  //               },
-  //               pricePerUnit: {
-  //                   validators: []
-  //               },
-  //               currency: {
-  //                   validators: []
-  //               },
-  //               orderType: {
-  //                   validators: []
-  //               },
-  //               lotPrefix: {
-  //                   validators: []
-  //               },
-  //               internalLotNumber: {
+  //               balance: {
   //                   validators: []
   //               },
   //               comments: {
   //                   validators: []
   //               },
-  //               womenShare: {
-  //                   validators: []
-  //               },
-  //               cost: {
-  //                   validators: []
-  //               },
-  //               paid: {
-  //                   validators: []
-  //               },
-  //               balance: {
-  //                   validators: []
-  //               },
-  //               preferredWayOfPayment: {
-  //                   validators: []
-  //               },
-  //               sacNumber: {
-  //                   validators: []
-  //               },
-  //               quoteFacility: {
-  //                   validators: []
-  //               },
-  //               quoteCompany: {
+  //               company: {
   //                   validators: []
   //               },
   //               consumerCompanyCustomer: {
   //                   validators: []
   //               },
-  //               pricePerUnitForEndCustomer: {
+  //               cost: {
+  //                   validators: []
+  //               },
+  //               createdBy: {
+  //                   validators: []
+  //               },
+  //               creationTimestamp: {
+  //                   validators: []
+  //               },
+  //               creatorId: {
+  //                   validators: []
+  //               },
+  //               currency: {
   //                   validators: []
   //               },
   //               currencyForEndCustomer: {
-  //                   validators: []
-  //               },
-  //               organic: {
-  //                   validators: []
-  //               },
-  //               tare: {
   //                   validators: []
   //               },
   //               damagedPriceDeduction: {
@@ -1393,25 +1282,136 @@ export namespace ApiStockOrder {
   //               damagedWeightDeduction: {
   //                   validators: []
   //               },
+  //               deliveryTime: {
+  //                   validators: []
+  //               },
+  //               facility: {
+  //                   validators: []
+  //               },
+  //               finalProduct: {
+  //                   validators: []
+  //               },
+  //               fulfilledQuantity: {
+  //                   validators: []
+  //               },
+  //               id: {
+  //                   validators: []
+  //               },
+  //               identifier: {
+  //                   validators: []
+  //               },
+  //               internalLotNumber: {
+  //                   validators: []
+  //               },
+  //               isAvailable: {
+  //                   validators: []
+  //               },
+  //               lotPrefix: {
+  //                   validators: []
+  //               },
+  //               measureUnitType: {
+  //                   validators: []
+  //               },
+  //               openOrder: {
+  //                   validators: []
+  //               },
+  //               orderId: {
+  //                   validators: []
+  //               },
+  //               orderType: {
+  //                   validators: []
+  //               },
+  //               organic: {
+  //                   validators: []
+  //               },
+  //               otherEvidenceDocuments: {
+  //                   validators: []
+  //               },
+  //               outQuantityNotInRange: {
+  //                   validators: []
+  //               },
+  //               paid: {
+  //                   validators: []
+  //               },
+  //               payments: {
+  //                   validators: []
+  //               },
+  //               preferredWayOfPayment: {
+  //                   validators: []
+  //               },
+  //               priceDeterminedLater: {
+  //                   validators: []
+  //               },
+  //               pricePerUnit: {
+  //                   validators: []
+  //               },
+  //               pricePerUnitForEndCustomer: {
+  //                   validators: []
+  //               },
+  //               processingOrder: {
+  //                   validators: []
+  //               },
+  //               producerUserCustomer: {
+  //                   validators: []
+  //               },
+  //               productOrder: {
+  //                   validators: []
+  //               },
+  //               productionDate: {
+  //                   validators: []
+  //               },
+  //               productionLocation: {
+  //                   validators: []
+  //               },
+  //               purchaseOrder: {
+  //                   validators: []
+  //               },
   //               qrCodeTag: {
   //                   validators: []
   //               },
   //               qrCodeTagFinalProduct: {
   //                   validators: []
   //               },
-  //               payments: {
+  //               quoteCompany: {
+  //                   validators: []
+  //               },
+  //               quoteFacility: {
   //                   validators: []
   //               },
   //               repackedOriginStockOrderId: {
   //                   validators: []
   //               },
-  //               available: {
+  //               representativeOfProducerUserCustomer: {
   //                   validators: []
   //               },
-  //               purchaseOrder: {
+  //               requiredEvidenceFieldValues: {
   //                   validators: []
   //               },
-  //               openOrder: {
+  //               requiredEvidenceTypeValues: {
+  //                   validators: []
+  //               },
+  //               sacNumber: {
+  //                   validators: []
+  //               },
+  //               semiProduct: {
+  //                   validators: []
+  //               },
+  //               tare: {
+  //                   validators: []
+  //               },
+  //               totalGrossQuantity: {
+  //                   validators: []
+  //               },
+  //               totalQuantity: {
+  //                   validators: []
+  //               },
+  //               updateTimestamp: {
+  //                   validators: []
+  //               },
+  //               updatedBy: {
+  //                   validators: []
+  //               },
+  //               womenShare: {
   //                   validators: []
   //               },
   //     }

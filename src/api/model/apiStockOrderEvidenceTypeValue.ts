@@ -27,22 +27,22 @@ import { ApiDocument } from './apiDocument';
 
 export interface ApiStockOrderEvidenceTypeValue { 
     /**
-     * The id of the Processing evidence type from the codebook
+     * The date of the document upload
      */
-    evidenceTypeId?: number;
+    date?: Date;
+    document?: ApiDocument;
     /**
      * The field code of the Processing evidence type from the codebook
      */
     evidenceTypeCode?: string;
     /**
+     * The id of the Processing evidence type from the codebook
+     */
+    evidenceTypeId?: number;
+    /**
      * The field label of the Processing evidence type from the codebook
      */
     evidenceTypeLabel?: string;
-    /**
-     * The date of the document upload
-     */
-    date?: Date;
-    document?: ApiDocument;
 }
 
 /**
@@ -54,22 +54,22 @@ export namespace ApiStockOrderEvidenceTypeValue {
      */
     export enum Properties {
         /**
-         * The id of the Processing evidence type from the codebook
+         * The date of the document upload
          */
-        evidenceTypeId = 'evidenceTypeId',
+        date = 'date',
+        document = 'document',
         /**
          * The field code of the Processing evidence type from the codebook
          */
         evidenceTypeCode = 'evidenceTypeCode',
         /**
+         * The id of the Processing evidence type from the codebook
+         */
+        evidenceTypeId = 'evidenceTypeId',
+        /**
          * The field label of the Processing evidence type from the codebook
          */
-        evidenceTypeLabel = 'evidenceTypeLabel',
-        /**
-         * The date of the document upload
-         */
-        date = 'date',
-        document = 'document'
+        evidenceTypeLabel = 'evidenceTypeLabel'
     }
 
 
@@ -78,39 +78,6 @@ export namespace ApiStockOrderEvidenceTypeValue {
             metadata: formMetadata,
             classname: 'ApiStockOrderEvidenceTypeValue',
             vars: [
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'evidenceTypeId',
-                    classname: 'ApiStockOrderEvidenceTypeValue',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'evidenceTypeCode',
-                    classname: 'ApiStockOrderEvidenceTypeValue',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'evidenceTypeLabel',
-                    classname: 'ApiStockOrderEvidenceTypeValue',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
                 {
                     isReadOnly: false,
                     isEnum: false,
@@ -134,17 +101,50 @@ export namespace ApiStockOrderEvidenceTypeValue {
                     isListContainer: false,
                     complexType: 'ApiDocument'
                 },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'evidenceTypeCode',
+                    classname: 'ApiStockOrderEvidenceTypeValue',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'evidenceTypeId',
+                    classname: 'ApiStockOrderEvidenceTypeValue',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'evidenceTypeLabel',
+                    classname: 'ApiStockOrderEvidenceTypeValue',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
             ],
             validators: {
-                evidenceTypeId: [
-                ],
-                evidenceTypeCode: [
-                ],
-                evidenceTypeLabel: [
-                ],
                 date: [
                 ],
                 document: [
+                ],
+                evidenceTypeCode: [
+                ],
+                evidenceTypeId: [
+                ],
+                evidenceTypeLabel: [
                 ],
             }
         }
@@ -153,19 +153,19 @@ export namespace ApiStockOrderEvidenceTypeValue {
   // export const ApiStockOrderEvidenceTypeValueValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               evidenceTypeId: {
+  //               date: {
+  //                   validators: []
+  //               },
+  //               document: {
   //                   validators: []
   //               },
   //               evidenceTypeCode: {
   //                   validators: []
   //               },
+  //               evidenceTypeId: {
+  //                   validators: []
+  //               },
   //               evidenceTypeLabel: {
-  //                   validators: []
-  //               },
-  //               date: {
-  //                   validators: []
-  //               },
-  //               document: {
   //                   validators: []
   //               },
   //     }

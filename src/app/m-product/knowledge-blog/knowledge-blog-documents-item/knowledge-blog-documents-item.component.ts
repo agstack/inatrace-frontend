@@ -5,7 +5,6 @@ import { faStamp } from '@fortawesome/free-solid-svg-icons';
 import { FileSaverService } from 'ngx-filesaver';
 import { CommonControllerService } from 'src/api/api/commonController.service';
 import { ApiDocument } from 'src/api/model/apiDocument';
-import { ApiKnowledgeBlogPart } from 'src/api/model/apiKnowledgeBlogPart';
 import { GenericEditableItemComponent } from 'src/app/shared/generic-editable-item/generic-editable-item.component';
 import { GlobalEventManagerService } from 'src/app/core/global-event-manager.service';
 import { defaultEmptyObject, generateFormFromMetadata } from 'src/shared/utils';
@@ -17,7 +16,7 @@ import { defaultEmptyObject, generateFormFromMetadata } from 'src/shared/utils';
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
-export class KnowledgeBlogDocumentsItemComponent extends GenericEditableItemComponent<ApiKnowledgeBlogPart> {
+export class KnowledgeBlogDocumentsItemComponent extends GenericEditableItemComponent<ApiDocument> {
 
   constructor(
     protected globalEventsManager: GlobalEventManagerService,

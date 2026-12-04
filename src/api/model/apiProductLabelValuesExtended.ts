@@ -28,56 +28,56 @@ import { ApiProductLabelFieldValue } from './apiProductLabelFieldValue';
  */
 
 export interface ApiProductLabelValuesExtended { 
-    /**
-     * Entity id
-     */
-    id?: number;
-    /**
-     * Product id
-     */
-    productId?: number;
-    /**
-     * Product label status
-     */
-    status?: ApiProductLabelValuesExtended.StatusEnum;
-    /**
-     * Product label uuid (for url)
-     */
-    uuid?: string;
-    /**
-     * label title
-     */
-    title?: string;
-    /**
-     * Label language
-     */
-    language?: ApiProductLabelValuesExtended.LanguageEnum;
-    /**
-     * Fields
-     */
-    fields?: Array<ApiProductLabelFieldValue>;
-    /**
-     * Number of batches
-     */
-    numberOfBatches?: number;
+    businessToCustomerSettings?: ApiBusinessToCustomerSettings;
     /**
      * Number of true 'checkAuthenticity' fields over all of batches
      */
     checkAuthenticityCount?: number;
     /**
-     * Number of true 'traceOrigin' fields over all of batches
+     * Fields
      */
-    traceOriginCount?: number;
-    businessToCustomerSettings?: ApiBusinessToCustomerSettings;
-    videoMeetTheFarmers?: ApiCompanyDocument;
+    fields?: Array<ApiProductLabelFieldValue>;
+    /**
+     * Entity id
+     */
+    id?: number;
+    /**
+     * Label language
+     */
+    language?: ApiProductLabelValuesExtended.LanguageEnum;
+    /**
+     * Number of batches
+     */
+    numberOfBatches?: number;
     /**
      * Meet the farmers photos
      */
     photosMeetTheFarmers?: Array<ApiCompanyDocument>;
     /**
+     * Product id
+     */
+    productId?: number;
+    /**
      * Production records
      */
     productionRecords?: Array<ApiCompanyDocument>;
+    /**
+     * Product label status
+     */
+    status?: ApiProductLabelValuesExtended.StatusEnum;
+    /**
+     * label title
+     */
+    title?: string;
+    /**
+     * Number of true 'traceOrigin' fields over all of batches
+     */
+    traceOriginCount?: number;
+    /**
+     * Product label uuid (for url)
+     */
+    uuid?: string;
+    videoMeetTheFarmers?: ApiCompanyDocument;
 }
 
 /**
@@ -88,64 +88,56 @@ export namespace ApiProductLabelValuesExtended {
      * All properties of ApiProductLabelValuesExtended.
      */
     export enum Properties {
-        /**
-         * Entity id
-         */
-        id = 'id',
-        /**
-         * Product id
-         */
-        productId = 'productId',
-        /**
-         * Product label status
-         */
-        status = 'status',
-        /**
-         * Product label uuid (for url)
-         */
-        uuid = 'uuid',
-        /**
-         * label title
-         */
-        title = 'title',
-        /**
-         * Label language
-         */
-        language = 'language',
-        /**
-         * Fields
-         */
-        fields = 'fields',
-        /**
-         * Number of batches
-         */
-        numberOfBatches = 'numberOfBatches',
+        businessToCustomerSettings = 'businessToCustomerSettings',
         /**
          * Number of true 'checkAuthenticity' fields over all of batches
          */
         checkAuthenticityCount = 'checkAuthenticityCount',
         /**
-         * Number of true 'traceOrigin' fields over all of batches
+         * Fields
          */
-        traceOriginCount = 'traceOriginCount',
-        businessToCustomerSettings = 'businessToCustomerSettings',
-        videoMeetTheFarmers = 'videoMeetTheFarmers',
+        fields = 'fields',
+        /**
+         * Entity id
+         */
+        id = 'id',
+        /**
+         * Label language
+         */
+        language = 'language',
+        /**
+         * Number of batches
+         */
+        numberOfBatches = 'numberOfBatches',
         /**
          * Meet the farmers photos
          */
         photosMeetTheFarmers = 'photosMeetTheFarmers',
         /**
+         * Product id
+         */
+        productId = 'productId',
+        /**
          * Production records
          */
-        productionRecords = 'productionRecords'
-    }
-
-    /**
-     * All possible values of status.
-     */
-    export enum StatusEnum {
-        UNPUBLISHED = 'UNPUBLISHED',
-        PUBLISHED = 'PUBLISHED'
+        productionRecords = 'productionRecords',
+        /**
+         * Product label status
+         */
+        status = 'status',
+        /**
+         * label title
+         */
+        title = 'title',
+        /**
+         * Number of true 'traceOrigin' fields over all of batches
+         */
+        traceOriginCount = 'traceOriginCount',
+        /**
+         * Product label uuid (for url)
+         */
+        uuid = 'uuid',
+        videoMeetTheFarmers = 'videoMeetTheFarmers'
     }
 
     /**
@@ -158,6 +150,14 @@ export namespace ApiProductLabelValuesExtended {
         ES = 'ES'
     }
 
+    /**
+     * All possible values of status.
+     */
+    export enum StatusEnum {
+        UNPUBLISHED = 'UNPUBLISHED',
+        PUBLISHED = 'PUBLISHED'
+    }
+
 
     export function formMetadata() {
         return  {
@@ -165,69 +165,24 @@ export namespace ApiProductLabelValuesExtended {
             classname: 'ApiProductLabelValuesExtended',
             vars: [
                 {
+                    metadata: ApiBusinessToCustomerSettings.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'id',
+                    name: 'businessToCustomerSettings',
+                    classname: 'ApiProductLabelValuesExtended',
+                    dataType: 'ApiBusinessToCustomerSettings',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiBusinessToCustomerSettings'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'checkAuthenticityCount',
                     classname: 'ApiProductLabelValuesExtended',
                     dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'productId',
-                    classname: 'ApiProductLabelValuesExtended',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: true,
-                    datatypeWithEnum: 'ApiProductLabelValuesExtended.StatusEnum',
-                    required: false,
-                    name: 'status',
-                    classname: 'ApiProductLabelValuesExtended',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'uuid',
-                    classname: 'ApiProductLabelValuesExtended',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'title',
-                    classname: 'ApiProductLabelValuesExtended',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: true,
-                    datatypeWithEnum: 'ApiProductLabelValuesExtended.LanguageEnum',
-                    required: false,
-                    name: 'language',
-                    classname: 'ApiProductLabelValuesExtended',
-                    dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -248,7 +203,7 @@ export namespace ApiProductLabelValuesExtended {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'numberOfBatches',
+                    name: 'id',
                     classname: 'ApiProductLabelValuesExtended',
                     dataType: 'number',
                     isPrimitiveType: true,
@@ -257,11 +212,81 @@ export namespace ApiProductLabelValuesExtended {
                 },
                 {
                     isReadOnly: false,
+                    isEnum: true,
+                    datatypeWithEnum: 'ApiProductLabelValuesExtended.LanguageEnum',
+                    required: false,
+                    name: 'language',
+                    classname: 'ApiProductLabelValuesExtended',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'checkAuthenticityCount',
+                    name: 'numberOfBatches',
                     classname: 'ApiProductLabelValuesExtended',
                     dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    metadata: ApiCompanyDocument.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'photosMeetTheFarmers',
+                    classname: 'ApiProductLabelValuesExtended',
+                    dataType: 'Array&lt;ApiCompanyDocument&gt;',
+                    isPrimitiveType: false,
+                    isListContainer: true,
+                    complexType: 'ApiCompanyDocument'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'productId',
+                    classname: 'ApiProductLabelValuesExtended',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    metadata: ApiCompanyDocument.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'productionRecords',
+                    classname: 'ApiProductLabelValuesExtended',
+                    dataType: 'Array&lt;ApiCompanyDocument&gt;',
+                    isPrimitiveType: false,
+                    isListContainer: true,
+                    complexType: 'ApiCompanyDocument'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: true,
+                    datatypeWithEnum: 'ApiProductLabelValuesExtended.StatusEnum',
+                    required: false,
+                    name: 'status',
+                    classname: 'ApiProductLabelValuesExtended',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'title',
+                    classname: 'ApiProductLabelValuesExtended',
+                    dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -278,16 +303,15 @@ export namespace ApiProductLabelValuesExtended {
                     complexType: ''
                 },
                 {
-                    metadata: ApiBusinessToCustomerSettings.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'businessToCustomerSettings',
+                    name: 'uuid',
                     classname: 'ApiProductLabelValuesExtended',
-                    dataType: 'ApiBusinessToCustomerSettings',
-                    isPrimitiveType: false,
+                    dataType: 'string',
+                    isPrimitiveType: true,
                     isListContainer: false,
-                    complexType: 'ApiBusinessToCustomerSettings'
+                    complexType: ''
                 },
                 {
                     metadata: ApiCompanyDocument.formMetadata,
@@ -301,61 +325,37 @@ export namespace ApiProductLabelValuesExtended {
                     isListContainer: false,
                     complexType: 'ApiCompanyDocument'
                 },
-                {
-                    metadata: ApiCompanyDocument.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'photosMeetTheFarmers',
-                    classname: 'ApiProductLabelValuesExtended',
-                    dataType: 'Array&lt;ApiCompanyDocument&gt;',
-                    isPrimitiveType: false,
-                    isListContainer: true,
-                    complexType: 'ApiCompanyDocument'
-                },
-                {
-                    metadata: ApiCompanyDocument.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'productionRecords',
-                    classname: 'ApiProductLabelValuesExtended',
-                    dataType: 'Array&lt;ApiCompanyDocument&gt;',
-                    isPrimitiveType: false,
-                    isListContainer: true,
-                    complexType: 'ApiCompanyDocument'
-                },
             ],
             validators: {
+                businessToCustomerSettings: [
+                ],
+                checkAuthenticityCount: [
+                ],
+                fields: [
+                ],
                 id: [
+                ],
+                language: [
+                ],
+                numberOfBatches: [
+                ],
+                photosMeetTheFarmers: [
                 ],
                 productId: [
                 ],
-                status: [
+                productionRecords: [
                 ],
-                uuid: [
+                status: [
                 ],
                 title: [
                         ['minlength', 0],
                         ['maxlength', 255],
                 ],
-                language: [
-                ],
-                fields: [
-                ],
-                numberOfBatches: [
-                ],
-                checkAuthenticityCount: [
-                ],
                 traceOriginCount: [
                 ],
-                businessToCustomerSettings: [
+                uuid: [
                 ],
                 videoMeetTheFarmers: [
-                ],
-                photosMeetTheFarmers: [
-                ],
-                productionRecords: [
                 ],
             }
         }
@@ -364,46 +364,46 @@ export namespace ApiProductLabelValuesExtended {
   // export const ApiProductLabelValuesExtendedValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
-  //                   validators: []
-  //               },
-  //               productId: {
-  //                   validators: []
-  //               },
-  //               status: {
-  //                   validators: []
-  //               },
-  //               uuid: {
-  //                   validators: []
-  //               },
-  //               title: {
-  //                   validators: []
-  //               },
-  //               language: {
-  //                   validators: []
-  //               },
-  //               fields: {
-  //                   validators: []
-  //               },
-  //               numberOfBatches: {
+  //               businessToCustomerSettings: {
   //                   validators: []
   //               },
   //               checkAuthenticityCount: {
   //                   validators: []
   //               },
-  //               traceOriginCount: {
+  //               fields: {
   //                   validators: []
   //               },
-  //               businessToCustomerSettings: {
+  //               id: {
   //                   validators: []
   //               },
-  //               videoMeetTheFarmers: {
+  //               language: {
+  //                   validators: []
+  //               },
+  //               numberOfBatches: {
   //                   validators: []
   //               },
   //               photosMeetTheFarmers: {
   //                   validators: []
   //               },
+  //               productId: {
+  //                   validators: []
+  //               },
   //               productionRecords: {
+  //                   validators: []
+  //               },
+  //               status: {
+  //                   validators: []
+  //               },
+  //               title: {
+  //                   validators: []
+  //               },
+  //               traceOriginCount: {
+  //                   validators: []
+  //               },
+  //               uuid: {
+  //                   validators: []
+  //               },
+  //               videoMeetTheFarmers: {
   //                   validators: []
   //               },
   //     }

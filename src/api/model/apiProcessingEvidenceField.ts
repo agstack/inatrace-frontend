@@ -22,18 +22,18 @@ import { ApiProcessingEvidenceFieldTranslation } from './apiProcessingEvidenceFi
 
 
 /**
- * list of supported processing evidence fields
+ * List of supported processing evidence fields. Omit on update to preserve associations; send an empty list to clear them.
  */
 
 export interface ApiProcessingEvidenceField { 
     /**
-     * Entity id
-     */
-    id?: number;
-    /**
      * Processing evidence field name
      */
     fieldName?: string;
+    /**
+     * Entity id
+     */
+    id?: number;
     /**
      * Processing evidence field label
      */
@@ -47,13 +47,13 @@ export interface ApiProcessingEvidenceField {
      */
     requiredOnQuote?: boolean;
     /**
-     * Processing evidence field type
-     */
-    type?: ApiProcessingEvidenceField.TypeEnum;
-    /**
      * Processing evidence field translations
      */
     translations?: Array<ApiProcessingEvidenceFieldTranslation>;
+    /**
+     * Processing evidence field type
+     */
+    type?: ApiProcessingEvidenceField.TypeEnum;
 }
 
 /**
@@ -65,13 +65,13 @@ export namespace ApiProcessingEvidenceField {
      */
     export enum Properties {
         /**
-         * Entity id
-         */
-        id = 'id',
-        /**
          * Processing evidence field name
          */
         fieldName = 'fieldName',
+        /**
+         * Entity id
+         */
+        id = 'id',
         /**
          * Processing evidence field label
          */
@@ -85,13 +85,13 @@ export namespace ApiProcessingEvidenceField {
          */
         requiredOnQuote = 'requiredOnQuote',
         /**
-         * Processing evidence field type
-         */
-        type = 'type',
-        /**
          * Processing evidence field translations
          */
-        translations = 'translations'
+        translations = 'translations',
+        /**
+         * Processing evidence field type
+         */
+        type = 'type'
     }
 
     /**
@@ -119,9 +119,9 @@ export namespace ApiProcessingEvidenceField {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'id',
+                    name: 'fieldName',
                     classname: 'ApiProcessingEvidenceField',
-                    dataType: 'number',
+                    dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -130,9 +130,9 @@ export namespace ApiProcessingEvidenceField {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'fieldName',
+                    name: 'id',
                     classname: 'ApiProcessingEvidenceField',
-                    dataType: 'string',
+                    dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -171,18 +171,6 @@ export namespace ApiProcessingEvidenceField {
                     complexType: ''
                 },
                 {
-                    isReadOnly: false,
-                    isEnum: true,
-                    datatypeWithEnum: 'ApiProcessingEvidenceField.TypeEnum',
-                    required: false,
-                    name: 'type',
-                    classname: 'ApiProcessingEvidenceField',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
                     metadata: ApiProcessingEvidenceFieldTranslation.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
@@ -194,11 +182,23 @@ export namespace ApiProcessingEvidenceField {
                     isListContainer: true,
                     complexType: 'ApiProcessingEvidenceFieldTranslation'
                 },
+                {
+                    isReadOnly: false,
+                    isEnum: true,
+                    datatypeWithEnum: 'ApiProcessingEvidenceField.TypeEnum',
+                    required: false,
+                    name: 'type',
+                    classname: 'ApiProcessingEvidenceField',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
             ],
             validators: {
-                id: [
-                ],
                 fieldName: [
+                ],
+                id: [
                 ],
                 label: [
                 ],
@@ -206,9 +206,9 @@ export namespace ApiProcessingEvidenceField {
                 ],
                 requiredOnQuote: [
                 ],
-                type: [
-                ],
                 translations: [
+                ],
+                type: [
                 ],
             }
         }
@@ -217,10 +217,10 @@ export namespace ApiProcessingEvidenceField {
   // export const ApiProcessingEvidenceFieldValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
+  //               fieldName: {
   //                   validators: []
   //               },
-  //               fieldName: {
+  //               id: {
   //                   validators: []
   //               },
   //               label: {
@@ -232,10 +232,10 @@ export namespace ApiProcessingEvidenceField {
   //               requiredOnQuote: {
   //                   validators: []
   //               },
-  //               type: {
+  //               translations: {
   //                   validators: []
   //               },
-  //               translations: {
+  //               type: {
   //                   validators: []
   //               },
   //     }

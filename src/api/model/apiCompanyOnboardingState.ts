@@ -25,14 +25,14 @@
  */
 
 export interface ApiCompanyOnboardingState { 
+    hasAddedFarmers?: boolean;
+    hasCreatedFacility?: boolean;
+    hasCreatedProcessingAction?: boolean;
+    hasCreatedProduct?: boolean;
     /**
      * Entity id
      */
     id?: number;
-    hasCreatedProduct?: boolean;
-    hasCreatedFacility?: boolean;
-    hasCreatedProcessingAction?: boolean;
-    hasAddedFarmers?: boolean;
 }
 
 /**
@@ -43,14 +43,14 @@ export namespace ApiCompanyOnboardingState {
      * All properties of ApiCompanyOnboardingState.
      */
     export enum Properties {
+        hasAddedFarmers = 'hasAddedFarmers',
+        hasCreatedFacility = 'hasCreatedFacility',
+        hasCreatedProcessingAction = 'hasCreatedProcessingAction',
+        hasCreatedProduct = 'hasCreatedProduct',
         /**
          * Entity id
          */
-        id = 'id',
-        hasCreatedProduct = 'hasCreatedProduct',
-        hasCreatedFacility = 'hasCreatedFacility',
-        hasCreatedProcessingAction = 'hasCreatedProcessingAction',
-        hasAddedFarmers = 'hasAddedFarmers'
+        id = 'id'
     }
 
 
@@ -63,18 +63,7 @@ export namespace ApiCompanyOnboardingState {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'id',
-                    classname: 'ApiCompanyOnboardingState',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'hasCreatedProduct',
+                    name: 'hasAddedFarmers',
                     classname: 'ApiCompanyOnboardingState',
                     dataType: 'boolean',
                     isPrimitiveType: true,
@@ -107,24 +96,35 @@ export namespace ApiCompanyOnboardingState {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'hasAddedFarmers',
+                    name: 'hasCreatedProduct',
                     classname: 'ApiCompanyOnboardingState',
                     dataType: 'boolean',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
                 },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'id',
+                    classname: 'ApiCompanyOnboardingState',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
             ],
             validators: {
-                id: [
-                ],
-                hasCreatedProduct: [
+                hasAddedFarmers: [
                 ],
                 hasCreatedFacility: [
                 ],
                 hasCreatedProcessingAction: [
                 ],
-                hasAddedFarmers: [
+                hasCreatedProduct: [
+                ],
+                id: [
                 ],
             }
         }
@@ -133,10 +133,7 @@ export namespace ApiCompanyOnboardingState {
   // export const ApiCompanyOnboardingStateValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
-  //                   validators: []
-  //               },
-  //               hasCreatedProduct: {
+  //               hasAddedFarmers: {
   //                   validators: []
   //               },
   //               hasCreatedFacility: {
@@ -145,7 +142,10 @@ export namespace ApiCompanyOnboardingState {
   //               hasCreatedProcessingAction: {
   //                   validators: []
   //               },
-  //               hasAddedFarmers: {
+  //               hasCreatedProduct: {
+  //                   validators: []
+  //               },
+  //               id: {
   //                   validators: []
   //               },
   //     }

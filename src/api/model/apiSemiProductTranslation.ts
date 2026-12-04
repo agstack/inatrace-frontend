@@ -23,21 +23,21 @@
 
 export interface ApiSemiProductTranslation { 
     /**
-     * Entity id
-     */
-    id?: number;
-    /**
-     * Semi product name
-     */
-    name?: string;
-    /**
      * Semi product description
      */
     description?: string;
     /**
+     * Entity id
+     */
+    id?: number;
+    /**
      * Semi product language
      */
     language?: ApiSemiProductTranslation.LanguageEnum;
+    /**
+     * Semi product name
+     */
+    name?: string;
 }
 
 /**
@@ -49,21 +49,21 @@ export namespace ApiSemiProductTranslation {
      */
     export enum Properties {
         /**
-         * Entity id
-         */
-        id = 'id',
-        /**
-         * Semi product name
-         */
-        name = 'name',
-        /**
          * Semi product description
          */
         description = 'description',
         /**
+         * Entity id
+         */
+        id = 'id',
+        /**
          * Semi product language
          */
-        language = 'language'
+        language = 'language',
+        /**
+         * Semi product name
+         */
+        name = 'name'
     }
 
     /**
@@ -86,31 +86,20 @@ export namespace ApiSemiProductTranslation {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'id',
-                    classname: 'ApiSemiProductTranslation',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'name',
-                    classname: 'ApiSemiProductTranslation',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
                     name: 'description',
                     classname: 'ApiSemiProductTranslation',
                     dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'id',
+                    classname: 'ApiSemiProductTranslation',
+                    dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -127,15 +116,26 @@ export namespace ApiSemiProductTranslation {
                     isListContainer: false,
                     complexType: ''
                 },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'name',
+                    classname: 'ApiSemiProductTranslation',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
             ],
             validators: {
-                id: [
-                ],
-                name: [
-                ],
                 description: [
                 ],
+                id: [
+                ],
                 language: [
+                ],
+                name: [
                 ],
             }
         }
@@ -144,16 +144,16 @@ export namespace ApiSemiProductTranslation {
   // export const ApiSemiProductTranslationValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
-  //                   validators: []
-  //               },
-  //               name: {
-  //                   validators: []
-  //               },
   //               description: {
   //                   validators: []
   //               },
+  //               id: {
+  //                   validators: []
+  //               },
   //               language: {
+  //                   validators: []
+  //               },
+  //               name: {
   //                   validators: []
   //               },
   //     }

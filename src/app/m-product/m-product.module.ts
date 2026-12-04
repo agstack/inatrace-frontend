@@ -31,7 +31,6 @@ import { LabelSelectorComponent } from './product-label/label-selector/label-sel
 import { NumberRowComponent } from './product-label/number-row/number-row.component';
 import { PrefillProductSelectionModalComponent } from './product-label/prefill-product-selection-modal/prefill-product-selection-modal.component';
 import { ProductLabelComponent } from './product-label/product-label.component';
-import { ProductionRecordItemComponent } from './product-label/production-record-item/production-record-item.component';
 import { ProductListComponent } from './product-list/product-list.component';
 import { LanguageForLabelModalComponent } from './product-label/language-for-label-modal/language-for-label-modal.component';
 import { ProductCommonModule } from './product-common/product-common.module';
@@ -53,7 +52,6 @@ import { NewProductModalComponent } from './product-list/new-product-modal/new-p
     BatchEditModalComponent,
     StatisticsCardComponent,
     PrefillLocationsFromProductModalComponent,
-    ProductionRecordItemComponent,
     LabelSelectorComponent,
     NumberRowComponent,
     PrefillProductSelectionModalComponent,

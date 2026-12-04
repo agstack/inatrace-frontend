@@ -26,8 +26,8 @@ import { ApiDeliveriesTotalItem } from './apiDeliveriesTotalItem';
  */
 
 export interface ApiDeliveriesTotal { 
-    unitType?: ApiDeliveriesTotal.UnitTypeEnum;
     totals?: Array<ApiDeliveriesTotalItem>;
+    unitType?: ApiDeliveriesTotal.UnitTypeEnum;
 }
 
 /**
@@ -38,8 +38,8 @@ export namespace ApiDeliveriesTotal {
      * All properties of ApiDeliveriesTotal.
      */
     export enum Properties {
-        unitType = 'unitType',
-        totals = 'totals'
+        totals = 'totals',
+        unitType = 'unitType'
     }
 
     /**
@@ -59,18 +59,6 @@ export namespace ApiDeliveriesTotal {
             classname: 'ApiDeliveriesTotal',
             vars: [
                 {
-                    isReadOnly: false,
-                    isEnum: true,
-                    datatypeWithEnum: 'ApiDeliveriesTotal.UnitTypeEnum',
-                    required: false,
-                    name: 'unitType',
-                    classname: 'ApiDeliveriesTotal',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
                     metadata: ApiDeliveriesTotalItem.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
@@ -82,11 +70,23 @@ export namespace ApiDeliveriesTotal {
                     isListContainer: true,
                     complexType: 'ApiDeliveriesTotalItem'
                 },
+                {
+                    isReadOnly: false,
+                    isEnum: true,
+                    datatypeWithEnum: 'ApiDeliveriesTotal.UnitTypeEnum',
+                    required: false,
+                    name: 'unitType',
+                    classname: 'ApiDeliveriesTotal',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
             ],
             validators: {
-                unitType: [
-                ],
                 totals: [
+                ],
+                unitType: [
                 ],
             }
         }
@@ -95,10 +95,10 @@ export namespace ApiDeliveriesTotal {
   // export const ApiDeliveriesTotalValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               unitType: {
+  //               totals: {
   //                   validators: []
   //               },
-  //               totals: {
+  //               unitType: {
   //                   validators: []
   //               },
   //     }

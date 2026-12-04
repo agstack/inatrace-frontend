@@ -6,7 +6,6 @@ import { ApiSustainability } from 'src/api/model/apiSustainability';
 import { ApiProcess } from 'src/api/model/apiProcess';
 import { ApiCompany } from 'src/api/model/apiCompany';
 import { ApiAddress } from 'src/api/model/apiAddress';
-import { ApiProcessDocument } from 'src/api/model/apiProcessDocument';
 import { ApiProductOrigin } from 'src/api/model/apiProductOrigin';
 import { ApiCertification } from 'src/api/model/apiCertification';
 import { ApiProductSettings } from 'src/api/model/apiProductSettings';
@@ -29,18 +28,6 @@ export const ApiCertificationValidationScheme = {
     }
   }
 } as SimpleValidationScheme<ApiCertification>;
-
-export const ApiProcessDocumentValidationScheme = {
-  validators: [],
-  fields: {
-    description: {
-      validators: [Validators.required]
-    },
-    document: {
-      validators: [Validators.required]
-    },
-  }
-} as SimpleValidationScheme<ApiProcessDocument>;
 
 export const ApiValueChainValidationScheme = {
   validators: [],

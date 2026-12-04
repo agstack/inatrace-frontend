@@ -27,17 +27,17 @@ export interface ApiCompanyActionRequest {
      */
     companyId: number;
     /**
-     * User id
+     * Company user role
      */
-    userId?: number;
+    companyUserRole?: ApiCompanyActionRequest.CompanyUserRoleEnum;
     /**
      * Other company id
      */
     otherCompanyId?: number;
     /**
-     * Company user role
+     * User id
      */
-    companyUserRole?: ApiCompanyActionRequest.CompanyUserRoleEnum;
+    userId?: number;
 }
 
 /**
@@ -53,17 +53,17 @@ export namespace ApiCompanyActionRequest {
          */
         companyId = 'companyId',
         /**
-         * User id
+         * Company user role
          */
-        userId = 'userId',
+        companyUserRole = 'companyUserRole',
         /**
          * Other company id
          */
         otherCompanyId = 'otherCompanyId',
         /**
-         * Company user role
+         * User id
          */
-        companyUserRole = 'companyUserRole'
+        userId = 'userId'
     }
 
     /**
@@ -95,11 +95,12 @@ export namespace ApiCompanyActionRequest {
                 },
                 {
                     isReadOnly: false,
-                    isEnum: false,
+                    isEnum: true,
+                    datatypeWithEnum: 'ApiCompanyActionRequest.CompanyUserRoleEnum',
                     required: false,
-                    name: 'userId',
+                    name: 'companyUserRole',
                     classname: 'ApiCompanyActionRequest',
-                    dataType: 'number',
+                    dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -117,12 +118,11 @@ export namespace ApiCompanyActionRequest {
                 },
                 {
                     isReadOnly: false,
-                    isEnum: true,
-                    datatypeWithEnum: 'ApiCompanyActionRequest.CompanyUserRoleEnum',
+                    isEnum: false,
                     required: false,
-                    name: 'companyUserRole',
+                    name: 'userId',
                     classname: 'ApiCompanyActionRequest',
-                    dataType: 'string',
+                    dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -132,11 +132,11 @@ export namespace ApiCompanyActionRequest {
                 companyId: [
                         ['required'],
                 ],
-                userId: [
+                companyUserRole: [
                 ],
                 otherCompanyId: [
                 ],
-                companyUserRole: [
+                userId: [
                 ],
             }
         }
@@ -148,13 +148,13 @@ export namespace ApiCompanyActionRequest {
   //               companyId: {
   //                   validators: []
   //               },
-  //               userId: {
+  //               companyUserRole: {
   //                   validators: []
   //               },
   //               otherCompanyId: {
   //                   validators: []
   //               },
-  //               companyUserRole: {
+  //               userId: {
   //                   validators: []
   //               },
   //     }

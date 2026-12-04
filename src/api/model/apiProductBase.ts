@@ -27,6 +27,10 @@ import { ApiProductOrigin } from './apiProductOrigin';
 
 export interface ApiProductBase { 
     /**
+     * product description
+     */
+    description?: string;
+    /**
      * Entity id
      */
     id?: number;
@@ -34,10 +38,6 @@ export interface ApiProductBase {
      * product name
      */
     name: string;
-    /**
-     * product description
-     */
-    description?: string;
     origin?: ApiProductOrigin;
 }
 
@@ -50,6 +50,10 @@ export namespace ApiProductBase {
      */
     export enum Properties {
         /**
+         * product description
+         */
+        description = 'description',
+        /**
          * Entity id
          */
         id = 'id',
@@ -57,10 +61,6 @@ export namespace ApiProductBase {
          * product name
          */
         name = 'name',
-        /**
-         * product description
-         */
-        description = 'description',
         origin = 'origin'
     }
 
@@ -70,6 +70,17 @@ export namespace ApiProductBase {
             metadata: formMetadata,
             classname: 'ApiProductBase',
             vars: [
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'description',
+                    classname: 'ApiProductBase',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
                 {
                     isReadOnly: false,
                     isEnum: false,
@@ -93,17 +104,6 @@ export namespace ApiProductBase {
                     complexType: ''
                 },
                 {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'description',
-                    classname: 'ApiProductBase',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
                     metadata: ApiProductOrigin.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
@@ -117,16 +117,16 @@ export namespace ApiProductBase {
                 },
             ],
             validators: {
+                description: [
+                        ['minlength', 0],
+                        ['maxlength', 2000],
+                ],
                 id: [
                 ],
                 name: [
                         ['required'],
                         ['minlength', 0],
                         ['maxlength', 255],
-                ],
-                description: [
-                        ['minlength', 0],
-                        ['maxlength', 2000],
                 ],
                 origin: [
                 ],
@@ -137,13 +137,13 @@ export namespace ApiProductBase {
   // export const ApiProductBaseValidationScheme = {
   //     validators: [],
   //     fields: {
+  //               description: {
+  //                   validators: []
+  //               },
   //               id: {
   //                   validators: []
   //               },
   //               name: {
-  //                   validators: []
-  //               },
-  //               description: {
   //                   validators: []
   //               },
   //               origin: {

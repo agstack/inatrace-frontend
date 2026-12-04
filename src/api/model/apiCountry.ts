@@ -26,17 +26,13 @@
 
 export interface ApiCountry { 
     /**
-     * Db id.
-     */
-    id: number;
-    /**
      * Two letter country code of country (ISO 3166-1 alpha-2 code).
      */
     code: string;
     /**
-     * Country name.
+     * Db id.
      */
-    name: string;
+    id: number;
     /**
      * The latitude of the country
      */
@@ -45,6 +41,10 @@ export interface ApiCountry {
      * The longitude of the country
      */
     longitude?: number;
+    /**
+     * Country name.
+     */
+    name: string;
 }
 
 /**
@@ -56,17 +56,13 @@ export namespace ApiCountry {
      */
     export enum Properties {
         /**
-         * Db id.
-         */
-        id = 'id',
-        /**
          * Two letter country code of country (ISO 3166-1 alpha-2 code).
          */
         code = 'code',
         /**
-         * Country name.
+         * Db id.
          */
-        name = 'name',
+        id = 'id',
         /**
          * The latitude of the country
          */
@@ -74,7 +70,11 @@ export namespace ApiCountry {
         /**
          * The longitude of the country
          */
-        longitude = 'longitude'
+        longitude = 'longitude',
+        /**
+         * Country name.
+         */
+        name = 'name'
     }
 
 
@@ -83,17 +83,6 @@ export namespace ApiCountry {
             metadata: formMetadata,
             classname: 'ApiCountry',
             vars: [
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: true,
-                    name: 'id',
-                    classname: 'ApiCountry',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
                 {
                     isReadOnly: false,
                     isEnum: false,
@@ -109,9 +98,9 @@ export namespace ApiCountry {
                     isReadOnly: false,
                     isEnum: false,
                     required: true,
-                    name: 'name',
+                    name: 'id',
                     classname: 'ApiCountry',
-                    dataType: 'string',
+                    dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -138,24 +127,35 @@ export namespace ApiCountry {
                     isListContainer: false,
                     complexType: ''
                 },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: true,
+                    name: 'name',
+                    classname: 'ApiCountry',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
             ],
             validators: {
-                id: [
-                        ['required'],
-                ],
                 code: [
                         ['required'],
                         ['minlength', 0],
                         ['maxlength', 3],
                 ],
-                name: [
+                id: [
                         ['required'],
-                        ['minlength', 0],
-                        ['maxlength', 100],
                 ],
                 latitude: [
                 ],
                 longitude: [
+                ],
+                name: [
+                        ['required'],
+                        ['minlength', 0],
+                        ['maxlength', 100],
                 ],
             }
         }
@@ -164,19 +164,19 @@ export namespace ApiCountry {
   // export const ApiCountryValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
-  //                   validators: []
-  //               },
   //               code: {
   //                   validators: []
   //               },
-  //               name: {
+  //               id: {
   //                   validators: []
   //               },
   //               latitude: {
   //                   validators: []
   //               },
   //               longitude: {
+  //                   validators: []
+  //               },
+  //               name: {
   //                   validators: []
   //               },
   //     }

@@ -27,34 +27,34 @@ import { ApiDocument } from './apiDocument';
 
 export interface ApiCompanyDocument { 
     /**
+     * document category
+     */
+    category?: ApiCompanyDocument.CategoryEnum;
+    /**
+     * description of this document
+     */
+    description?: string;
+    document?: ApiDocument;
+    /**
      * Entity id
      */
     id?: number;
     /**
-     * type of the document (link, file)
+     * link
      */
-    type?: ApiCompanyDocument.TypeEnum;
-    /**
-     * document category
-     */
-    category?: ApiCompanyDocument.CategoryEnum;
+    link?: string;
     /**
      * name
      */
     name?: string;
     /**
-     * description of this document
-     */
-    description?: string;
-    /**
      * quote of this document
      */
     quote?: string;
     /**
-     * link
+     * type of the document (link, file)
      */
-    link?: string;
-    document?: ApiDocument;
+    type?: ApiCompanyDocument.TypeEnum;
 }
 
 /**
@@ -66,42 +66,34 @@ export namespace ApiCompanyDocument {
      */
     export enum Properties {
         /**
+         * document category
+         */
+        category = 'category',
+        /**
+         * description of this document
+         */
+        description = 'description',
+        document = 'document',
+        /**
          * Entity id
          */
         id = 'id',
         /**
-         * type of the document (link, file)
+         * link
          */
-        type = 'type',
-        /**
-         * document category
-         */
-        category = 'category',
+        link = 'link',
         /**
          * name
          */
         name = 'name',
         /**
-         * description of this document
-         */
-        description = 'description',
-        /**
          * quote of this document
          */
         quote = 'quote',
         /**
-         * link
+         * type of the document (link, file)
          */
-        link = 'link',
-        document = 'document'
-    }
-
-    /**
-     * All possible values of type.
-     */
-    export enum TypeEnum {
-        LINK = 'LINK',
-        FILE = 'FILE'
+        type = 'type'
     }
 
     /**
@@ -113,12 +105,55 @@ export namespace ApiCompanyDocument {
         MEETTHEFARMER = 'MEET_THE_FARMER'
     }
 
+    /**
+     * All possible values of type.
+     */
+    export enum TypeEnum {
+        LINK = 'LINK',
+        FILE = 'FILE'
+    }
+
 
     export function formMetadata() {
         return  {
             metadata: formMetadata,
             classname: 'ApiCompanyDocument',
             vars: [
+                {
+                    isReadOnly: false,
+                    isEnum: true,
+                    datatypeWithEnum: 'ApiCompanyDocument.CategoryEnum',
+                    required: false,
+                    name: 'category',
+                    classname: 'ApiCompanyDocument',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'description',
+                    classname: 'ApiCompanyDocument',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    metadata: ApiDocument.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'document',
+                    classname: 'ApiCompanyDocument',
+                    dataType: 'ApiDocument',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiDocument'
+                },
                 {
                     isReadOnly: false,
                     isEnum: false,
@@ -132,22 +167,9 @@ export namespace ApiCompanyDocument {
                 },
                 {
                     isReadOnly: false,
-                    isEnum: true,
-                    datatypeWithEnum: 'ApiCompanyDocument.TypeEnum',
+                    isEnum: false,
                     required: false,
-                    name: 'type',
-                    classname: 'ApiCompanyDocument',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: true,
-                    datatypeWithEnum: 'ApiCompanyDocument.CategoryEnum',
-                    required: false,
-                    name: 'category',
+                    name: 'link',
                     classname: 'ApiCompanyDocument',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -169,17 +191,6 @@ export namespace ApiCompanyDocument {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'description',
-                    classname: 'ApiCompanyDocument',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
                     name: 'quote',
                     classname: 'ApiCompanyDocument',
                     dataType: 'string',
@@ -189,40 +200,33 @@ export namespace ApiCompanyDocument {
                 },
                 {
                     isReadOnly: false,
-                    isEnum: false,
+                    isEnum: true,
+                    datatypeWithEnum: 'ApiCompanyDocument.TypeEnum',
                     required: false,
-                    name: 'link',
+                    name: 'type',
                     classname: 'ApiCompanyDocument',
                     dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
                 },
-                {
-                    metadata: ApiDocument.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'document',
-                    classname: 'ApiCompanyDocument',
-                    dataType: 'ApiDocument',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiDocument'
-                },
             ],
             validators: {
-                id: [
-                ],
-                type: [
-                ],
                 category: [
                 ],
-                name: [
+                description: [
                         ['minlength', 0],
                         ['maxlength', 255],
                 ],
-                description: [
+                document: [
+                ],
+                id: [
+                ],
+                link: [
+                        ['minlength', 0],
+                        ['maxlength', 255],
+                ],
+                name: [
                         ['minlength', 0],
                         ['maxlength', 255],
                 ],
@@ -230,11 +234,7 @@ export namespace ApiCompanyDocument {
                         ['minlength', 0],
                         ['maxlength', 2000],
                 ],
-                link: [
-                        ['minlength', 0],
-                        ['maxlength', 255],
-                ],
-                document: [
+                type: [
                 ],
             }
         }
@@ -243,28 +243,28 @@ export namespace ApiCompanyDocument {
   // export const ApiCompanyDocumentValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
-  //                   validators: []
-  //               },
-  //               type: {
-  //                   validators: []
-  //               },
   //               category: {
-  //                   validators: []
-  //               },
-  //               name: {
   //                   validators: []
   //               },
   //               description: {
   //                   validators: []
   //               },
-  //               quote: {
+  //               document: {
+  //                   validators: []
+  //               },
+  //               id: {
   //                   validators: []
   //               },
   //               link: {
   //                   validators: []
   //               },
-  //               document: {
+  //               name: {
+  //                   validators: []
+  //               },
+  //               quote: {
+  //                   validators: []
+  //               },
+  //               type: {
   //                   validators: []
   //               },
   //     }

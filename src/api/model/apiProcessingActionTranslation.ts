@@ -26,10 +26,6 @@
 
 export interface ApiProcessingActionTranslation { 
     /**
-     * Processing action name
-     */
-    name?: string;
-    /**
      * Processing action description
      */
     description?: string;
@@ -37,6 +33,10 @@ export interface ApiProcessingActionTranslation {
      * Processing action language
      */
     language?: ApiProcessingActionTranslation.LanguageEnum;
+    /**
+     * Processing action name
+     */
+    name?: string;
 }
 
 /**
@@ -48,17 +48,17 @@ export namespace ApiProcessingActionTranslation {
      */
     export enum Properties {
         /**
-         * Processing action name
-         */
-        name = 'name',
-        /**
          * Processing action description
          */
         description = 'description',
         /**
          * Processing action language
          */
-        language = 'language'
+        language = 'language',
+        /**
+         * Processing action name
+         */
+        name = 'name'
     }
 
     /**
@@ -77,17 +77,6 @@ export namespace ApiProcessingActionTranslation {
             metadata: formMetadata,
             classname: 'ApiProcessingActionTranslation',
             vars: [
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'name',
-                    classname: 'ApiProcessingActionTranslation',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
                 {
                     isReadOnly: false,
                     isEnum: false,
@@ -111,13 +100,24 @@ export namespace ApiProcessingActionTranslation {
                     isListContainer: false,
                     complexType: ''
                 },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'name',
+                    classname: 'ApiProcessingActionTranslation',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
             ],
             validators: {
-                name: [
-                ],
                 description: [
                 ],
                 language: [
+                ],
+                name: [
                 ],
             }
         }
@@ -126,13 +126,13 @@ export namespace ApiProcessingActionTranslation {
   // export const ApiProcessingActionTranslationValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               name: {
-  //                   validators: []
-  //               },
   //               description: {
   //                   validators: []
   //               },
   //               language: {
+  //                   validators: []
+  //               },
+  //               name: {
   //                   validators: []
   //               },
   //     }
