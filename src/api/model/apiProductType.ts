@@ -26,16 +26,16 @@ import { ApiProductTypeTranslation } from './apiProductTypeTranslation';
  */
 
 export interface ApiProductType { 
+    code?: string;
+    creationTimestamp?: Date;
+    description?: string;
     /**
      * Entity id
      */
     id?: number;
-    creationTimestamp?: Date;
-    updateTimestamp?: Date;
     name?: string;
-    code?: string;
-    description?: string;
     translations?: Array<ApiProductTypeTranslation>;
+    updateTimestamp?: Date;
 }
 
 /**
@@ -46,16 +46,16 @@ export namespace ApiProductType {
      * All properties of ApiProductType.
      */
     export enum Properties {
+        code = 'code',
+        creationTimestamp = 'creationTimestamp',
+        description = 'description',
         /**
          * Entity id
          */
         id = 'id',
-        creationTimestamp = 'creationTimestamp',
-        updateTimestamp = 'updateTimestamp',
         name = 'name',
-        code = 'code',
-        description = 'description',
-        translations = 'translations'
+        translations = 'translations',
+        updateTimestamp = 'updateTimestamp'
     }
 
 
@@ -68,9 +68,9 @@ export namespace ApiProductType {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'id',
+                    name: 'code',
                     classname: 'ApiProductType',
-                    dataType: 'number',
+                    dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -90,9 +90,20 @@ export namespace ApiProductType {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'updateTimestamp',
+                    name: 'description',
                     classname: 'ApiProductType',
-                    dataType: 'Date',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'id',
+                    classname: 'ApiProductType',
+                    dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -102,28 +113,6 @@ export namespace ApiProductType {
                     isEnum: false,
                     required: false,
                     name: 'name',
-                    classname: 'ApiProductType',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'code',
-                    classname: 'ApiProductType',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'description',
                     classname: 'ApiProductType',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -142,21 +131,32 @@ export namespace ApiProductType {
                     isListContainer: true,
                     complexType: 'ApiProductTypeTranslation'
                 },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'updateTimestamp',
+                    classname: 'ApiProductType',
+                    dataType: 'Date',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
             ],
             validators: {
-                id: [
+                code: [
                 ],
                 creationTimestamp: [
                 ],
-                updateTimestamp: [
+                description: [
+                ],
+                id: [
                 ],
                 name: [
                 ],
-                code: [
-                ],
-                description: [
-                ],
                 translations: [
+                ],
+                updateTimestamp: [
                 ],
             }
         }
@@ -165,25 +165,25 @@ export namespace ApiProductType {
   // export const ApiProductTypeValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
+  //               code: {
   //                   validators: []
   //               },
   //               creationTimestamp: {
   //                   validators: []
   //               },
-  //               updateTimestamp: {
+  //               description: {
+  //                   validators: []
+  //               },
+  //               id: {
   //                   validators: []
   //               },
   //               name: {
   //                   validators: []
   //               },
-  //               code: {
-  //                   validators: []
-  //               },
-  //               description: {
-  //                   validators: []
-  //               },
   //               translations: {
+  //                   validators: []
+  //               },
+  //               updateTimestamp: {
   //                   validators: []
   //               },
   //     }

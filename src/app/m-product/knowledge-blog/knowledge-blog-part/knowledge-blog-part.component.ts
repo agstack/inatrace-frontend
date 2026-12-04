@@ -5,7 +5,6 @@ import { defaultEmptyObject, generateFormFromMetadata } from 'src/shared/utils';
 import { ProductControllerService } from 'src/api/api/productController.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApiKnowledgeBlog } from 'src/api/model/apiKnowledgeBlog';
-import { ApiKnowledgeBlogPart } from 'src/api/model/apiKnowledgeBlogPart';
 import { take } from 'rxjs/operators';
 import { Location } from '@angular/common';
 import { ComponentCanDeactivate } from 'src/app/shared-services/component-can-deactivate';
@@ -74,9 +73,9 @@ export class KnowledgeBlogPartComponent extends ComponentCanDeactivate implement
       this.showPage = true;
       const resp = await this.productController.getProductKnowledgeBlog(this.knowledgeBlogId).pipe(take(1)).toPromise();
       const knowledgeBlogData = resp.data;
-      this.form = generateFormFromMetadata(ApiKnowledgeBlogPart.formMetadata(), knowledgeBlogData);
+      this.form = generateFormFromMetadata(ApiKnowledgeBlog.formMetadata(), knowledgeBlogData);
     } else {
-      this.form = generateFormFromMetadata(ApiKnowledgeBlogPart.formMetadata(), {});
+      this.form = generateFormFromMetadata(ApiKnowledgeBlog.formMetadata(), {});
     }
     this.initializeListManagers();
   }

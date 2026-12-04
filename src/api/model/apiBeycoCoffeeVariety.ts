@@ -26,13 +26,13 @@
 
 export interface ApiBeycoCoffeeVariety { 
     /**
-     * Variety of coffee beans
-     */
-    type?: ApiBeycoCoffeeVariety.TypeEnum;
-    /**
      * Optional custom variety of coffee beans
      */
     customVariety?: string;
+    /**
+     * Variety of coffee beans
+     */
+    type?: ApiBeycoCoffeeVariety.TypeEnum;
 }
 
 /**
@@ -44,13 +44,13 @@ export namespace ApiBeycoCoffeeVariety {
      */
     export enum Properties {
         /**
-         * Variety of coffee beans
-         */
-        type = 'type',
-        /**
          * Optional custom variety of coffee beans
          */
-        customVariety = 'customVariety'
+        customVariety = 'customVariety',
+        /**
+         * Variety of coffee beans
+         */
+        type = 'type'
     }
 
     /**
@@ -84,6 +84,17 @@ export namespace ApiBeycoCoffeeVariety {
             vars: [
                 {
                     isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'customVariety',
+                    classname: 'ApiBeycoCoffeeVariety',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
                     isEnum: true,
                     datatypeWithEnum: 'ApiBeycoCoffeeVariety.TypeEnum',
                     required: false,
@@ -94,22 +105,11 @@ export namespace ApiBeycoCoffeeVariety {
                     isListContainer: false,
                     complexType: ''
                 },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'customVariety',
-                    classname: 'ApiBeycoCoffeeVariety',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
             ],
             validators: {
-                type: [
-                ],
                 customVariety: [
+                ],
+                type: [
                 ],
             }
         }
@@ -118,10 +118,10 @@ export namespace ApiBeycoCoffeeVariety {
   // export const ApiBeycoCoffeeVarietyValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               type: {
+  //               customVariety: {
   //                   validators: []
   //               },
-  //               customVariety: {
+  //               type: {
   //                   validators: []
   //               },
   //     }

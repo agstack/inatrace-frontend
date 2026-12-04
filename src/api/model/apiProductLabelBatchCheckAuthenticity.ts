@@ -23,6 +23,10 @@
 
 export interface ApiProductLabelBatchCheckAuthenticity { 
     /**
+     * Expiry date
+     */
+    expiryDate?: string;
+    /**
      * Entity id
      */
     id?: number;
@@ -34,10 +38,6 @@ export interface ApiProductLabelBatchCheckAuthenticity {
      * Production date
      */
     productionDate?: string;
-    /**
-     * Expiry date
-     */
-    expiryDate?: string;
 }
 
 /**
@@ -49,6 +49,10 @@ export namespace ApiProductLabelBatchCheckAuthenticity {
      */
     export enum Properties {
         /**
+         * Expiry date
+         */
+        expiryDate = 'expiryDate',
+        /**
          * Entity id
          */
         id = 'id',
@@ -59,11 +63,7 @@ export namespace ApiProductLabelBatchCheckAuthenticity {
         /**
          * Production date
          */
-        productionDate = 'productionDate',
-        /**
-         * Expiry date
-         */
-        expiryDate = 'expiryDate'
+        productionDate = 'productionDate'
     }
 
 
@@ -72,6 +72,17 @@ export namespace ApiProductLabelBatchCheckAuthenticity {
             metadata: formMetadata,
             classname: 'ApiProductLabelBatchCheckAuthenticity',
             vars: [
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'expiryDate',
+                    classname: 'ApiProductLabelBatchCheckAuthenticity',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
                 {
                     isReadOnly: false,
                     isEnum: false,
@@ -105,19 +116,10 @@ export namespace ApiProductLabelBatchCheckAuthenticity {
                     isListContainer: false,
                     complexType: ''
                 },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'expiryDate',
-                    classname: 'ApiProductLabelBatchCheckAuthenticity',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
             ],
             validators: {
+                expiryDate: [
+                ],
                 id: [
                 ],
                 number: [
@@ -126,8 +128,6 @@ export namespace ApiProductLabelBatchCheckAuthenticity {
                 ],
                 productionDate: [
                 ],
-                expiryDate: [
-                ],
             }
         }
     }
@@ -135,6 +135,9 @@ export namespace ApiProductLabelBatchCheckAuthenticity {
   // export const ApiProductLabelBatchCheckAuthenticityValidationScheme = {
   //     validators: [],
   //     fields: {
+  //               expiryDate: {
+  //                   validators: []
+  //               },
   //               id: {
   //                   validators: []
   //               },
@@ -142,9 +145,6 @@ export namespace ApiProductLabelBatchCheckAuthenticity {
   //                   validators: []
   //               },
   //               productionDate: {
-  //                   validators: []
-  //               },
-  //               expiryDate: {
   //                   validators: []
   //               },
   //     }

@@ -27,21 +27,21 @@ import { ApiCompanyCustomer } from './apiCompanyCustomer';
 
 export interface ApiPaginatedListApiCompanyCustomer { 
     /**
-     * Response items.
-     */
-    items?: Array<ApiCompanyCustomer>;
-    /**
      * Count of all items satisfying 'paginatable' request.
      */
     count?: number;
     /**
-     * Offset got from request
+     * Response items.
      */
-    offset?: number;
+    items?: Array<ApiCompanyCustomer>;
     /**
      * Limit got from request
      */
     limit?: number;
+    /**
+     * Offset got from request
+     */
+    offset?: number;
 }
 
 /**
@@ -53,21 +53,21 @@ export namespace ApiPaginatedListApiCompanyCustomer {
      */
     export enum Properties {
         /**
-         * Response items.
-         */
-        items = 'items',
-        /**
          * Count of all items satisfying 'paginatable' request.
          */
         count = 'count',
         /**
-         * Offset got from request
+         * Response items.
          */
-        offset = 'offset',
+        items = 'items',
         /**
          * Limit got from request
          */
-        limit = 'limit'
+        limit = 'limit',
+        /**
+         * Offset got from request
+         */
+        offset = 'offset'
     }
 
 
@@ -76,6 +76,17 @@ export namespace ApiPaginatedListApiCompanyCustomer {
             metadata: formMetadata,
             classname: 'ApiPaginatedListApiCompanyCustomer',
             vars: [
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'count',
+                    classname: 'ApiPaginatedListApiCompanyCustomer',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
                 {
                     metadata: ApiCompanyCustomer.formMetadata,
                     isReadOnly: false,
@@ -92,7 +103,7 @@ export namespace ApiPaginatedListApiCompanyCustomer {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'count',
+                    name: 'limit',
                     classname: 'ApiPaginatedListApiCompanyCustomer',
                     dataType: 'number',
                     isPrimitiveType: true,
@@ -110,26 +121,15 @@ export namespace ApiPaginatedListApiCompanyCustomer {
                     isListContainer: false,
                     complexType: ''
                 },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'limit',
-                    classname: 'ApiPaginatedListApiCompanyCustomer',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
             ],
             validators: {
-                items: [
-                ],
                 count: [
                 ],
-                offset: [
+                items: [
                 ],
                 limit: [
+                ],
+                offset: [
                 ],
             }
         }
@@ -138,16 +138,16 @@ export namespace ApiPaginatedListApiCompanyCustomer {
   // export const ApiPaginatedListApiCompanyCustomerValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               items: {
-  //                   validators: []
-  //               },
   //               count: {
   //                   validators: []
   //               },
-  //               offset: {
+  //               items: {
   //                   validators: []
   //               },
   //               limit: {
+  //                   validators: []
+  //               },
+  //               offset: {
   //                   validators: []
   //               },
   //     }

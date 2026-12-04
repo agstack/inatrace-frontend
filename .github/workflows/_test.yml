@@ -41,6 +41,12 @@ jobs:
       - name: API generator tests
         run: npm run test:api-generator
 
+      - name: API client check
+        run: npm run check:api
+
+      - name: Farmer import client check
+        run: npm run test:farmer-import-api
+
       # Enable once `npm run lint` passes; it reports about 7,000 issues today, mostly
       # formatting that `npx ng lint --fix` corrects.
       # - name: Lint

@@ -30,17 +30,17 @@ export interface ApiCompanyListResponse {
      */
     id?: number;
     /**
-     * Company status
+     * storage key (file on system, s3, ...).
      */
-    status?: ApiCompanyListResponse.StatusEnum;
+    logoStorageKey?: string;
     /**
      * Name
      */
     name?: string;
     /**
-     * storage key (file on system, s3, ...).
+     * Company status
      */
-    logoStorageKey?: string;
+    status?: ApiCompanyListResponse.StatusEnum;
 }
 
 /**
@@ -56,17 +56,17 @@ export namespace ApiCompanyListResponse {
          */
         id = 'id',
         /**
-         * Company status
+         * storage key (file on system, s3, ...).
          */
-        status = 'status',
+        logoStorageKey = 'logoStorageKey',
         /**
          * Name
          */
         name = 'name',
         /**
-         * storage key (file on system, s3, ...).
+         * Company status
          */
-        logoStorageKey = 'logoStorageKey'
+        status = 'status'
     }
 
     /**
@@ -97,10 +97,9 @@ export namespace ApiCompanyListResponse {
                 },
                 {
                     isReadOnly: false,
-                    isEnum: true,
-                    datatypeWithEnum: 'ApiCompanyListResponse.StatusEnum',
+                    isEnum: false,
                     required: false,
-                    name: 'status',
+                    name: 'logoStorageKey',
                     classname: 'ApiCompanyListResponse',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -120,9 +119,10 @@ export namespace ApiCompanyListResponse {
                 },
                 {
                     isReadOnly: false,
-                    isEnum: false,
+                    isEnum: true,
+                    datatypeWithEnum: 'ApiCompanyListResponse.StatusEnum',
                     required: false,
-                    name: 'logoStorageKey',
+                    name: 'status',
                     classname: 'ApiCompanyListResponse',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -133,11 +133,11 @@ export namespace ApiCompanyListResponse {
             validators: {
                 id: [
                 ],
-                status: [
+                logoStorageKey: [
                 ],
                 name: [
                 ],
-                logoStorageKey: [
+                status: [
                 ],
             }
         }
@@ -149,13 +149,13 @@ export namespace ApiCompanyListResponse {
   //               id: {
   //                   validators: []
   //               },
-  //               status: {
+  //               logoStorageKey: {
   //                   validators: []
   //               },
   //               name: {
   //                   validators: []
   //               },
-  //               logoStorageKey: {
+  //               status: {
   //                   validators: []
   //               },
   //     }

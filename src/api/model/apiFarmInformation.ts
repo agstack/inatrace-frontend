@@ -27,13 +27,13 @@ import { ApiFarmPlantInformation } from './apiFarmPlantInformation';
 
 export interface ApiFarmInformation { 
     /**
+     * Area is organic certified
+     */
+    areaOrganicCertified?: number;
+    /**
      * Area unit
      */
     areaUnit?: string;
-    /**
-     * Total cultivated area (ha)
-     */
-    totalCultivatedArea?: number;
     /**
      * List of plant information
      */
@@ -43,13 +43,13 @@ export interface ApiFarmInformation {
      */
     organic?: boolean;
     /**
-     * Area is organic certified
-     */
-    areaOrganicCertified?: number;
-    /**
      * Start date of transition to organic
      */
     startTransitionToOrganic?: Date;
+    /**
+     * Total cultivated area (ha)
+     */
+    totalCultivatedArea?: number;
 }
 
 /**
@@ -61,13 +61,13 @@ export namespace ApiFarmInformation {
      */
     export enum Properties {
         /**
+         * Area is organic certified
+         */
+        areaOrganicCertified = 'areaOrganicCertified',
+        /**
          * Area unit
          */
         areaUnit = 'areaUnit',
-        /**
-         * Total cultivated area (ha)
-         */
-        totalCultivatedArea = 'totalCultivatedArea',
         /**
          * List of plant information
          */
@@ -77,13 +77,13 @@ export namespace ApiFarmInformation {
          */
         organic = 'organic',
         /**
-         * Area is organic certified
-         */
-        areaOrganicCertified = 'areaOrganicCertified',
-        /**
          * Start date of transition to organic
          */
-        startTransitionToOrganic = 'startTransitionToOrganic'
+        startTransitionToOrganic = 'startTransitionToOrganic',
+        /**
+         * Total cultivated area (ha)
+         */
+        totalCultivatedArea = 'totalCultivatedArea'
     }
 
 
@@ -96,9 +96,9 @@ export namespace ApiFarmInformation {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'areaUnit',
+                    name: 'areaOrganicCertified',
                     classname: 'ApiFarmInformation',
-                    dataType: 'string',
+                    dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -107,9 +107,9 @@ export namespace ApiFarmInformation {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'totalCultivatedArea',
+                    name: 'areaUnit',
                     classname: 'ApiFarmInformation',
-                    dataType: 'number',
+                    dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -141,9 +141,9 @@ export namespace ApiFarmInformation {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'areaOrganicCertified',
+                    name: 'startTransitionToOrganic',
                     classname: 'ApiFarmInformation',
-                    dataType: 'number',
+                    dataType: 'Date',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -152,26 +152,26 @@ export namespace ApiFarmInformation {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'startTransitionToOrganic',
+                    name: 'totalCultivatedArea',
                     classname: 'ApiFarmInformation',
-                    dataType: 'Date',
+                    dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
                 },
             ],
             validators: {
-                areaUnit: [
+                areaOrganicCertified: [
                 ],
-                totalCultivatedArea: [
+                areaUnit: [
                 ],
                 farmPlantInformationList: [
                 ],
                 organic: [
                 ],
-                areaOrganicCertified: [
-                ],
                 startTransitionToOrganic: [
+                ],
+                totalCultivatedArea: [
                 ],
             }
         }
@@ -180,10 +180,10 @@ export namespace ApiFarmInformation {
   // export const ApiFarmInformationValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               areaUnit: {
+  //               areaOrganicCertified: {
   //                   validators: []
   //               },
-  //               totalCultivatedArea: {
+  //               areaUnit: {
   //                   validators: []
   //               },
   //               farmPlantInformationList: {
@@ -192,10 +192,10 @@ export namespace ApiFarmInformation {
   //               organic: {
   //                   validators: []
   //               },
-  //               areaOrganicCertified: {
+  //               startTransitionToOrganic: {
   //                   validators: []
   //               },
-  //               startTransitionToOrganic: {
+  //               totalCultivatedArea: {
   //                   validators: []
   //               },
   //     }

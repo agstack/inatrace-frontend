@@ -31,22 +31,22 @@ export interface ApiProductSettings {
      */
     costBreakdown?: boolean;
     /**
-     * pricing transparency - string-number map
+     * GDPR text
      */
-    pricingTransparency?: { [key: string]: number; };
-    incomeIncreaseDocument?: ApiDocument;
+    gdprText?: string;
     /**
      * increase in income - description
      */
     incomeIncreaseDescription?: string;
+    incomeIncreaseDocument?: ApiDocument;
     /**
      * language
      */
     language?: ApiProductSettings.LanguageEnum;
     /**
-     * GDPR text
+     * pricing transparency - string-number map
      */
-    gdprText?: string;
+    pricingTransparency?: { [key: string]: number; };
     /**
      * Privacy policy text
      */
@@ -70,22 +70,22 @@ export namespace ApiProductSettings {
          */
         costBreakdown = 'costBreakdown',
         /**
-         * pricing transparency - string-number map
+         * GDPR text
          */
-        pricingTransparency = 'pricingTransparency',
-        incomeIncreaseDocument = 'incomeIncreaseDocument',
+        gdprText = 'gdprText',
         /**
          * increase in income - description
          */
         incomeIncreaseDescription = 'incomeIncreaseDescription',
+        incomeIncreaseDocument = 'incomeIncreaseDocument',
         /**
          * language
          */
         language = 'language',
         /**
-         * GDPR text
+         * pricing transparency - string-number map
          */
-        gdprText = 'gdprText',
+        pricingTransparency = 'pricingTransparency',
         /**
          * Privacy policy text
          */
@@ -127,9 +127,20 @@ export namespace ApiProductSettings {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'pricingTransparency',
+                    name: 'gdprText',
                     classname: 'ApiProductSettings',
-                    dataType: '{ [key: string]: number; }',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'incomeIncreaseDescription',
+                    classname: 'ApiProductSettings',
+                    dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -148,17 +159,6 @@ export namespace ApiProductSettings {
                 },
                 {
                     isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'incomeIncreaseDescription',
-                    classname: 'ApiProductSettings',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
                     isEnum: true,
                     datatypeWithEnum: 'ApiProductSettings.LanguageEnum',
                     required: false,
@@ -173,9 +173,9 @@ export namespace ApiProductSettings {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'gdprText',
+                    name: 'pricingTransparency',
                     classname: 'ApiProductSettings',
-                    dataType: 'string',
+                    dataType: '{ [key: string]: number; }',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -206,19 +206,19 @@ export namespace ApiProductSettings {
             validators: {
                 costBreakdown: [
                 ],
-                pricingTransparency: [
-                ],
-                incomeIncreaseDocument: [
+                gdprText: [
+                        ['minlength', 0],
+                        ['maxlength', 2000],
                 ],
                 incomeIncreaseDescription: [
                         ['minlength', 0],
                         ['maxlength', 2000],
                 ],
+                incomeIncreaseDocument: [
+                ],
                 language: [
                 ],
-                gdprText: [
-                        ['minlength', 0],
-                        ['maxlength', 2000],
+                pricingTransparency: [
                 ],
                 privacyPolicyText: [
                         ['minlength', 0],
@@ -238,19 +238,19 @@ export namespace ApiProductSettings {
   //               costBreakdown: {
   //                   validators: []
   //               },
-  //               pricingTransparency: {
-  //                   validators: []
-  //               },
-  //               incomeIncreaseDocument: {
+  //               gdprText: {
   //                   validators: []
   //               },
   //               incomeIncreaseDescription: {
   //                   validators: []
   //               },
+  //               incomeIncreaseDocument: {
+  //                   validators: []
+  //               },
   //               language: {
   //                   validators: []
   //               },
-  //               gdprText: {
+  //               pricingTransparency: {
   //                   validators: []
   //               },
   //               privacyPolicyText: {

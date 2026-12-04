@@ -25,39 +25,17 @@ import { ApiUserCustomer } from './apiUserCustomer';
 
 export interface ApiPurchaseOrderFarmer { 
     /**
-     * Entity id
-     */
-    id?: number;
-    /**
-     * Purchase order identifier
-     */
-    identifier?: string;
-    producerUserCustomer?: ApiUserCustomer;
-    semiProduct?: ApiSemiProduct;
-    /**
-     * Total quantity
-     */
-    totalQuantity?: number;
-    /**
-     * Total gross quantity
-     */
-    totalGrossQuantity?: number;
-    /**
-     * Fulfilled quantity
-     */
-    fulfilledQuantity?: number;
-    /**
      * Available quantity
      */
     availableQuantity?: number;
     /**
-     * Price per unit
+     * Balance
      */
-    pricePerUnit?: number;
+    balance?: number;
     /**
-     * Tare
+     * Cost
      */
-    tare?: number;
+    cost?: number;
     /**
      * Damaged price deduction
      */
@@ -67,21 +45,43 @@ export interface ApiPurchaseOrderFarmer {
      */
     damagedWeightDeduction?: number;
     /**
+     * Fulfilled quantity
+     */
+    fulfilledQuantity?: number;
+    /**
+     * Entity id
+     */
+    id?: number;
+    /**
+     * Purchase order identifier
+     */
+    identifier?: string;
+    /**
      * Organic
      */
     organic?: boolean;
     /**
+     * Price per unit
+     */
+    pricePerUnit?: number;
+    producerUserCustomer?: ApiUserCustomer;
+    semiProduct?: ApiSemiProduct;
+    /**
+     * Tare
+     */
+    tare?: number;
+    /**
+     * Total gross quantity
+     */
+    totalGrossQuantity?: number;
+    /**
+     * Total quantity
+     */
+    totalQuantity?: number;
+    /**
      * Women only
      */
     womenShare?: boolean;
-    /**
-     * Cost
-     */
-    cost?: number;
-    /**
-     * Balance
-     */
-    balance?: number;
 }
 
 /**
@@ -93,39 +93,17 @@ export namespace ApiPurchaseOrderFarmer {
      */
     export enum Properties {
         /**
-         * Entity id
-         */
-        id = 'id',
-        /**
-         * Purchase order identifier
-         */
-        identifier = 'identifier',
-        producerUserCustomer = 'producerUserCustomer',
-        semiProduct = 'semiProduct',
-        /**
-         * Total quantity
-         */
-        totalQuantity = 'totalQuantity',
-        /**
-         * Total gross quantity
-         */
-        totalGrossQuantity = 'totalGrossQuantity',
-        /**
-         * Fulfilled quantity
-         */
-        fulfilledQuantity = 'fulfilledQuantity',
-        /**
          * Available quantity
          */
         availableQuantity = 'availableQuantity',
         /**
-         * Price per unit
+         * Balance
          */
-        pricePerUnit = 'pricePerUnit',
+        balance = 'balance',
         /**
-         * Tare
+         * Cost
          */
-        tare = 'tare',
+        cost = 'cost',
         /**
          * Damaged price deduction
          */
@@ -135,21 +113,43 @@ export namespace ApiPurchaseOrderFarmer {
          */
         damagedWeightDeduction = 'damagedWeightDeduction',
         /**
+         * Fulfilled quantity
+         */
+        fulfilledQuantity = 'fulfilledQuantity',
+        /**
+         * Entity id
+         */
+        id = 'id',
+        /**
+         * Purchase order identifier
+         */
+        identifier = 'identifier',
+        /**
          * Organic
          */
         organic = 'organic',
         /**
+         * Price per unit
+         */
+        pricePerUnit = 'pricePerUnit',
+        producerUserCustomer = 'producerUserCustomer',
+        semiProduct = 'semiProduct',
+        /**
+         * Tare
+         */
+        tare = 'tare',
+        /**
+         * Total gross quantity
+         */
+        totalGrossQuantity = 'totalGrossQuantity',
+        /**
+         * Total quantity
+         */
+        totalQuantity = 'totalQuantity',
+        /**
          * Women only
          */
-        womenShare = 'womenShare',
-        /**
-         * Cost
-         */
-        cost = 'cost',
-        /**
-         * Balance
-         */
-        balance = 'balance'
+        womenShare = 'womenShare'
     }
 
 
@@ -158,85 +158,6 @@ export namespace ApiPurchaseOrderFarmer {
             metadata: formMetadata,
             classname: 'ApiPurchaseOrderFarmer',
             vars: [
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'id',
-                    classname: 'ApiPurchaseOrderFarmer',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'identifier',
-                    classname: 'ApiPurchaseOrderFarmer',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    metadata: ApiUserCustomer.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'producerUserCustomer',
-                    classname: 'ApiPurchaseOrderFarmer',
-                    dataType: 'ApiUserCustomer',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiUserCustomer'
-                },
-                {
-                    metadata: ApiSemiProduct.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'semiProduct',
-                    classname: 'ApiPurchaseOrderFarmer',
-                    dataType: 'ApiSemiProduct',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiSemiProduct'
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'totalQuantity',
-                    classname: 'ApiPurchaseOrderFarmer',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'totalGrossQuantity',
-                    classname: 'ApiPurchaseOrderFarmer',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'fulfilledQuantity',
-                    classname: 'ApiPurchaseOrderFarmer',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
                 {
                     isReadOnly: false,
                     isEnum: false,
@@ -252,7 +173,7 @@ export namespace ApiPurchaseOrderFarmer {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'pricePerUnit',
+                    name: 'balance',
                     classname: 'ApiPurchaseOrderFarmer',
                     dataType: 'number',
                     isPrimitiveType: true,
@@ -263,7 +184,7 @@ export namespace ApiPurchaseOrderFarmer {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'tare',
+                    name: 'cost',
                     classname: 'ApiPurchaseOrderFarmer',
                     dataType: 'number',
                     isPrimitiveType: true,
@@ -296,9 +217,110 @@ export namespace ApiPurchaseOrderFarmer {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
+                    name: 'fulfilledQuantity',
+                    classname: 'ApiPurchaseOrderFarmer',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'id',
+                    classname: 'ApiPurchaseOrderFarmer',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'identifier',
+                    classname: 'ApiPurchaseOrderFarmer',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
                     name: 'organic',
                     classname: 'ApiPurchaseOrderFarmer',
                     dataType: 'boolean',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'pricePerUnit',
+                    classname: 'ApiPurchaseOrderFarmer',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    metadata: ApiUserCustomer.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'producerUserCustomer',
+                    classname: 'ApiPurchaseOrderFarmer',
+                    dataType: 'ApiUserCustomer',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiUserCustomer'
+                },
+                {
+                    metadata: ApiSemiProduct.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'semiProduct',
+                    classname: 'ApiPurchaseOrderFarmer',
+                    dataType: 'ApiSemiProduct',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiSemiProduct'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'tare',
+                    classname: 'ApiPurchaseOrderFarmer',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'totalGrossQuantity',
+                    classname: 'ApiPurchaseOrderFarmer',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'totalQuantity',
+                    classname: 'ApiPurchaseOrderFarmer',
+                    dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -314,61 +336,39 @@ export namespace ApiPurchaseOrderFarmer {
                     isListContainer: false,
                     complexType: ''
                 },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'cost',
-                    classname: 'ApiPurchaseOrderFarmer',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'balance',
-                    classname: 'ApiPurchaseOrderFarmer',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
             ],
             validators: {
-                id: [
-                ],
-                identifier: [
-                ],
-                producerUserCustomer: [
-                ],
-                semiProduct: [
-                ],
-                totalQuantity: [
-                ],
-                totalGrossQuantity: [
-                ],
-                fulfilledQuantity: [
-                ],
                 availableQuantity: [
                 ],
-                pricePerUnit: [
+                balance: [
                 ],
-                tare: [
+                cost: [
                 ],
                 damagedPriceDeduction: [
                 ],
                 damagedWeightDeduction: [
                 ],
+                fulfilledQuantity: [
+                ],
+                id: [
+                ],
+                identifier: [
+                ],
                 organic: [
                 ],
+                pricePerUnit: [
+                ],
+                producerUserCustomer: [
+                ],
+                semiProduct: [
+                ],
+                tare: [
+                ],
+                totalGrossQuantity: [
+                ],
+                totalQuantity: [
+                ],
                 womenShare: [
-                ],
-                cost: [
-                ],
-                balance: [
                 ],
             }
         }
@@ -377,34 +377,13 @@ export namespace ApiPurchaseOrderFarmer {
   // export const ApiPurchaseOrderFarmerValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
-  //                   validators: []
-  //               },
-  //               identifier: {
-  //                   validators: []
-  //               },
-  //               producerUserCustomer: {
-  //                   validators: []
-  //               },
-  //               semiProduct: {
-  //                   validators: []
-  //               },
-  //               totalQuantity: {
-  //                   validators: []
-  //               },
-  //               totalGrossQuantity: {
-  //                   validators: []
-  //               },
-  //               fulfilledQuantity: {
-  //                   validators: []
-  //               },
   //               availableQuantity: {
   //                   validators: []
   //               },
-  //               pricePerUnit: {
+  //               balance: {
   //                   validators: []
   //               },
-  //               tare: {
+  //               cost: {
   //                   validators: []
   //               },
   //               damagedPriceDeduction: {
@@ -413,16 +392,37 @@ export namespace ApiPurchaseOrderFarmer {
   //               damagedWeightDeduction: {
   //                   validators: []
   //               },
+  //               fulfilledQuantity: {
+  //                   validators: []
+  //               },
+  //               id: {
+  //                   validators: []
+  //               },
+  //               identifier: {
+  //                   validators: []
+  //               },
   //               organic: {
   //                   validators: []
   //               },
+  //               pricePerUnit: {
+  //                   validators: []
+  //               },
+  //               producerUserCustomer: {
+  //                   validators: []
+  //               },
+  //               semiProduct: {
+  //                   validators: []
+  //               },
+  //               tare: {
+  //                   validators: []
+  //               },
+  //               totalGrossQuantity: {
+  //                   validators: []
+  //               },
+  //               totalQuantity: {
+  //                   validators: []
+  //               },
   //               womenShare: {
-  //                   validators: []
-  //               },
-  //               cost: {
-  //                   validators: []
-  //               },
-  //               balance: {
   //                   validators: []
   //               },
   //     }

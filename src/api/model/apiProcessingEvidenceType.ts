@@ -22,30 +22,30 @@ import { ApiProcessingEvidenceTypeTranslation } from './apiProcessingEvidenceTyp
 
 
 /**
- * list of supported processing evidence types
+ * List of supported processing evidence types. Omit on update to preserve associations; send an empty list to clear them.
  */
 
 export interface ApiProcessingEvidenceType { 
-    /**
-     * Entity id
-     */
-    id?: number;
     /**
      * code
      */
     code: string;
     /**
+     * if evidence is of fairness type
+     */
+    fairness?: boolean;
+    /**
+     * Entity id
+     */
+    id?: number;
+    /**
      * label
      */
     label: string;
     /**
-     * type of evidence
+     * whether the evidence is mandatory
      */
-    type?: ApiProcessingEvidenceType.TypeEnum;
-    /**
-     * if evidence is of fairness type
-     */
-    fairness?: boolean;
+    mandatory?: boolean;
     /**
      * if evidence is of provenance type
      */
@@ -54,10 +54,6 @@ export interface ApiProcessingEvidenceType {
      * if evidence is of quality type
      */
     quality?: boolean;
-    /**
-     * whether the evidence is mandatory
-     */
-    mandatory?: boolean;
     /**
      * whether the evidence is required on quote
      */
@@ -70,6 +66,10 @@ export interface ApiProcessingEvidenceType {
      * Translations for processing evidence type
      */
     translations?: Array<ApiProcessingEvidenceTypeTranslation>;
+    /**
+     * type of evidence
+     */
+    type?: ApiProcessingEvidenceType.TypeEnum;
 }
 
 /**
@@ -81,25 +81,25 @@ export namespace ApiProcessingEvidenceType {
      */
     export enum Properties {
         /**
-         * Entity id
-         */
-        id = 'id',
-        /**
          * code
          */
         code = 'code',
+        /**
+         * if evidence is of fairness type
+         */
+        fairness = 'fairness',
+        /**
+         * Entity id
+         */
+        id = 'id',
         /**
          * label
          */
         label = 'label',
         /**
-         * type of evidence
+         * whether the evidence is mandatory
          */
-        type = 'type',
-        /**
-         * if evidence is of fairness type
-         */
-        fairness = 'fairness',
+        mandatory = 'mandatory',
         /**
          * if evidence is of provenance type
          */
@@ -108,10 +108,6 @@ export namespace ApiProcessingEvidenceType {
          * if evidence is of quality type
          */
         quality = 'quality',
-        /**
-         * whether the evidence is mandatory
-         */
-        mandatory = 'mandatory',
         /**
          * whether the evidence is required on quote
          */
@@ -123,7 +119,11 @@ export namespace ApiProcessingEvidenceType {
         /**
          * Translations for processing evidence type
          */
-        translations = 'translations'
+        translations = 'translations',
+        /**
+         * type of evidence
+         */
+        type = 'type'
     }
 
     /**
@@ -144,10 +144,10 @@ export namespace ApiProcessingEvidenceType {
                 {
                     isReadOnly: false,
                     isEnum: false,
-                    required: false,
-                    name: 'id',
+                    required: true,
+                    name: 'code',
                     classname: 'ApiProcessingEvidenceType',
-                    dataType: 'number',
+                    dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -155,10 +155,21 @@ export namespace ApiProcessingEvidenceType {
                 {
                     isReadOnly: false,
                     isEnum: false,
-                    required: true,
-                    name: 'code',
+                    required: false,
+                    name: 'fairness',
                     classname: 'ApiProcessingEvidenceType',
-                    dataType: 'string',
+                    dataType: 'boolean',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'id',
+                    classname: 'ApiProcessingEvidenceType',
+                    dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -176,21 +187,9 @@ export namespace ApiProcessingEvidenceType {
                 },
                 {
                     isReadOnly: false,
-                    isEnum: true,
-                    datatypeWithEnum: 'ApiProcessingEvidenceType.TypeEnum',
-                    required: false,
-                    name: 'type',
-                    classname: 'ApiProcessingEvidenceType',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'fairness',
+                    name: 'mandatory',
                     classname: 'ApiProcessingEvidenceType',
                     dataType: 'boolean',
                     isPrimitiveType: true,
@@ -213,17 +212,6 @@ export namespace ApiProcessingEvidenceType {
                     isEnum: false,
                     required: false,
                     name: 'quality',
-                    classname: 'ApiProcessingEvidenceType',
-                    dataType: 'boolean',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'mandatory',
                     classname: 'ApiProcessingEvidenceType',
                     dataType: 'boolean',
                     isPrimitiveType: true,
@@ -264,31 +252,43 @@ export namespace ApiProcessingEvidenceType {
                     isListContainer: true,
                     complexType: 'ApiProcessingEvidenceTypeTranslation'
                 },
+                {
+                    isReadOnly: false,
+                    isEnum: true,
+                    datatypeWithEnum: 'ApiProcessingEvidenceType.TypeEnum',
+                    required: false,
+                    name: 'type',
+                    classname: 'ApiProcessingEvidenceType',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
             ],
             validators: {
-                id: [
-                ],
                 code: [
                         ['required'],
+                ],
+                fairness: [
+                ],
+                id: [
                 ],
                 label: [
                         ['required'],
                 ],
-                type: [
-                ],
-                fairness: [
+                mandatory: [
                 ],
                 provenance: [
                 ],
                 quality: [
-                ],
-                mandatory: [
                 ],
                 requiredOnQuote: [
                 ],
                 requiredOneOfGroupIdForQuote: [
                 ],
                 translations: [
+                ],
+                type: [
                 ],
             }
         }
@@ -297,28 +297,25 @@ export namespace ApiProcessingEvidenceType {
   // export const ApiProcessingEvidenceTypeValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
+  //               code: {
   //                   validators: []
   //               },
-  //               code: {
+  //               fairness: {
+  //                   validators: []
+  //               },
+  //               id: {
   //                   validators: []
   //               },
   //               label: {
   //                   validators: []
   //               },
-  //               type: {
-  //                   validators: []
-  //               },
-  //               fairness: {
+  //               mandatory: {
   //                   validators: []
   //               },
   //               provenance: {
   //                   validators: []
   //               },
   //               quality: {
-  //                   validators: []
-  //               },
-  //               mandatory: {
   //                   validators: []
   //               },
   //               requiredOnQuote: {
@@ -328,6 +325,9 @@ export namespace ApiProcessingEvidenceType {
   //                   validators: []
   //               },
   //               translations: {
+  //                   validators: []
+  //               },
+  //               type: {
   //                   validators: []
   //               },
   //     }

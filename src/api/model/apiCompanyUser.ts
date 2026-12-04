@@ -26,37 +26,37 @@
 
 export interface ApiCompanyUser { 
     /**
-     * Entity id
+     * company role
      */
-    id?: number;
+    companyRole?: ApiCompanyUser.CompanyRoleEnum;
     /**
      * Email/username
      */
     email?: string;
     /**
-     * Name
+     * Entity id
      */
-    name?: string;
-    /**
-     * Surname
-     */
-    surname?: string;
-    /**
-     * Status
-     */
-    status?: ApiCompanyUser.StatusEnum;
-    /**
-     * User role
-     */
-    role?: ApiCompanyUser.RoleEnum;
+    id?: number;
     /**
      * language
      */
     language?: ApiCompanyUser.LanguageEnum;
     /**
-     * company role
+     * Name
      */
-    companyRole?: ApiCompanyUser.CompanyRoleEnum;
+    name?: string;
+    /**
+     * User role
+     */
+    role?: ApiCompanyUser.RoleEnum;
+    /**
+     * Status
+     */
+    status?: ApiCompanyUser.StatusEnum;
+    /**
+     * Surname
+     */
+    surname?: string;
 }
 
 /**
@@ -68,56 +68,47 @@ export namespace ApiCompanyUser {
      */
     export enum Properties {
         /**
-         * Entity id
+         * company role
          */
-        id = 'id',
+        companyRole = 'companyRole',
         /**
          * Email/username
          */
         email = 'email',
         /**
-         * Name
+         * Entity id
          */
-        name = 'name',
-        /**
-         * Surname
-         */
-        surname = 'surname',
-        /**
-         * Status
-         */
-        status = 'status',
-        /**
-         * User role
-         */
-        role = 'role',
+        id = 'id',
         /**
          * language
          */
         language = 'language',
         /**
-         * company role
+         * Name
          */
-        companyRole = 'companyRole'
+        name = 'name',
+        /**
+         * User role
+         */
+        role = 'role',
+        /**
+         * Status
+         */
+        status = 'status',
+        /**
+         * Surname
+         */
+        surname = 'surname'
     }
 
     /**
-     * All possible values of status.
+     * All possible values of companyRole.
      */
-    export enum StatusEnum {
-        UNCONFIRMED = 'UNCONFIRMED',
-        CONFIRMEDEMAIL = 'CONFIRMED_EMAIL',
-        ACTIVE = 'ACTIVE',
-        DEACTIVATED = 'DEACTIVATED'
-    }
-
-    /**
-     * All possible values of role.
-     */
-    export enum RoleEnum {
-        USER = 'USER',
-        SYSTEMADMIN = 'SYSTEM_ADMIN',
-        REGIONALADMIN = 'REGIONAL_ADMIN'
+    export enum CompanyRoleEnum {
+        COMPANYUSER = 'COMPANY_USER',
+        COMPANYADMIN = 'COMPANY_ADMIN',
+        MANAGER = 'MANAGER',
+        ACCOUNTANT = 'ACCOUNTANT'
     }
 
     /**
@@ -131,13 +122,22 @@ export namespace ApiCompanyUser {
     }
 
     /**
-     * All possible values of companyRole.
+     * All possible values of role.
      */
-    export enum CompanyRoleEnum {
-        COMPANYUSER = 'COMPANY_USER',
-        COMPANYADMIN = 'COMPANY_ADMIN',
-        MANAGER = 'MANAGER',
-        ACCOUNTANT = 'ACCOUNTANT'
+    export enum RoleEnum {
+        USER = 'USER',
+        SYSTEMADMIN = 'SYSTEM_ADMIN',
+        REGIONALADMIN = 'REGIONAL_ADMIN'
+    }
+
+    /**
+     * All possible values of status.
+     */
+    export enum StatusEnum {
+        UNCONFIRMED = 'UNCONFIRMED',
+        CONFIRMEDEMAIL = 'CONFIRMED_EMAIL',
+        ACTIVE = 'ACTIVE',
+        DEACTIVATED = 'DEACTIVATED'
     }
 
 
@@ -148,11 +148,12 @@ export namespace ApiCompanyUser {
             vars: [
                 {
                     isReadOnly: false,
-                    isEnum: false,
+                    isEnum: true,
+                    datatypeWithEnum: 'ApiCompanyUser.CompanyRoleEnum',
                     required: false,
-                    name: 'id',
+                    name: 'companyRole',
                     classname: 'ApiCompanyUser',
-                    dataType: 'number',
+                    dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -172,7 +173,19 @@ export namespace ApiCompanyUser {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'name',
+                    name: 'id',
+                    classname: 'ApiCompanyUser',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: true,
+                    datatypeWithEnum: 'ApiCompanyUser.LanguageEnum',
+                    required: false,
+                    name: 'language',
                     classname: 'ApiCompanyUser',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -183,19 +196,7 @@ export namespace ApiCompanyUser {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'surname',
-                    classname: 'ApiCompanyUser',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: true,
-                    datatypeWithEnum: 'ApiCompanyUser.StatusEnum',
-                    required: false,
-                    name: 'status',
+                    name: 'name',
                     classname: 'ApiCompanyUser',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -217,9 +218,9 @@ export namespace ApiCompanyUser {
                 {
                     isReadOnly: false,
                     isEnum: true,
-                    datatypeWithEnum: 'ApiCompanyUser.LanguageEnum',
+                    datatypeWithEnum: 'ApiCompanyUser.StatusEnum',
                     required: false,
-                    name: 'language',
+                    name: 'status',
                     classname: 'ApiCompanyUser',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -228,10 +229,9 @@ export namespace ApiCompanyUser {
                 },
                 {
                     isReadOnly: false,
-                    isEnum: true,
-                    datatypeWithEnum: 'ApiCompanyUser.CompanyRoleEnum',
+                    isEnum: false,
                     required: false,
-                    name: 'companyRole',
+                    name: 'surname',
                     classname: 'ApiCompanyUser',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -240,21 +240,21 @@ export namespace ApiCompanyUser {
                 },
             ],
             validators: {
-                id: [
+                companyRole: [
                 ],
                 email: [
                 ],
-                name: [
-                ],
-                surname: [
-                ],
-                status: [
-                ],
-                role: [
+                id: [
                 ],
                 language: [
                 ],
-                companyRole: [
+                name: [
+                ],
+                role: [
+                ],
+                status: [
+                ],
+                surname: [
                 ],
             }
         }
@@ -263,28 +263,28 @@ export namespace ApiCompanyUser {
   // export const ApiCompanyUserValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
+  //               companyRole: {
   //                   validators: []
   //               },
   //               email: {
   //                   validators: []
   //               },
-  //               name: {
-  //                   validators: []
-  //               },
-  //               surname: {
-  //                   validators: []
-  //               },
-  //               status: {
-  //                   validators: []
-  //               },
-  //               role: {
+  //               id: {
   //                   validators: []
   //               },
   //               language: {
   //                   validators: []
   //               },
-  //               companyRole: {
+  //               name: {
+  //                   validators: []
+  //               },
+  //               role: {
+  //                   validators: []
+  //               },
+  //               status: {
+  //                   validators: []
+  //               },
+  //               surname: {
   //                   validators: []
   //               },
   //     }

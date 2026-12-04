@@ -63,7 +63,8 @@ The landing page and login screen render without a backend. Everything that call
 
 ## Regenerating the API client
 
-`src/api` is generated from the backend's OpenAPI document and is committed, so a normal run does
-not need this step. To refresh it after the backend's API changes, start the backend and run
-`npm run generate-api`, which reads `http://localhost:8080/v3/api-docs` and fails if nothing is
-serving it.
+`src/api` is generated from the pinned contract in `api-contract/` and is committed, so a normal
+run does not need this step. To refresh it after the backend's API changes, update the pinned
+contract (see `api-contract/README.md`) and run `npm run generate-api`. `npm run check:api`
+verifies the committed client against the contract without writing; `npm run generate-api:live`
+still reads `http://localhost:8080/v3/api-docs` for local exploration.

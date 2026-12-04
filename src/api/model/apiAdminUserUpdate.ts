@@ -25,11 +25,7 @@ export interface ApiAdminUserUpdate {
     /**
      * Name
      */
-    name?: string;
-    /**
-     * Surname
-     */
-    surname?: string;
+    id?: number;
     /**
      * language
      */
@@ -37,7 +33,11 @@ export interface ApiAdminUserUpdate {
     /**
      * Name
      */
-    id?: number;
+    name?: string;
+    /**
+     * Surname
+     */
+    surname?: string;
 }
 
 /**
@@ -51,11 +51,7 @@ export namespace ApiAdminUserUpdate {
         /**
          * Name
          */
-        name = 'name',
-        /**
-         * Surname
-         */
-        surname = 'surname',
+        id = 'id',
         /**
          * language
          */
@@ -63,7 +59,11 @@ export namespace ApiAdminUserUpdate {
         /**
          * Name
          */
-        id = 'id'
+        name = 'name',
+        /**
+         * Surname
+         */
+        surname = 'surname'
     }
 
     /**
@@ -86,20 +86,9 @@ export namespace ApiAdminUserUpdate {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'name',
+                    name: 'id',
                     classname: 'ApiAdminUserUpdate',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'surname',
-                    classname: 'ApiAdminUserUpdate',
-                    dataType: 'string',
+                    dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -120,15 +109,30 @@ export namespace ApiAdminUserUpdate {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'id',
+                    name: 'name',
                     classname: 'ApiAdminUserUpdate',
-                    dataType: 'number',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'surname',
+                    classname: 'ApiAdminUserUpdate',
+                    dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
                 },
             ],
             validators: {
+                id: [
+                ],
+                language: [
+                ],
                 name: [
                         ['minlength', 0],
                         ['maxlength', 255],
@@ -137,10 +141,6 @@ export namespace ApiAdminUserUpdate {
                         ['minlength', 0],
                         ['maxlength', 255],
                 ],
-                language: [
-                ],
-                id: [
-                ],
             }
         }
     }
@@ -148,16 +148,16 @@ export namespace ApiAdminUserUpdate {
   // export const ApiAdminUserUpdateValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               name: {
-  //                   validators: []
-  //               },
-  //               surname: {
+  //               id: {
   //                   validators: []
   //               },
   //               language: {
   //                   validators: []
   //               },
-  //               id: {
+  //               name: {
+  //                   validators: []
+  //               },
+  //               surname: {
   //                   validators: []
   //               },
   //     }

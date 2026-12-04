@@ -29,27 +29,27 @@ import { ApiStockOrderEvidenceTypeValue } from './apiStockOrderEvidenceTypeValue
 
 export interface ApiStockOrderHistoryTimelineItem { 
     /**
+     * Depth of aggregation history
+     */
+    depth?: number;
+    /**
      * Entity id
      */
     id?: number;
-    processingOrder?: ApiProcessingOrder;
-    /**
-     * Processing evidence types stored values for this stock order
-     */
-    requiredEvidenceDocuments?: Array<ApiStockOrderEvidenceTypeValue>;
     /**
      * Other processing evidence documents - evidence types that can be provided but are not mandatory
      */
     otherEvidenceDocuments?: Array<ApiStockOrderEvidenceTypeValue>;
-    stockOrder?: ApiStockOrder;
+    processingOrder?: ApiProcessingOrder;
     /**
      * Aggregated Purchase orders
      */
     purchaseOrders?: Array<ApiStockOrder>;
     /**
-     * Depth of aggregation history
+     * Processing evidence types stored values for this stock order
      */
-    depth?: number;
+    requiredEvidenceDocuments?: Array<ApiStockOrderEvidenceTypeValue>;
+    stockOrder?: ApiStockOrder;
 }
 
 /**
@@ -61,27 +61,27 @@ export namespace ApiStockOrderHistoryTimelineItem {
      */
     export enum Properties {
         /**
+         * Depth of aggregation history
+         */
+        depth = 'depth',
+        /**
          * Entity id
          */
         id = 'id',
-        processingOrder = 'processingOrder',
-        /**
-         * Processing evidence types stored values for this stock order
-         */
-        requiredEvidenceDocuments = 'requiredEvidenceDocuments',
         /**
          * Other processing evidence documents - evidence types that can be provided but are not mandatory
          */
         otherEvidenceDocuments = 'otherEvidenceDocuments',
-        stockOrder = 'stockOrder',
+        processingOrder = 'processingOrder',
         /**
          * Aggregated Purchase orders
          */
         purchaseOrders = 'purchaseOrders',
         /**
-         * Depth of aggregation history
+         * Processing evidence types stored values for this stock order
          */
-        depth = 'depth'
+        requiredEvidenceDocuments = 'requiredEvidenceDocuments',
+        stockOrder = 'stockOrder'
     }
 
 
@@ -94,12 +94,35 @@ export namespace ApiStockOrderHistoryTimelineItem {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
+                    name: 'depth',
+                    classname: 'ApiStockOrderHistoryTimelineItem',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
                     name: 'id',
                     classname: 'ApiStockOrderHistoryTimelineItem',
                     dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
+                },
+                {
+                    metadata: ApiStockOrderEvidenceTypeValue.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'otherEvidenceDocuments',
+                    classname: 'ApiStockOrderHistoryTimelineItem',
+                    dataType: 'Array&lt;ApiStockOrderEvidenceTypeValue&gt;',
+                    isPrimitiveType: false,
+                    isListContainer: true,
+                    complexType: 'ApiStockOrderEvidenceTypeValue'
                 },
                 {
                     metadata: ApiProcessingOrder.formMetadata,
@@ -114,23 +137,23 @@ export namespace ApiStockOrderHistoryTimelineItem {
                     complexType: 'ApiProcessingOrder'
                 },
                 {
-                    metadata: ApiStockOrderEvidenceTypeValue.formMetadata,
+                    metadata: ApiStockOrder.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'requiredEvidenceDocuments',
+                    name: 'purchaseOrders',
                     classname: 'ApiStockOrderHistoryTimelineItem',
-                    dataType: 'Array&lt;ApiStockOrderEvidenceTypeValue&gt;',
+                    dataType: 'Array&lt;ApiStockOrder&gt;',
                     isPrimitiveType: false,
                     isListContainer: true,
-                    complexType: 'ApiStockOrderEvidenceTypeValue'
+                    complexType: 'ApiStockOrder'
                 },
                 {
                     metadata: ApiStockOrderEvidenceTypeValue.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'otherEvidenceDocuments',
+                    name: 'requiredEvidenceDocuments',
                     classname: 'ApiStockOrderHistoryTimelineItem',
                     dataType: 'Array&lt;ApiStockOrderEvidenceTypeValue&gt;',
                     isPrimitiveType: false,
@@ -149,44 +172,21 @@ export namespace ApiStockOrderHistoryTimelineItem {
                     isListContainer: false,
                     complexType: 'ApiStockOrder'
                 },
-                {
-                    metadata: ApiStockOrder.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'purchaseOrders',
-                    classname: 'ApiStockOrderHistoryTimelineItem',
-                    dataType: 'Array&lt;ApiStockOrder&gt;',
-                    isPrimitiveType: false,
-                    isListContainer: true,
-                    complexType: 'ApiStockOrder'
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'depth',
-                    classname: 'ApiStockOrderHistoryTimelineItem',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
             ],
             validators: {
+                depth: [
+                ],
                 id: [
-                ],
-                processingOrder: [
-                ],
-                requiredEvidenceDocuments: [
                 ],
                 otherEvidenceDocuments: [
                 ],
-                stockOrder: [
+                processingOrder: [
                 ],
                 purchaseOrders: [
                 ],
-                depth: [
+                requiredEvidenceDocuments: [
+                ],
+                stockOrder: [
                 ],
             }
         }
@@ -195,25 +195,25 @@ export namespace ApiStockOrderHistoryTimelineItem {
   // export const ApiStockOrderHistoryTimelineItemValidationScheme = {
   //     validators: [],
   //     fields: {
+  //               depth: {
+  //                   validators: []
+  //               },
   //               id: {
-  //                   validators: []
-  //               },
-  //               processingOrder: {
-  //                   validators: []
-  //               },
-  //               requiredEvidenceDocuments: {
   //                   validators: []
   //               },
   //               otherEvidenceDocuments: {
   //                   validators: []
   //               },
-  //               stockOrder: {
+  //               processingOrder: {
   //                   validators: []
   //               },
   //               purchaseOrders: {
   //                   validators: []
   //               },
-  //               depth: {
+  //               requiredEvidenceDocuments: {
+  //                   validators: []
+  //               },
+  //               stockOrder: {
   //                   validators: []
   //               },
   //     }

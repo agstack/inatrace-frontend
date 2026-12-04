@@ -30,13 +30,13 @@ export interface ApiProductLabelField {
      */
     name?: string;
     /**
-     * Visible on FE
-     */
-    visible?: boolean;
-    /**
      * Section on FE
      */
     section?: string;
+    /**
+     * Visible on FE
+     */
+    visible?: boolean;
 }
 
 /**
@@ -52,13 +52,13 @@ export namespace ApiProductLabelField {
          */
         name = 'name',
         /**
-         * Visible on FE
-         */
-        visible = 'visible',
-        /**
          * Section on FE
          */
-        section = 'section'
+        section = 'section',
+        /**
+         * Visible on FE
+         */
+        visible = 'visible'
     }
 
 
@@ -82,9 +82,9 @@ export namespace ApiProductLabelField {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'visible',
+                    name: 'section',
                     classname: 'ApiProductLabelField',
-                    dataType: 'boolean',
+                    dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -93,9 +93,9 @@ export namespace ApiProductLabelField {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'section',
+                    name: 'visible',
                     classname: 'ApiProductLabelField',
-                    dataType: 'string',
+                    dataType: 'boolean',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -106,11 +106,11 @@ export namespace ApiProductLabelField {
                         ['minlength', 0],
                         ['maxlength', 255],
                 ],
-                visible: [
-                ],
                 section: [
                         ['minlength', 0],
                         ['maxlength', 255],
+                ],
+                visible: [
                 ],
             }
         }
@@ -122,10 +122,10 @@ export namespace ApiProductLabelField {
   //               name: {
   //                   validators: []
   //               },
-  //               visible: {
+  //               section: {
   //                   validators: []
   //               },
-  //               section: {
+  //               visible: {
   //                   validators: []
   //               },
   //     }

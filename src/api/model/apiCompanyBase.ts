@@ -27,50 +27,50 @@ import { ApiAddress } from './apiAddress';
 
 export interface ApiCompanyBase { 
     /**
-     * Entity id
-     */
-    id?: number;
-    /**
-     * company name
-     */
-    name?: string;
-    /**
      * company abbreviation
      */
     abbreviation?: string;
-    headquarters?: ApiAddress;
     /**
      * about the company
      */
     about?: string;
     /**
-     * name of manager / CEO
-     */
-    manager?: string;
-    /**
-     * webpage
-     */
-    webPage?: string;
-    /**
      * Display preferred way of payment on purchase order form
      */
     displayPrefferedWayOfPayment?: boolean;
     /**
-     * Enable adding multiple farmers for one proof document on purchase order form
-     */
-    purchaseProofDocumentMultipleFarmers?: boolean;
-    /**
      * email
      */
     email?: string;
+    headquarters?: ApiAddress;
+    /**
+     * Entity id
+     */
+    id?: number;
+    /**
+     * name of manager / CEO
+     */
+    manager?: string;
+    /**
+     * social media URL links (Facebook, Instagram, Twitter, YouTube, ...)
+     */
+    mediaLinks?: { [key: string]: string; };
+    /**
+     * company name
+     */
+    name?: string;
     /**
      * webpage
      */
     phone?: string;
     /**
-     * social media URL links (Facebook, Instagram, Twitter, YouTube, ...)
+     * Enable adding multiple farmers for one proof document on purchase order form
      */
-    mediaLinks?: { [key: string]: string; };
+    purchaseProofDocumentMultipleFarmers?: boolean;
+    /**
+     * webpage
+     */
+    webPage?: string;
 }
 
 /**
@@ -82,50 +82,50 @@ export namespace ApiCompanyBase {
      */
     export enum Properties {
         /**
-         * Entity id
-         */
-        id = 'id',
-        /**
-         * company name
-         */
-        name = 'name',
-        /**
          * company abbreviation
          */
         abbreviation = 'abbreviation',
-        headquarters = 'headquarters',
         /**
          * about the company
          */
         about = 'about',
         /**
-         * name of manager / CEO
-         */
-        manager = 'manager',
-        /**
-         * webpage
-         */
-        webPage = 'webPage',
-        /**
          * Display preferred way of payment on purchase order form
          */
         displayPrefferedWayOfPayment = 'displayPrefferedWayOfPayment',
         /**
-         * Enable adding multiple farmers for one proof document on purchase order form
-         */
-        purchaseProofDocumentMultipleFarmers = 'purchaseProofDocumentMultipleFarmers',
-        /**
          * email
          */
         email = 'email',
+        headquarters = 'headquarters',
+        /**
+         * Entity id
+         */
+        id = 'id',
+        /**
+         * name of manager / CEO
+         */
+        manager = 'manager',
+        /**
+         * social media URL links (Facebook, Instagram, Twitter, YouTube, ...)
+         */
+        mediaLinks = 'mediaLinks',
+        /**
+         * company name
+         */
+        name = 'name',
         /**
          * webpage
          */
         phone = 'phone',
         /**
-         * social media URL links (Facebook, Instagram, Twitter, YouTube, ...)
+         * Enable adding multiple farmers for one proof document on purchase order form
          */
-        mediaLinks = 'mediaLinks'
+        purchaseProofDocumentMultipleFarmers = 'purchaseProofDocumentMultipleFarmers',
+        /**
+         * webpage
+         */
+        webPage = 'webPage'
     }
 
 
@@ -138,18 +138,7 @@ export namespace ApiCompanyBase {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'id',
-                    classname: 'ApiCompanyBase',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'name',
+                    name: 'abbreviation',
                     classname: 'ApiCompanyBase',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -160,7 +149,29 @@ export namespace ApiCompanyBase {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'abbreviation',
+                    name: 'about',
+                    classname: 'ApiCompanyBase',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'displayPrefferedWayOfPayment',
+                    classname: 'ApiCompanyBase',
+                    dataType: 'boolean',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'email',
                     classname: 'ApiCompanyBase',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -183,9 +194,9 @@ export namespace ApiCompanyBase {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'about',
+                    name: 'id',
                     classname: 'ApiCompanyBase',
-                    dataType: 'string',
+                    dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -205,9 +216,9 @@ export namespace ApiCompanyBase {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'webPage',
+                    name: 'mediaLinks',
                     classname: 'ApiCompanyBase',
-                    dataType: 'string',
+                    dataType: '{ [key: string]: string; }',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -216,29 +227,7 @@ export namespace ApiCompanyBase {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'displayPrefferedWayOfPayment',
-                    classname: 'ApiCompanyBase',
-                    dataType: 'boolean',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'purchaseProofDocumentMultipleFarmers',
-                    classname: 'ApiCompanyBase',
-                    dataType: 'boolean',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'email',
+                    name: 'name',
                     classname: 'ApiCompanyBase',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -260,44 +249,51 @@ export namespace ApiCompanyBase {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'mediaLinks',
+                    name: 'purchaseProofDocumentMultipleFarmers',
                     classname: 'ApiCompanyBase',
-                    dataType: '{ [key: string]: string; }',
+                    dataType: 'boolean',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'webPage',
+                    classname: 'ApiCompanyBase',
+                    dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
                 },
             ],
             validators: {
-                id: [
-                ],
-                name: [
-                        ['minlength', 0],
-                        ['maxlength', 255],
-                ],
                 abbreviation: [
                         ['minlength', 0],
                         ['maxlength', 255],
-                ],
-                headquarters: [
                 ],
                 about: [
                         ['minlength', 0],
                         ['maxlength', 2000],
                 ],
+                displayPrefferedWayOfPayment: [
+                ],
+                email: [
+                        ['minlength', 0],
+                        ['maxlength', 255],
+                ],
+                headquarters: [
+                ],
+                id: [
+                ],
                 manager: [
                         ['minlength', 0],
                         ['maxlength', 255],
                 ],
-                webPage: [
-                        ['minlength', 0],
-                        ['maxlength', 255],
+                mediaLinks: [
                 ],
-                displayPrefferedWayOfPayment: [
-                ],
-                purchaseProofDocumentMultipleFarmers: [
-                ],
-                email: [
+                name: [
                         ['minlength', 0],
                         ['maxlength', 255],
                 ],
@@ -305,7 +301,11 @@ export namespace ApiCompanyBase {
                         ['minlength', 0],
                         ['maxlength', 20],
                 ],
-                mediaLinks: [
+                purchaseProofDocumentMultipleFarmers: [
+                ],
+                webPage: [
+                        ['minlength', 0],
+                        ['maxlength', 255],
                 ],
             }
         }
@@ -314,40 +314,40 @@ export namespace ApiCompanyBase {
   // export const ApiCompanyBaseValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
-  //                   validators: []
-  //               },
-  //               name: {
-  //                   validators: []
-  //               },
   //               abbreviation: {
-  //                   validators: []
-  //               },
-  //               headquarters: {
   //                   validators: []
   //               },
   //               about: {
   //                   validators: []
   //               },
-  //               manager: {
-  //                   validators: []
-  //               },
-  //               webPage: {
-  //                   validators: []
-  //               },
   //               displayPrefferedWayOfPayment: {
-  //                   validators: []
-  //               },
-  //               purchaseProofDocumentMultipleFarmers: {
   //                   validators: []
   //               },
   //               email: {
   //                   validators: []
   //               },
-  //               phone: {
+  //               headquarters: {
+  //                   validators: []
+  //               },
+  //               id: {
+  //                   validators: []
+  //               },
+  //               manager: {
   //                   validators: []
   //               },
   //               mediaLinks: {
+  //                   validators: []
+  //               },
+  //               name: {
+  //                   validators: []
+  //               },
+  //               phone: {
+  //                   validators: []
+  //               },
+  //               purchaseProofDocumentMultipleFarmers: {
+  //                   validators: []
+  //               },
+  //               webPage: {
   //                   validators: []
   //               },
   //     }

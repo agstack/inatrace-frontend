@@ -32,42 +32,42 @@ import { ApiSemiProduct } from './apiSemiProduct';
 
 export interface ApiValueChain { 
     /**
+     * description of the value chain
+     */
+    description?: string;
+    /**
+     * List of supported facility types. Omit on update to preserve associations; send an empty list to clear them.
+     */
+    facilityTypes?: Array<ApiFacilityType>;
+    /**
      * Entity id
      */
     id?: number;
+    /**
+     * List of supported measuring unit types. Omit on update to preserve associations; send an empty list to clear them.
+     */
+    measureUnitTypes?: Array<ApiMeasureUnitType>;
     /**
      * name of the value chain
      */
     name?: string;
     /**
-     * description of the value chain
+     * List of supported processing evidence fields. Omit on update to preserve associations; send an empty list to clear them.
      */
-    description?: string;
+    processingEvidenceFields?: Array<ApiProcessingEvidenceField>;
+    /**
+     * List of supported processing evidence types. Omit on update to preserve associations; send an empty list to clear them.
+     */
+    processingEvidenceTypes?: Array<ApiProcessingEvidenceType>;
+    productType?: ApiProductType;
+    /**
+     * List of supported semi-products. Omit on update to preserve associations; send an empty list to clear them.
+     */
+    semiProducts?: Array<ApiSemiProduct>;
     /**
      * value chain status
      */
     valueChainStatus?: ApiValueChain.ValueChainStatusEnum;
-    /**
-     * list of supported facility types
-     */
-    facilityTypes?: Array<ApiFacilityType>;
-    /**
-     * list of supported measuring unit types
-     */
-    measureUnitTypes?: Array<ApiMeasureUnitType>;
-    /**
-     * list of supported processing evidence types
-     */
-    processingEvidenceTypes?: Array<ApiProcessingEvidenceType>;
-    /**
-     * list of supported processing evidence fields
-     */
-    processingEvidenceFields?: Array<ApiProcessingEvidenceField>;
-    /**
-     * list of supported semi-products
-     */
-    semiProducts?: Array<ApiSemiProduct>;
-    productType?: ApiProductType;
 }
 
 /**
@@ -79,42 +79,42 @@ export namespace ApiValueChain {
      */
     export enum Properties {
         /**
+         * description of the value chain
+         */
+        description = 'description',
+        /**
+         * List of supported facility types. Omit on update to preserve associations; send an empty list to clear them.
+         */
+        facilityTypes = 'facilityTypes',
+        /**
          * Entity id
          */
         id = 'id',
+        /**
+         * List of supported measuring unit types. Omit on update to preserve associations; send an empty list to clear them.
+         */
+        measureUnitTypes = 'measureUnitTypes',
         /**
          * name of the value chain
          */
         name = 'name',
         /**
-         * description of the value chain
-         */
-        description = 'description',
-        /**
-         * value chain status
-         */
-        valueChainStatus = 'valueChainStatus',
-        /**
-         * list of supported facility types
-         */
-        facilityTypes = 'facilityTypes',
-        /**
-         * list of supported measuring unit types
-         */
-        measureUnitTypes = 'measureUnitTypes',
-        /**
-         * list of supported processing evidence types
-         */
-        processingEvidenceTypes = 'processingEvidenceTypes',
-        /**
-         * list of supported processing evidence fields
+         * List of supported processing evidence fields. Omit on update to preserve associations; send an empty list to clear them.
          */
         processingEvidenceFields = 'processingEvidenceFields',
         /**
-         * list of supported semi-products
+         * List of supported processing evidence types. Omit on update to preserve associations; send an empty list to clear them.
+         */
+        processingEvidenceTypes = 'processingEvidenceTypes',
+        productType = 'productType',
+        /**
+         * List of supported semi-products. Omit on update to preserve associations; send an empty list to clear them.
          */
         semiProducts = 'semiProducts',
-        productType = 'productType'
+        /**
+         * value chain status
+         */
+        valueChainStatus = 'valueChainStatus'
     }
 
     /**
@@ -135,41 +135,7 @@ export namespace ApiValueChain {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'id',
-                    classname: 'ApiValueChain',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'name',
-                    classname: 'ApiValueChain',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
                     name: 'description',
-                    classname: 'ApiValueChain',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: true,
-                    datatypeWithEnum: 'ApiValueChain.ValueChainStatusEnum',
-                    required: false,
-                    name: 'valueChainStatus',
                     classname: 'ApiValueChain',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -189,6 +155,17 @@ export namespace ApiValueChain {
                     complexType: 'ApiFacilityType'
                 },
                 {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'id',
+                    classname: 'ApiValueChain',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
                     metadata: ApiMeasureUnitType.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
@@ -201,16 +178,15 @@ export namespace ApiValueChain {
                     complexType: 'ApiMeasureUnitType'
                 },
                 {
-                    metadata: ApiProcessingEvidenceType.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'processingEvidenceTypes',
+                    name: 'name',
                     classname: 'ApiValueChain',
-                    dataType: 'Array&lt;ApiProcessingEvidenceType&gt;',
-                    isPrimitiveType: false,
-                    isListContainer: true,
-                    complexType: 'ApiProcessingEvidenceType'
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
                 },
                 {
                     metadata: ApiProcessingEvidenceField.formMetadata,
@@ -225,16 +201,16 @@ export namespace ApiValueChain {
                     complexType: 'ApiProcessingEvidenceField'
                 },
                 {
-                    metadata: ApiSemiProduct.formMetadata,
+                    metadata: ApiProcessingEvidenceType.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'semiProducts',
+                    name: 'processingEvidenceTypes',
                     classname: 'ApiValueChain',
-                    dataType: 'Array&lt;ApiSemiProduct&gt;',
+                    dataType: 'Array&lt;ApiProcessingEvidenceType&gt;',
                     isPrimitiveType: false,
                     isListContainer: true,
-                    complexType: 'ApiSemiProduct'
+                    complexType: 'ApiProcessingEvidenceType'
                 },
                 {
                     metadata: ApiProductType.formMetadata,
@@ -248,27 +224,51 @@ export namespace ApiValueChain {
                     isListContainer: false,
                     complexType: 'ApiProductType'
                 },
+                {
+                    metadata: ApiSemiProduct.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'semiProducts',
+                    classname: 'ApiValueChain',
+                    dataType: 'Array&lt;ApiSemiProduct&gt;',
+                    isPrimitiveType: false,
+                    isListContainer: true,
+                    complexType: 'ApiSemiProduct'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: true,
+                    datatypeWithEnum: 'ApiValueChain.ValueChainStatusEnum',
+                    required: false,
+                    name: 'valueChainStatus',
+                    classname: 'ApiValueChain',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
             ],
             validators: {
-                id: [
-                ],
-                name: [
-                ],
                 description: [
-                ],
-                valueChainStatus: [
                 ],
                 facilityTypes: [
                 ],
+                id: [
+                ],
                 measureUnitTypes: [
                 ],
-                processingEvidenceTypes: [
+                name: [
                 ],
                 processingEvidenceFields: [
                 ],
-                semiProducts: [
+                processingEvidenceTypes: [
                 ],
                 productType: [
+                ],
+                semiProducts: [
+                ],
+                valueChainStatus: [
                 ],
             }
         }
@@ -277,34 +277,34 @@ export namespace ApiValueChain {
   // export const ApiValueChainValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
-  //                   validators: []
-  //               },
-  //               name: {
-  //                   validators: []
-  //               },
   //               description: {
-  //                   validators: []
-  //               },
-  //               valueChainStatus: {
   //                   validators: []
   //               },
   //               facilityTypes: {
   //                   validators: []
   //               },
+  //               id: {
+  //                   validators: []
+  //               },
   //               measureUnitTypes: {
   //                   validators: []
   //               },
-  //               processingEvidenceTypes: {
+  //               name: {
   //                   validators: []
   //               },
   //               processingEvidenceFields: {
   //                   validators: []
   //               },
-  //               semiProducts: {
+  //               processingEvidenceTypes: {
   //                   validators: []
   //               },
   //               productType: {
+  //                   validators: []
+  //               },
+  //               semiProducts: {
+  //                   validators: []
+  //               },
+  //               valueChainStatus: {
   //                   validators: []
   //               },
   //     }

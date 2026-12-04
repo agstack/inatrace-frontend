@@ -21,18 +21,18 @@
 
 
 /**
- * list of supported facility types
+ * List of supported facility types. Omit on update to preserve associations; send an empty list to clear them.
  */
 
 export interface ApiFacilityType { 
     /**
-     * Entity id
-     */
-    id?: number;
-    /**
      * code
      */
     code: string;
+    /**
+     * Entity id
+     */
+    id?: number;
     /**
      * label
      */
@@ -48,13 +48,13 @@ export namespace ApiFacilityType {
      */
     export enum Properties {
         /**
-         * Entity id
-         */
-        id = 'id',
-        /**
          * code
          */
         code = 'code',
+        /**
+         * Entity id
+         */
+        id = 'id',
         /**
          * label
          */
@@ -70,10 +70,10 @@ export namespace ApiFacilityType {
                 {
                     isReadOnly: false,
                     isEnum: false,
-                    required: false,
-                    name: 'id',
+                    required: true,
+                    name: 'code',
                     classname: 'ApiFacilityType',
-                    dataType: 'number',
+                    dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -81,10 +81,10 @@ export namespace ApiFacilityType {
                 {
                     isReadOnly: false,
                     isEnum: false,
-                    required: true,
-                    name: 'code',
+                    required: false,
+                    name: 'id',
                     classname: 'ApiFacilityType',
-                    dataType: 'string',
+                    dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -102,10 +102,10 @@ export namespace ApiFacilityType {
                 },
             ],
             validators: {
-                id: [
-                ],
                 code: [
                         ['required'],
+                ],
+                id: [
                 ],
                 label: [
                         ['required'],
@@ -117,10 +117,10 @@ export namespace ApiFacilityType {
   // export const ApiFacilityTypeValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
+  //               code: {
   //                   validators: []
   //               },
-  //               code: {
+  //               id: {
   //                   validators: []
   //               },
   //               label: {

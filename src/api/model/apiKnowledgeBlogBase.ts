@@ -26,21 +26,21 @@
 
 export interface ApiKnowledgeBlogBase { 
     /**
+     * Date
+     */
+    date?: string;
+    /**
      * Entity id
      */
     id?: number;
-    /**
-     * Type
-     */
-    type?: ApiKnowledgeBlogBase.TypeEnum;
     /**
      * Name
      */
     title?: string;
     /**
-     * Date
+     * Type
      */
-    date?: string;
+    type?: ApiKnowledgeBlogBase.TypeEnum;
     /**
      * Youtube URL
      */
@@ -56,21 +56,21 @@ export namespace ApiKnowledgeBlogBase {
      */
     export enum Properties {
         /**
+         * Date
+         */
+        date = 'date',
+        /**
          * Entity id
          */
         id = 'id',
-        /**
-         * Type
-         */
-        type = 'type',
         /**
          * Name
          */
         title = 'title',
         /**
-         * Date
+         * Type
          */
-        date = 'date',
+        type = 'type',
         /**
          * Youtube URL
          */
@@ -96,9 +96,31 @@ export namespace ApiKnowledgeBlogBase {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
+                    name: 'date',
+                    classname: 'ApiKnowledgeBlogBase',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
                     name: 'id',
                     classname: 'ApiKnowledgeBlogBase',
                     dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'title',
+                    classname: 'ApiKnowledgeBlogBase',
+                    dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -119,28 +141,6 @@ export namespace ApiKnowledgeBlogBase {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'title',
-                    classname: 'ApiKnowledgeBlogBase',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'date',
-                    classname: 'ApiKnowledgeBlogBase',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
                     name: 'youtubeUrl',
                     classname: 'ApiKnowledgeBlogBase',
                     dataType: 'string',
@@ -150,15 +150,15 @@ export namespace ApiKnowledgeBlogBase {
                 },
             ],
             validators: {
-                id: [
+                date: [
                 ],
-                type: [
+                id: [
                 ],
                 title: [
                         ['minlength', 0],
                         ['maxlength', 255],
                 ],
-                date: [
+                type: [
                 ],
                 youtubeUrl: [
                         ['minlength', 0],
@@ -171,16 +171,16 @@ export namespace ApiKnowledgeBlogBase {
   // export const ApiKnowledgeBlogBaseValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
+  //               date: {
   //                   validators: []
   //               },
-  //               type: {
+  //               id: {
   //                   validators: []
   //               },
   //               title: {
   //                   validators: []
   //               },
-  //               date: {
+  //               type: {
   //                   validators: []
   //               },
   //               youtubeUrl: {

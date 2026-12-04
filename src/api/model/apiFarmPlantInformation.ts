@@ -26,15 +26,15 @@ import { ApiProductType } from './apiProductType';
  */
 
 export interface ApiFarmPlantInformation { 
-    productType?: ApiProductType;
-    /**
-     * Area cultivated with plant (ha)
-     */
-    plantCultivatedArea?: number;
     /**
      * Number of plants
      */
     numberOfPlants?: number;
+    /**
+     * Area cultivated with plant (ha)
+     */
+    plantCultivatedArea?: number;
+    productType?: ApiProductType;
 }
 
 /**
@@ -45,15 +45,15 @@ export namespace ApiFarmPlantInformation {
      * All properties of ApiFarmPlantInformation.
      */
     export enum Properties {
-        productType = 'productType',
+        /**
+         * Number of plants
+         */
+        numberOfPlants = 'numberOfPlants',
         /**
          * Area cultivated with plant (ha)
          */
         plantCultivatedArea = 'plantCultivatedArea',
-        /**
-         * Number of plants
-         */
-        numberOfPlants = 'numberOfPlants'
+        productType = 'productType'
     }
 
 
@@ -63,16 +63,15 @@ export namespace ApiFarmPlantInformation {
             classname: 'ApiFarmPlantInformation',
             vars: [
                 {
-                    metadata: ApiProductType.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'productType',
+                    name: 'numberOfPlants',
                     classname: 'ApiFarmPlantInformation',
-                    dataType: 'ApiProductType',
-                    isPrimitiveType: false,
+                    dataType: 'number',
+                    isPrimitiveType: true,
                     isListContainer: false,
-                    complexType: 'ApiProductType'
+                    complexType: ''
                 },
                 {
                     isReadOnly: false,
@@ -86,23 +85,24 @@ export namespace ApiFarmPlantInformation {
                     complexType: ''
                 },
                 {
+                    metadata: ApiProductType.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'numberOfPlants',
+                    name: 'productType',
                     classname: 'ApiFarmPlantInformation',
-                    dataType: 'number',
-                    isPrimitiveType: true,
+                    dataType: 'ApiProductType',
+                    isPrimitiveType: false,
                     isListContainer: false,
-                    complexType: ''
+                    complexType: 'ApiProductType'
                 },
             ],
             validators: {
-                productType: [
+                numberOfPlants: [
                 ],
                 plantCultivatedArea: [
                 ],
-                numberOfPlants: [
+                productType: [
                 ],
             }
         }
@@ -111,13 +111,13 @@ export namespace ApiFarmPlantInformation {
   // export const ApiFarmPlantInformationValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               productType: {
+  //               numberOfPlants: {
   //                   validators: []
   //               },
   //               plantCultivatedArea: {
   //                   validators: []
   //               },
-  //               numberOfPlants: {
+  //               productType: {
   //                   validators: []
   //               },
   //     }

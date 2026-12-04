@@ -30,10 +30,6 @@ export interface ApiBeycoTokenResponse {
      */
     accessToken?: string;
     /**
-     * Type of token
-     */
-    tokenType?: string;
-    /**
      * Remaining time of token's life
      */
     expiresIn?: number;
@@ -45,6 +41,10 @@ export interface ApiBeycoTokenResponse {
      * Scope of the token
      */
     scope?: Array<string>;
+    /**
+     * Type of token
+     */
+    tokenType?: string;
 }
 
 /**
@@ -60,10 +60,6 @@ export namespace ApiBeycoTokenResponse {
          */
         accessToken = 'accessToken',
         /**
-         * Type of token
-         */
-        tokenType = 'tokenType',
-        /**
          * Remaining time of token's life
          */
         expiresIn = 'expiresIn',
@@ -74,7 +70,11 @@ export namespace ApiBeycoTokenResponse {
         /**
          * Scope of the token
          */
-        scope = 'scope'
+        scope = 'scope',
+        /**
+         * Type of token
+         */
+        tokenType = 'tokenType'
     }
 
 
@@ -88,17 +88,6 @@ export namespace ApiBeycoTokenResponse {
                     isEnum: false,
                     required: false,
                     name: 'accessToken',
-                    classname: 'ApiBeycoTokenResponse',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'tokenType',
                     classname: 'ApiBeycoTokenResponse',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -138,17 +127,28 @@ export namespace ApiBeycoTokenResponse {
                     isListContainer: true,
                     complexType: ''
                 },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'tokenType',
+                    classname: 'ApiBeycoTokenResponse',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
             ],
             validators: {
                 accessToken: [
-                ],
-                tokenType: [
                 ],
                 expiresIn: [
                 ],
                 refreshToken: [
                 ],
                 scope: [
+                ],
+                tokenType: [
                 ],
             }
         }
@@ -160,9 +160,6 @@ export namespace ApiBeycoTokenResponse {
   //               accessToken: {
   //                   validators: []
   //               },
-  //               tokenType: {
-  //                   validators: []
-  //               },
   //               expiresIn: {
   //                   validators: []
   //               },
@@ -170,6 +167,9 @@ export namespace ApiBeycoTokenResponse {
   //                   validators: []
   //               },
   //               scope: {
+  //                   validators: []
+  //               },
+  //               tokenType: {
   //                   validators: []
   //               },
   //     }

@@ -24,37 +24,37 @@ import { ApiDocument } from './apiDocument';
 
 export interface ApiKnowledgeBlog { 
     /**
-     * Entity id
+     * Content
      */
-    id?: number;
-    /**
-     * Type
-     */
-    type?: ApiKnowledgeBlog.TypeEnum;
-    /**
-     * Name
-     */
-    title?: string;
+    content?: string;
     /**
      * Date
      */
     date?: string;
     /**
-     * Youtube URL
+     * Documents
      */
-    youtubeUrl?: string;
+    documents?: Array<ApiDocument>;
+    /**
+     * Entity id
+     */
+    id?: number;
     /**
      * Abstract (summary)
      */
     summary?: string;
     /**
-     * Content
+     * Name
      */
-    content?: string;
+    title?: string;
     /**
-     * Documents
+     * Type
      */
-    documents?: Array<ApiDocument>;
+    type?: ApiKnowledgeBlog.TypeEnum;
+    /**
+     * Youtube URL
+     */
+    youtubeUrl?: string;
 }
 
 /**
@@ -66,37 +66,37 @@ export namespace ApiKnowledgeBlog {
      */
     export enum Properties {
         /**
-         * Entity id
+         * Content
          */
-        id = 'id',
-        /**
-         * Type
-         */
-        type = 'type',
-        /**
-         * Name
-         */
-        title = 'title',
+        content = 'content',
         /**
          * Date
          */
         date = 'date',
         /**
-         * Youtube URL
+         * Documents
          */
-        youtubeUrl = 'youtubeUrl',
+        documents = 'documents',
+        /**
+         * Entity id
+         */
+        id = 'id',
         /**
          * Abstract (summary)
          */
         summary = 'summary',
         /**
-         * Content
+         * Name
          */
-        content = 'content',
+        title = 'title',
         /**
-         * Documents
+         * Type
          */
-        documents = 'documents'
+        type = 'type',
+        /**
+         * Youtube URL
+         */
+        youtubeUrl = 'youtubeUrl'
     }
 
     /**
@@ -118,9 +118,65 @@ export namespace ApiKnowledgeBlog {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
+                    name: 'content',
+                    classname: 'ApiKnowledgeBlog',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'date',
+                    classname: 'ApiKnowledgeBlog',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    metadata: ApiDocument.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'documents',
+                    classname: 'ApiKnowledgeBlog',
+                    dataType: 'Array&lt;ApiDocument&gt;',
+                    isPrimitiveType: false,
+                    isListContainer: true,
+                    complexType: 'ApiDocument'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
                     name: 'id',
                     classname: 'ApiKnowledgeBlog',
                     dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'summary',
+                    classname: 'ApiKnowledgeBlog',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'title',
+                    classname: 'ApiKnowledgeBlog',
+                    dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -141,28 +197,6 @@ export namespace ApiKnowledgeBlog {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'title',
-                    classname: 'ApiKnowledgeBlog',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'date',
-                    classname: 'ApiKnowledgeBlog',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
                     name: 'youtubeUrl',
                     classname: 'ApiKnowledgeBlog',
                     dataType: 'string',
@@ -170,65 +204,31 @@ export namespace ApiKnowledgeBlog {
                     isListContainer: false,
                     complexType: ''
                 },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'summary',
-                    classname: 'ApiKnowledgeBlog',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'content',
-                    classname: 'ApiKnowledgeBlog',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    metadata: ApiDocument.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'documents',
-                    classname: 'ApiKnowledgeBlog',
-                    dataType: 'Array&lt;ApiDocument&gt;',
-                    isPrimitiveType: false,
-                    isListContainer: true,
-                    complexType: 'ApiDocument'
-                },
             ],
             validators: {
-                id: [
-                ],
-                type: [
-                ],
-                title: [
+                content: [
                         ['minlength', 0],
-                        ['maxlength', 255],
+                        ['maxlength', 5000],
                 ],
                 date: [
                 ],
-                youtubeUrl: [
-                        ['minlength', 0],
-                        ['maxlength', 255],
+                documents: [
+                ],
+                id: [
                 ],
                 summary: [
                         ['minlength', 0],
                         ['maxlength', 3000],
                 ],
-                content: [
+                title: [
                         ['minlength', 0],
-                        ['maxlength', 5000],
+                        ['maxlength', 255],
                 ],
-                documents: [
+                type: [
+                ],
+                youtubeUrl: [
+                        ['minlength', 0],
+                        ['maxlength', 255],
                 ],
             }
         }
@@ -237,28 +237,28 @@ export namespace ApiKnowledgeBlog {
   // export const ApiKnowledgeBlogValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
-  //                   validators: []
-  //               },
-  //               type: {
-  //                   validators: []
-  //               },
-  //               title: {
+  //               content: {
   //                   validators: []
   //               },
   //               date: {
   //                   validators: []
   //               },
-  //               youtubeUrl: {
+  //               documents: {
+  //                   validators: []
+  //               },
+  //               id: {
   //                   validators: []
   //               },
   //               summary: {
   //                   validators: []
   //               },
-  //               content: {
+  //               title: {
   //                   validators: []
   //               },
-  //               documents: {
+  //               type: {
+  //                   validators: []
+  //               },
+  //               youtubeUrl: {
   //                   validators: []
   //               },
   //     }

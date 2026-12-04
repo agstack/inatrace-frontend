@@ -23,21 +23,21 @@ import { ApiSemiProductTranslation } from './apiSemiProductTranslation';
 
 
 /**
- * list of supported semi-products
+ * List of supported semi-products. Omit on update to preserve associations; send an empty list to clear them.
  */
 
 export interface ApiSemiProduct { 
+    buyable?: boolean;
+    description?: string;
     /**
      * Entity id
      */
     id?: number;
-    name?: string;
-    description?: string;
     measurementUnitType?: ApiMeasureUnitType;
-    translations?: Array<ApiSemiProductTranslation>;
-    skuendCustomer?: boolean;
+    name?: string;
     sku?: boolean;
-    buyable?: boolean;
+    skuendCustomer?: boolean;
+    translations?: Array<ApiSemiProductTranslation>;
 }
 
 /**
@@ -48,17 +48,17 @@ export namespace ApiSemiProduct {
      * All properties of ApiSemiProduct.
      */
     export enum Properties {
+        buyable = 'buyable',
+        description = 'description',
         /**
          * Entity id
          */
         id = 'id',
-        name = 'name',
-        description = 'description',
         measurementUnitType = 'measurementUnitType',
-        translations = 'translations',
-        skuendCustomer = 'skuendCustomer',
+        name = 'name',
         sku = 'sku',
-        buyable = 'buyable'
+        skuendCustomer = 'skuendCustomer',
+        translations = 'translations'
     }
 
 
@@ -71,20 +71,9 @@ export namespace ApiSemiProduct {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'id',
+                    name: 'buyable',
                     classname: 'ApiSemiProduct',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'name',
-                    classname: 'ApiSemiProduct',
-                    dataType: 'string',
+                    dataType: 'boolean',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -96,6 +85,17 @@ export namespace ApiSemiProduct {
                     name: 'description',
                     classname: 'ApiSemiProduct',
                     dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'id',
+                    classname: 'ApiSemiProduct',
+                    dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -113,24 +113,12 @@ export namespace ApiSemiProduct {
                     complexType: 'ApiMeasureUnitType'
                 },
                 {
-                    metadata: ApiSemiProductTranslation.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'translations',
+                    name: 'name',
                     classname: 'ApiSemiProduct',
-                    dataType: 'Array&lt;ApiSemiProductTranslation&gt;',
-                    isPrimitiveType: false,
-                    isListContainer: true,
-                    complexType: 'ApiSemiProductTranslation'
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'skuendCustomer',
-                    classname: 'ApiSemiProduct',
-                    dataType: 'boolean',
+                    dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -150,30 +138,42 @@ export namespace ApiSemiProduct {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'buyable',
+                    name: 'skuendCustomer',
                     classname: 'ApiSemiProduct',
                     dataType: 'boolean',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
                 },
+                {
+                    metadata: ApiSemiProductTranslation.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'translations',
+                    classname: 'ApiSemiProduct',
+                    dataType: 'Array&lt;ApiSemiProductTranslation&gt;',
+                    isPrimitiveType: false,
+                    isListContainer: true,
+                    complexType: 'ApiSemiProductTranslation'
+                },
             ],
             validators: {
-                id: [
-                ],
-                name: [
+                buyable: [
                 ],
                 description: [
                 ],
+                id: [
+                ],
                 measurementUnitType: [
                 ],
-                translations: [
-                ],
-                skuendCustomer: [
+                name: [
                 ],
                 sku: [
                 ],
-                buyable: [
+                skuendCustomer: [
+                ],
+                translations: [
                 ],
             }
         }
@@ -182,28 +182,28 @@ export namespace ApiSemiProduct {
   // export const ApiSemiProductValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
-  //                   validators: []
-  //               },
-  //               name: {
+  //               buyable: {
   //                   validators: []
   //               },
   //               description: {
   //                   validators: []
   //               },
+  //               id: {
+  //                   validators: []
+  //               },
   //               measurementUnitType: {
   //                   validators: []
   //               },
-  //               translations: {
-  //                   validators: []
-  //               },
-  //               skuendCustomer: {
+  //               name: {
   //                   validators: []
   //               },
   //               sku: {
   //                   validators: []
   //               },
-  //               buyable: {
+  //               skuendCustomer: {
+  //                   validators: []
+  //               },
+  //               translations: {
   //                   validators: []
   //               },
   //     }

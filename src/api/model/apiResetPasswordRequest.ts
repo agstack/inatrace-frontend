@@ -23,13 +23,13 @@
 
 export interface ApiResetPasswordRequest { 
     /**
-     * Reset password token.
-     */
-    token: string;
-    /**
      * Password.
      */
     password: string;
+    /**
+     * Reset password token.
+     */
+    token: string;
 }
 
 /**
@@ -41,13 +41,13 @@ export namespace ApiResetPasswordRequest {
      */
     export enum Properties {
         /**
-         * Reset password token.
-         */
-        token = 'token',
-        /**
          * Password.
          */
-        password = 'password'
+        password = 'password',
+        /**
+         * Reset password token.
+         */
+        token = 'token'
     }
 
 
@@ -60,7 +60,7 @@ export namespace ApiResetPasswordRequest {
                     isReadOnly: false,
                     isEnum: false,
                     required: true,
-                    name: 'token',
+                    name: 'password',
                     classname: 'ApiResetPasswordRequest',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -71,7 +71,7 @@ export namespace ApiResetPasswordRequest {
                     isReadOnly: false,
                     isEnum: false,
                     required: true,
-                    name: 'password',
+                    name: 'token',
                     classname: 'ApiResetPasswordRequest',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -80,10 +80,10 @@ export namespace ApiResetPasswordRequest {
                 },
             ],
             validators: {
-                token: [
+                password: [
                         ['required'],
                 ],
-                password: [
+                token: [
                         ['required'],
                 ],
             }
@@ -93,10 +93,10 @@ export namespace ApiResetPasswordRequest {
   // export const ApiResetPasswordRequestValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               token: {
+  //               password: {
   //                   validators: []
   //               },
-  //               password: {
+  //               token: {
   //                   validators: []
   //               },
   //     }

@@ -28,46 +28,46 @@ import { ApiProductType } from './apiProductType';
 
 export interface ApiPlot { 
     /**
-     * Entity id
+     * The list of coordinates of the plot
      */
-    id?: number;
-    /**
-     * Plot name
-     */
-    plotName?: string;
+    coordinates?: Array<ApiPlotCoordinate>;
     crop?: ApiProductType;
     /**
-     * Number of plants
+     * Date of last update
      */
-    numberOfPlants?: number;
-    /**
-     * The unit in which the size of the plot is expressed
-     */
-    unit?: string;
-    /**
-     * The total size of the plot
-     */
-    size?: number;
+    farmerId?: number;
     /**
      * The Geoid of the plot
      */
     geoId?: string;
     /**
-     * Date of transitioning into organic production
+     * Entity id
      */
-    organicStartOfTransition?: Date;
-    /**
-     * The list of coordinates of the plot
-     */
-    coordinates?: Array<ApiPlotCoordinate>;
+    id?: number;
     /**
      * Date of last update
      */
     lastUpdated?: Date;
     /**
-     * Date of last update
+     * Number of plants
      */
-    farmerId?: number;
+    numberOfPlants?: number;
+    /**
+     * Date of transitioning into organic production
+     */
+    organicStartOfTransition?: Date;
+    /**
+     * Plot name
+     */
+    plotName?: string;
+    /**
+     * The total size of the plot
+     */
+    size?: number;
+    /**
+     * The unit in which the size of the plot is expressed
+     */
+    unit?: string;
 }
 
 /**
@@ -79,46 +79,46 @@ export namespace ApiPlot {
      */
     export enum Properties {
         /**
-         * Entity id
+         * The list of coordinates of the plot
          */
-        id = 'id',
-        /**
-         * Plot name
-         */
-        plotName = 'plotName',
+        coordinates = 'coordinates',
         crop = 'crop',
         /**
-         * Number of plants
+         * Date of last update
          */
-        numberOfPlants = 'numberOfPlants',
-        /**
-         * The unit in which the size of the plot is expressed
-         */
-        unit = 'unit',
-        /**
-         * The total size of the plot
-         */
-        size = 'size',
+        farmerId = 'farmerId',
         /**
          * The Geoid of the plot
          */
         geoId = 'geoId',
         /**
-         * Date of transitioning into organic production
+         * Entity id
          */
-        organicStartOfTransition = 'organicStartOfTransition',
-        /**
-         * The list of coordinates of the plot
-         */
-        coordinates = 'coordinates',
+        id = 'id',
         /**
          * Date of last update
          */
         lastUpdated = 'lastUpdated',
         /**
-         * Date of last update
+         * Number of plants
          */
-        farmerId = 'farmerId'
+        numberOfPlants = 'numberOfPlants',
+        /**
+         * Date of transitioning into organic production
+         */
+        organicStartOfTransition = 'organicStartOfTransition',
+        /**
+         * Plot name
+         */
+        plotName = 'plotName',
+        /**
+         * The total size of the plot
+         */
+        size = 'size',
+        /**
+         * The unit in which the size of the plot is expressed
+         */
+        unit = 'unit'
     }
 
 
@@ -128,26 +128,16 @@ export namespace ApiPlot {
             classname: 'ApiPlot',
             vars: [
                 {
+                    metadata: ApiPlotCoordinate.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'id',
+                    name: 'coordinates',
                     classname: 'ApiPlot',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'plotName',
-                    classname: 'ApiPlot',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
+                    dataType: 'Array&lt;ApiPlotCoordinate&gt;',
+                    isPrimitiveType: false,
+                    isListContainer: true,
+                    complexType: 'ApiPlotCoordinate'
                 },
                 {
                     metadata: ApiProductType.formMetadata,
@@ -165,29 +155,7 @@ export namespace ApiPlot {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'numberOfPlants',
-                    classname: 'ApiPlot',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'unit',
-                    classname: 'ApiPlot',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'size',
+                    name: 'farmerId',
                     classname: 'ApiPlot',
                     dataType: 'number',
                     isPrimitiveType: true,
@@ -209,24 +177,12 @@ export namespace ApiPlot {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'organicStartOfTransition',
+                    name: 'id',
                     classname: 'ApiPlot',
-                    dataType: 'Date',
+                    dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
-                },
-                {
-                    metadata: ApiPlotCoordinate.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'coordinates',
-                    classname: 'ApiPlot',
-                    dataType: 'Array&lt;ApiPlotCoordinate&gt;',
-                    isPrimitiveType: false,
-                    isListContainer: true,
-                    complexType: 'ApiPlotCoordinate'
                 },
                 {
                     isReadOnly: false,
@@ -243,36 +199,80 @@ export namespace ApiPlot {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'farmerId',
+                    name: 'numberOfPlants',
                     classname: 'ApiPlot',
                     dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
                 },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'organicStartOfTransition',
+                    classname: 'ApiPlot',
+                    dataType: 'Date',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'plotName',
+                    classname: 'ApiPlot',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'size',
+                    classname: 'ApiPlot',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'unit',
+                    classname: 'ApiPlot',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
             ],
             validators: {
-                id: [
-                ],
-                plotName: [
+                coordinates: [
                 ],
                 crop: [
                 ],
-                numberOfPlants: [
-                ],
-                unit: [
-                ],
-                size: [
+                farmerId: [
                 ],
                 geoId: [
                 ],
-                organicStartOfTransition: [
-                ],
-                coordinates: [
+                id: [
                 ],
                 lastUpdated: [
                 ],
-                farmerId: [
+                numberOfPlants: [
+                ],
+                organicStartOfTransition: [
+                ],
+                plotName: [
+                ],
+                size: [
+                ],
+                unit: [
                 ],
             }
         }
@@ -281,37 +281,37 @@ export namespace ApiPlot {
   // export const ApiPlotValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
-  //                   validators: []
-  //               },
-  //               plotName: {
+  //               coordinates: {
   //                   validators: []
   //               },
   //               crop: {
   //                   validators: []
   //               },
-  //               numberOfPlants: {
-  //                   validators: []
-  //               },
-  //               unit: {
-  //                   validators: []
-  //               },
-  //               size: {
+  //               farmerId: {
   //                   validators: []
   //               },
   //               geoId: {
   //                   validators: []
   //               },
-  //               organicStartOfTransition: {
-  //                   validators: []
-  //               },
-  //               coordinates: {
+  //               id: {
   //                   validators: []
   //               },
   //               lastUpdated: {
   //                   validators: []
   //               },
-  //               farmerId: {
+  //               numberOfPlants: {
+  //                   validators: []
+  //               },
+  //               organicStartOfTransition: {
+  //                   validators: []
+  //               },
+  //               plotName: {
+  //                   validators: []
+  //               },
+  //               size: {
+  //                   validators: []
+  //               },
+  //               unit: {
   //                   validators: []
   //               },
   //     }

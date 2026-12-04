@@ -27,21 +27,21 @@ export interface ApiCreateUserRequest {
      */
     email: string;
     /**
-     * Password.
+     * language
      */
-    password: string;
+    language?: ApiCreateUserRequest.LanguageEnum;
     /**
      * Name.
      */
     name: string;
     /**
+     * Password.
+     */
+    password: string;
+    /**
      * Surname.
      */
     surname: string;
-    /**
-     * language
-     */
-    language?: ApiCreateUserRequest.LanguageEnum;
 }
 
 /**
@@ -57,21 +57,21 @@ export namespace ApiCreateUserRequest {
          */
         email = 'email',
         /**
-         * Password.
+         * language
          */
-        password = 'password',
+        language = 'language',
         /**
          * Name.
          */
         name = 'name',
         /**
+         * Password.
+         */
+        password = 'password',
+        /**
          * Surname.
          */
-        surname = 'surname',
-        /**
-         * language
-         */
-        language = 'language'
+        surname = 'surname'
     }
 
     /**
@@ -103,9 +103,10 @@ export namespace ApiCreateUserRequest {
                 },
                 {
                     isReadOnly: false,
-                    isEnum: false,
-                    required: true,
-                    name: 'password',
+                    isEnum: true,
+                    datatypeWithEnum: 'ApiCreateUserRequest.LanguageEnum',
+                    required: false,
+                    name: 'language',
                     classname: 'ApiCreateUserRequest',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -127,7 +128,7 @@ export namespace ApiCreateUserRequest {
                     isReadOnly: false,
                     isEnum: false,
                     required: true,
-                    name: 'surname',
+                    name: 'password',
                     classname: 'ApiCreateUserRequest',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -136,10 +137,9 @@ export namespace ApiCreateUserRequest {
                 },
                 {
                     isReadOnly: false,
-                    isEnum: true,
-                    datatypeWithEnum: 'ApiCreateUserRequest.LanguageEnum',
-                    required: false,
-                    name: 'language',
+                    isEnum: false,
+                    required: true,
+                    name: 'surname',
                     classname: 'ApiCreateUserRequest',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -153,22 +153,22 @@ export namespace ApiCreateUserRequest {
                         ['minlength', 0],
                         ['maxlength', 255],
                 ],
-                password: [
-                        ['required'],
-                        ['minlength', 0],
-                        ['maxlength', 100],
+                language: [
                 ],
                 name: [
                         ['required'],
                         ['minlength', 0],
                         ['maxlength', 255],
                 ],
+                password: [
+                        ['required'],
+                        ['minlength', 0],
+                        ['maxlength', 100],
+                ],
                 surname: [
                         ['required'],
                         ['minlength', 0],
                         ['maxlength', 255],
-                ],
-                language: [
                 ],
             }
         }
@@ -180,16 +180,16 @@ export namespace ApiCreateUserRequest {
   //               email: {
   //                   validators: []
   //               },
-  //               password: {
+  //               language: {
   //                   validators: []
   //               },
   //               name: {
   //                   validators: []
   //               },
-  //               surname: {
+  //               password: {
   //                   validators: []
   //               },
-  //               language: {
+  //               surname: {
   //                   validators: []
   //               },
   //     }

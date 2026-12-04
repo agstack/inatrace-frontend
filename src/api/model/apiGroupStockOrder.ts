@@ -25,22 +25,31 @@
  */
 
 export interface ApiGroupStockOrder { 
+    available?: boolean;
     /**
-     * Entity id
+     * Available quantity
      */
-    id?: number;
+    availableQuantity?: number;
+    /**
+     * Delivery time
+     */
+    deliveryTime?: string;
+    /**
+     * Final product name
+     */
+    finalProductName?: string;
+    /**
+     * Fulfilled quantity
+     */
+    fulfilledQuantity?: number;
     /**
      * List of stock order ID's, belonging to this group
      */
     groupedIds?: Array<number>;
     /**
-     * Production date
+     * Entity id
      */
-    productionDate?: string;
-    /**
-     * Timestamp indicates when process order have been updated
-     */
-    updateTimestamp?: Date;
+    id?: number;
     /**
      * Internal LOT number
      */
@@ -54,34 +63,25 @@ export interface ApiGroupStockOrder {
      */
     orderType?: ApiGroupStockOrder.OrderTypeEnum;
     /**
+     * Production date
+     */
+    productionDate?: string;
+    /**
      * Semi product name
      */
     semiProductName?: string;
-    /**
-     * Final product name
-     */
-    finalProductName?: string;
     /**
      * Total quantity
      */
     totalQuantity?: number;
     /**
-     * Fulfilled quantity
-     */
-    fulfilledQuantity?: number;
-    /**
-     * Available quantity
-     */
-    availableQuantity?: number;
-    /**
      * Measurement unit
      */
     unitLabel?: string;
     /**
-     * Delivery time
+     * Timestamp indicates when process order have been updated
      */
-    deliveryTime?: string;
-    available?: boolean;
+    updateTimestamp?: Date;
 }
 
 /**
@@ -92,22 +92,31 @@ export namespace ApiGroupStockOrder {
      * All properties of ApiGroupStockOrder.
      */
     export enum Properties {
+        available = 'available',
         /**
-         * Entity id
+         * Available quantity
          */
-        id = 'id',
+        availableQuantity = 'availableQuantity',
+        /**
+         * Delivery time
+         */
+        deliveryTime = 'deliveryTime',
+        /**
+         * Final product name
+         */
+        finalProductName = 'finalProductName',
+        /**
+         * Fulfilled quantity
+         */
+        fulfilledQuantity = 'fulfilledQuantity',
         /**
          * List of stock order ID's, belonging to this group
          */
         groupedIds = 'groupedIds',
         /**
-         * Production date
+         * Entity id
          */
-        productionDate = 'productionDate',
-        /**
-         * Timestamp indicates when process order have been updated
-         */
-        updateTimestamp = 'updateTimestamp',
+        id = 'id',
         /**
          * Internal LOT number
          */
@@ -121,34 +130,25 @@ export namespace ApiGroupStockOrder {
          */
         orderType = 'orderType',
         /**
+         * Production date
+         */
+        productionDate = 'productionDate',
+        /**
          * Semi product name
          */
         semiProductName = 'semiProductName',
-        /**
-         * Final product name
-         */
-        finalProductName = 'finalProductName',
         /**
          * Total quantity
          */
         totalQuantity = 'totalQuantity',
         /**
-         * Fulfilled quantity
-         */
-        fulfilledQuantity = 'fulfilledQuantity',
-        /**
-         * Available quantity
-         */
-        availableQuantity = 'availableQuantity',
-        /**
          * Measurement unit
          */
         unitLabel = 'unitLabel',
         /**
-         * Delivery time
+         * Timestamp indicates when process order have been updated
          */
-        deliveryTime = 'deliveryTime',
-        available = 'available'
+        updateTimestamp = 'updateTimestamp'
     }
 
     /**
@@ -171,7 +171,51 @@ export namespace ApiGroupStockOrder {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'id',
+                    name: 'available',
+                    classname: 'ApiGroupStockOrder',
+                    dataType: 'boolean',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'availableQuantity',
+                    classname: 'ApiGroupStockOrder',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'deliveryTime',
+                    classname: 'ApiGroupStockOrder',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'finalProductName',
+                    classname: 'ApiGroupStockOrder',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'fulfilledQuantity',
                     classname: 'ApiGroupStockOrder',
                     dataType: 'number',
                     isPrimitiveType: true,
@@ -193,20 +237,9 @@ export namespace ApiGroupStockOrder {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'productionDate',
+                    name: 'id',
                     classname: 'ApiGroupStockOrder',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'updateTimestamp',
-                    classname: 'ApiGroupStockOrder',
-                    dataType: 'Date',
+                    dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -249,7 +282,7 @@ export namespace ApiGroupStockOrder {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'semiProductName',
+                    name: 'productionDate',
                     classname: 'ApiGroupStockOrder',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -260,7 +293,7 @@ export namespace ApiGroupStockOrder {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'finalProductName',
+                    name: 'semiProductName',
                     classname: 'ApiGroupStockOrder',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -282,28 +315,6 @@ export namespace ApiGroupStockOrder {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'fulfilledQuantity',
-                    classname: 'ApiGroupStockOrder',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'availableQuantity',
-                    classname: 'ApiGroupStockOrder',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
                     name: 'unitLabel',
                     classname: 'ApiGroupStockOrder',
                     dataType: 'string',
@@ -315,33 +326,28 @@ export namespace ApiGroupStockOrder {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'deliveryTime',
+                    name: 'updateTimestamp',
                     classname: 'ApiGroupStockOrder',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'available',
-                    classname: 'ApiGroupStockOrder',
-                    dataType: 'boolean',
+                    dataType: 'Date',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
                 },
             ],
             validators: {
-                id: [
+                available: [
+                ],
+                availableQuantity: [
+                ],
+                deliveryTime: [
+                ],
+                finalProductName: [
+                ],
+                fulfilledQuantity: [
                 ],
                 groupedIds: [
                 ],
-                productionDate: [
-                ],
-                updateTimestamp: [
+                id: [
                 ],
                 internalLotNumber: [
                 ],
@@ -349,21 +355,15 @@ export namespace ApiGroupStockOrder {
                 ],
                 orderType: [
                 ],
-                semiProductName: [
+                productionDate: [
                 ],
-                finalProductName: [
+                semiProductName: [
                 ],
                 totalQuantity: [
                 ],
-                fulfilledQuantity: [
-                ],
-                availableQuantity: [
-                ],
                 unitLabel: [
                 ],
-                deliveryTime: [
-                ],
-                available: [
+                updateTimestamp: [
                 ],
             }
         }
@@ -372,16 +372,25 @@ export namespace ApiGroupStockOrder {
   // export const ApiGroupStockOrderValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
+  //               available: {
+  //                   validators: []
+  //               },
+  //               availableQuantity: {
+  //                   validators: []
+  //               },
+  //               deliveryTime: {
+  //                   validators: []
+  //               },
+  //               finalProductName: {
+  //                   validators: []
+  //               },
+  //               fulfilledQuantity: {
   //                   validators: []
   //               },
   //               groupedIds: {
   //                   validators: []
   //               },
-  //               productionDate: {
-  //                   validators: []
-  //               },
-  //               updateTimestamp: {
+  //               id: {
   //                   validators: []
   //               },
   //               internalLotNumber: {
@@ -393,28 +402,19 @@ export namespace ApiGroupStockOrder {
   //               orderType: {
   //                   validators: []
   //               },
-  //               semiProductName: {
+  //               productionDate: {
   //                   validators: []
   //               },
-  //               finalProductName: {
+  //               semiProductName: {
   //                   validators: []
   //               },
   //               totalQuantity: {
   //                   validators: []
   //               },
-  //               fulfilledQuantity: {
-  //                   validators: []
-  //               },
-  //               availableQuantity: {
-  //                   validators: []
-  //               },
   //               unitLabel: {
   //                   validators: []
   //               },
-  //               deliveryTime: {
-  //                   validators: []
-  //               },
-  //               available: {
+  //               updateTimestamp: {
   //                   validators: []
   //               },
   //     }

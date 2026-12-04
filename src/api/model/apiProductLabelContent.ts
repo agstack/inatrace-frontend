@@ -31,34 +31,34 @@ import { ApiSustainability } from './apiSustainability';
 
 
 export interface ApiProductLabelContent { 
+    businessToCustomerSettings?: ApiBusinessToCustomerSettings;
+    company?: ApiCompany;
+    /**
+     * product description
+     */
+    description?: string;
     /**
      * Entity id
      */
     id?: number;
     /**
-     * product name
+     * Product journey path
      */
-    name: string;
-    /**
-     * product description
-     */
-    description?: string;
-    origin?: ApiProductOrigin;
-    photo?: ApiDocument;
-    process?: ApiProcess;
-    responsibility?: ApiResponsibility;
-    sustainability?: ApiSustainability;
-    settings?: ApiProductSettings;
-    businessToCustomerSettings?: ApiBusinessToCustomerSettings;
-    company?: ApiCompany;
+    journeyMarkers?: Array<ApiProductJourneyMarker>;
     /**
      * label id
      */
     labelId?: number;
     /**
-     * Product journey path
+     * product name
      */
-    journeyMarkers?: Array<ApiProductJourneyMarker>;
+    name: string;
+    origin?: ApiProductOrigin;
+    photo?: ApiDocument;
+    process?: ApiProcess;
+    responsibility?: ApiResponsibility;
+    settings?: ApiProductSettings;
+    sustainability?: ApiSustainability;
 }
 
 /**
@@ -69,34 +69,34 @@ export namespace ApiProductLabelContent {
      * All properties of ApiProductLabelContent.
      */
     export enum Properties {
+        businessToCustomerSettings = 'businessToCustomerSettings',
+        company = 'company',
+        /**
+         * product description
+         */
+        description = 'description',
         /**
          * Entity id
          */
         id = 'id',
         /**
-         * product name
+         * Product journey path
          */
-        name = 'name',
-        /**
-         * product description
-         */
-        description = 'description',
-        origin = 'origin',
-        photo = 'photo',
-        process = 'process',
-        responsibility = 'responsibility',
-        sustainability = 'sustainability',
-        settings = 'settings',
-        businessToCustomerSettings = 'businessToCustomerSettings',
-        company = 'company',
+        journeyMarkers = 'journeyMarkers',
         /**
          * label id
          */
         labelId = 'labelId',
         /**
-         * Product journey path
+         * product name
          */
-        journeyMarkers = 'journeyMarkers'
+        name = 'name',
+        origin = 'origin',
+        photo = 'photo',
+        process = 'process',
+        responsibility = 'responsibility',
+        settings = 'settings',
+        sustainability = 'sustainability'
     }
 
 
@@ -105,6 +105,41 @@ export namespace ApiProductLabelContent {
             metadata: formMetadata,
             classname: 'ApiProductLabelContent',
             vars: [
+                {
+                    metadata: ApiBusinessToCustomerSettings.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'businessToCustomerSettings',
+                    classname: 'ApiProductLabelContent',
+                    dataType: 'ApiBusinessToCustomerSettings',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiBusinessToCustomerSettings'
+                },
+                {
+                    metadata: ApiCompany.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'company',
+                    classname: 'ApiProductLabelContent',
+                    dataType: 'ApiCompany',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiCompany'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'description',
+                    classname: 'ApiProductLabelContent',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
                 {
                     isReadOnly: false,
                     isEnum: false,
@@ -117,12 +152,24 @@ export namespace ApiProductLabelContent {
                     complexType: ''
                 },
                 {
+                    metadata: ApiProductJourneyMarker.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
-                    required: true,
-                    name: 'name',
+                    required: false,
+                    name: 'journeyMarkers',
                     classname: 'ApiProductLabelContent',
-                    dataType: 'string',
+                    dataType: 'Array&lt;ApiProductJourneyMarker&gt;',
+                    isPrimitiveType: false,
+                    isListContainer: true,
+                    complexType: 'ApiProductJourneyMarker'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'labelId',
+                    classname: 'ApiProductLabelContent',
+                    dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -130,8 +177,8 @@ export namespace ApiProductLabelContent {
                 {
                     isReadOnly: false,
                     isEnum: false,
-                    required: false,
-                    name: 'description',
+                    required: true,
+                    name: 'name',
                     classname: 'ApiProductLabelContent',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -187,18 +234,6 @@ export namespace ApiProductLabelContent {
                     complexType: 'ApiResponsibility'
                 },
                 {
-                    metadata: ApiSustainability.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'sustainability',
-                    classname: 'ApiProductLabelContent',
-                    dataType: 'ApiSustainability',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiSustainability'
-                },
-                {
                     metadata: ApiProductSettings.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
@@ -211,64 +246,37 @@ export namespace ApiProductLabelContent {
                     complexType: 'ApiProductSettings'
                 },
                 {
-                    metadata: ApiBusinessToCustomerSettings.formMetadata,
+                    metadata: ApiSustainability.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'businessToCustomerSettings',
+                    name: 'sustainability',
                     classname: 'ApiProductLabelContent',
-                    dataType: 'ApiBusinessToCustomerSettings',
+                    dataType: 'ApiSustainability',
                     isPrimitiveType: false,
                     isListContainer: false,
-                    complexType: 'ApiBusinessToCustomerSettings'
-                },
-                {
-                    metadata: ApiCompany.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'company',
-                    classname: 'ApiProductLabelContent',
-                    dataType: 'ApiCompany',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiCompany'
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'labelId',
-                    classname: 'ApiProductLabelContent',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    metadata: ApiProductJourneyMarker.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'journeyMarkers',
-                    classname: 'ApiProductLabelContent',
-                    dataType: 'Array&lt;ApiProductJourneyMarker&gt;',
-                    isPrimitiveType: false,
-                    isListContainer: true,
-                    complexType: 'ApiProductJourneyMarker'
+                    complexType: 'ApiSustainability'
                 },
             ],
             validators: {
+                businessToCustomerSettings: [
+                ],
+                company: [
+                ],
+                description: [
+                        ['minlength', 0],
+                        ['maxlength', 2000],
+                ],
                 id: [
+                ],
+                journeyMarkers: [
+                ],
+                labelId: [
                 ],
                 name: [
                         ['required'],
                         ['minlength', 0],
                         ['maxlength', 255],
-                ],
-                description: [
-                        ['minlength', 0],
-                        ['maxlength', 2000],
                 ],
                 origin: [
                 ],
@@ -278,17 +286,9 @@ export namespace ApiProductLabelContent {
                 ],
                 responsibility: [
                 ],
-                sustainability: [
-                ],
                 settings: [
                 ],
-                businessToCustomerSettings: [
-                ],
-                company: [
-                ],
-                labelId: [
-                ],
-                journeyMarkers: [
+                sustainability: [
                 ],
             }
         }
@@ -297,13 +297,25 @@ export namespace ApiProductLabelContent {
   // export const ApiProductLabelContentValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
+  //               businessToCustomerSettings: {
   //                   validators: []
   //               },
-  //               name: {
+  //               company: {
   //                   validators: []
   //               },
   //               description: {
+  //                   validators: []
+  //               },
+  //               id: {
+  //                   validators: []
+  //               },
+  //               journeyMarkers: {
+  //                   validators: []
+  //               },
+  //               labelId: {
+  //                   validators: []
+  //               },
+  //               name: {
   //                   validators: []
   //               },
   //               origin: {
@@ -318,22 +330,10 @@ export namespace ApiProductLabelContent {
   //               responsibility: {
   //                   validators: []
   //               },
-  //               sustainability: {
-  //                   validators: []
-  //               },
   //               settings: {
   //                   validators: []
   //               },
-  //               businessToCustomerSettings: {
-  //                   validators: []
-  //               },
-  //               company: {
-  //                   validators: []
-  //               },
-  //               labelId: {
-  //                   validators: []
-  //               },
-  //               journeyMarkers: {
+  //               sustainability: {
   //                   validators: []
   //               },
   //     }

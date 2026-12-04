@@ -24,10 +24,19 @@ import { ApiProductLabelField } from './apiProductLabelField';
 
 
 export interface ApiProductLabel { 
+    businessToCustomerSettings?: ApiBusinessToCustomerSettings;
+    /**
+     * Fields
+     */
+    fields?: Array<ApiProductLabelField>;
     /**
      * Entity id
      */
     id?: number;
+    /**
+     * Label language
+     */
+    language?: ApiProductLabel.LanguageEnum;
     /**
      * Product id
      */
@@ -37,22 +46,13 @@ export interface ApiProductLabel {
      */
     status?: ApiProductLabel.StatusEnum;
     /**
-     * Product label uuid (for url)
-     */
-    uuid?: string;
-    /**
      * label title
      */
     title?: string;
     /**
-     * Label language
+     * Product label uuid (for url)
      */
-    language?: ApiProductLabel.LanguageEnum;
-    /**
-     * Fields
-     */
-    fields?: Array<ApiProductLabelField>;
-    businessToCustomerSettings?: ApiBusinessToCustomerSettings;
+    uuid?: string;
 }
 
 /**
@@ -63,10 +63,19 @@ export namespace ApiProductLabel {
      * All properties of ApiProductLabel.
      */
     export enum Properties {
+        businessToCustomerSettings = 'businessToCustomerSettings',
+        /**
+         * Fields
+         */
+        fields = 'fields',
         /**
          * Entity id
          */
         id = 'id',
+        /**
+         * Label language
+         */
+        language = 'language',
         /**
          * Product id
          */
@@ -76,30 +85,13 @@ export namespace ApiProductLabel {
          */
         status = 'status',
         /**
-         * Product label uuid (for url)
-         */
-        uuid = 'uuid',
-        /**
          * label title
          */
         title = 'title',
         /**
-         * Label language
+         * Product label uuid (for url)
          */
-        language = 'language',
-        /**
-         * Fields
-         */
-        fields = 'fields',
-        businessToCustomerSettings = 'businessToCustomerSettings'
-    }
-
-    /**
-     * All possible values of status.
-     */
-    export enum StatusEnum {
-        UNPUBLISHED = 'UNPUBLISHED',
-        PUBLISHED = 'PUBLISHED'
+        uuid = 'uuid'
     }
 
     /**
@@ -112,6 +104,14 @@ export namespace ApiProductLabel {
         ES = 'ES'
     }
 
+    /**
+     * All possible values of status.
+     */
+    export enum StatusEnum {
+        UNPUBLISHED = 'UNPUBLISHED',
+        PUBLISHED = 'PUBLISHED'
+    }
+
 
     export function formMetadata() {
         return  {
@@ -119,12 +119,48 @@ export namespace ApiProductLabel {
             classname: 'ApiProductLabel',
             vars: [
                 {
+                    metadata: ApiBusinessToCustomerSettings.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'businessToCustomerSettings',
+                    classname: 'ApiProductLabel',
+                    dataType: 'ApiBusinessToCustomerSettings',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiBusinessToCustomerSettings'
+                },
+                {
+                    metadata: ApiProductLabelField.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'fields',
+                    classname: 'ApiProductLabel',
+                    dataType: 'Array&lt;ApiProductLabelField&gt;',
+                    isPrimitiveType: false,
+                    isListContainer: true,
+                    complexType: 'ApiProductLabelField'
+                },
+                {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
                     name: 'id',
                     classname: 'ApiProductLabel',
                     dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: true,
+                    datatypeWithEnum: 'ApiProductLabel.LanguageEnum',
+                    required: false,
+                    name: 'language',
+                    classname: 'ApiProductLabel',
+                    dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -156,17 +192,6 @@ export namespace ApiProductLabel {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'uuid',
-                    classname: 'ApiProductLabel',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
                     name: 'title',
                     classname: 'ApiProductLabel',
                     dataType: 'string',
@@ -176,59 +201,34 @@ export namespace ApiProductLabel {
                 },
                 {
                     isReadOnly: false,
-                    isEnum: true,
-                    datatypeWithEnum: 'ApiProductLabel.LanguageEnum',
+                    isEnum: false,
                     required: false,
-                    name: 'language',
+                    name: 'uuid',
                     classname: 'ApiProductLabel',
                     dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
                 },
-                {
-                    metadata: ApiProductLabelField.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'fields',
-                    classname: 'ApiProductLabel',
-                    dataType: 'Array&lt;ApiProductLabelField&gt;',
-                    isPrimitiveType: false,
-                    isListContainer: true,
-                    complexType: 'ApiProductLabelField'
-                },
-                {
-                    metadata: ApiBusinessToCustomerSettings.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'businessToCustomerSettings',
-                    classname: 'ApiProductLabel',
-                    dataType: 'ApiBusinessToCustomerSettings',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiBusinessToCustomerSettings'
-                },
             ],
             validators: {
+                businessToCustomerSettings: [
+                ],
+                fields: [
+                ],
                 id: [
+                ],
+                language: [
                 ],
                 productId: [
                 ],
                 status: [
                 ],
-                uuid: [
-                ],
                 title: [
                         ['minlength', 0],
                         ['maxlength', 255],
                 ],
-                language: [
-                ],
-                fields: [
-                ],
-                businessToCustomerSettings: [
+                uuid: [
                 ],
             }
         }
@@ -237,7 +237,16 @@ export namespace ApiProductLabel {
   // export const ApiProductLabelValidationScheme = {
   //     validators: [],
   //     fields: {
+  //               businessToCustomerSettings: {
+  //                   validators: []
+  //               },
+  //               fields: {
+  //                   validators: []
+  //               },
   //               id: {
+  //                   validators: []
+  //               },
+  //               language: {
   //                   validators: []
   //               },
   //               productId: {
@@ -246,19 +255,10 @@ export namespace ApiProductLabel {
   //               status: {
   //                   validators: []
   //               },
-  //               uuid: {
-  //                   validators: []
-  //               },
   //               title: {
   //                   validators: []
   //               },
-  //               language: {
-  //                   validators: []
-  //               },
-  //               fields: {
-  //                   validators: []
-  //               },
-  //               businessToCustomerSettings: {
+  //               uuid: {
   //                   validators: []
   //               },
   //     }

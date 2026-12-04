@@ -32,22 +32,8 @@ import { ApiValueChain } from './apiValueChain';
  */
 
 export interface ApiFacility { 
-    /**
-     * Entity id
-     */
-    id?: number;
-    /**
-     * Facility name
-     */
-    name?: string;
-    /**
-     * Is collection facility
-     */
-    isCollectionFacility?: boolean;
-    /**
-     * Is public facility
-     */
-    isPublic?: boolean;
+    company?: ApiCompanyBase;
+    deactivated?: boolean;
     /**
      * Enable form control 'May involve collectors'
      */
@@ -61,41 +47,55 @@ export interface ApiFacility {
      */
     displayPriceDeductionDamage?: boolean;
     /**
-     * Enable form control 'Weight deduction damage'
+     * Enable form control 'Price determined later'
      */
-    displayWeightDeductionDamage?: boolean;
+    displayPriceDeterminedLater?: boolean;
     /**
      * Enable form control 'Tare'
      */
     displayTare?: boolean;
     /**
+     * Enable form control 'Weight deduction damage'
+     */
+    displayWeightDeductionDamage?: boolean;
+    /**
      * Enable form control 'Women only'
      */
     displayWomenOnly?: boolean;
     /**
-     * Enable form control 'Price determined later'
-     */
-    displayPriceDeterminedLater?: boolean;
-    facilityLocation?: ApiFacilityLocation;
-    company?: ApiCompanyBase;
-    facilityType?: ApiFacilityType;
-    /**
-     * List of semi product ID's for this facility
-     */
-    facilitySemiProductList?: Array<ApiSemiProduct>;
-    /**
-     * List of final product ID's for this facility
+     * List of final product IDs for this facility. Omit on update to preserve associations; send an empty list to clear them.
      */
     facilityFinalProducts?: Array<ApiFinalProduct>;
+    facilityLocation?: ApiFacilityLocation;
     /**
-     * List of value chains for this facility
+     * List of semi product IDs for this facility. Omit on update to preserve associations; send an empty list to clear them.
+     */
+    facilitySemiProductList?: Array<ApiSemiProduct>;
+    facilityType?: ApiFacilityType;
+    /**
+     * List of value chains for this facility. Omit on update to preserve associations; send an empty list to clear them.
      */
     facilityValueChains?: Array<ApiValueChain>;
+    /**
+     * Entity id
+     */
+    id?: number;
+    /**
+     * Is collection facility
+     */
+    isCollectionFacility?: boolean;
+    /**
+     * Is public facility
+     */
+    isPublic?: boolean;
+    /**
+     * Facility name
+     */
+    name?: string;
     /**
      * List of facility translations
      */
     translations?: Array<ApiFacilityTranslation>;
-    deactivated?: boolean;
 }
 
 /**
@@ -106,22 +106,8 @@ export namespace ApiFacility {
      * All properties of ApiFacility.
      */
     export enum Properties {
-        /**
-         * Entity id
-         */
-        id = 'id',
-        /**
-         * Facility name
-         */
-        name = 'name',
-        /**
-         * Is collection facility
-         */
-        isCollectionFacility = 'isCollectionFacility',
-        /**
-         * Is public facility
-         */
-        isPublic = 'isPublic',
+        company = 'company',
+        deactivated = 'deactivated',
         /**
          * Enable form control 'May involve collectors'
          */
@@ -135,41 +121,55 @@ export namespace ApiFacility {
          */
         displayPriceDeductionDamage = 'displayPriceDeductionDamage',
         /**
-         * Enable form control 'Weight deduction damage'
+         * Enable form control 'Price determined later'
          */
-        displayWeightDeductionDamage = 'displayWeightDeductionDamage',
+        displayPriceDeterminedLater = 'displayPriceDeterminedLater',
         /**
          * Enable form control 'Tare'
          */
         displayTare = 'displayTare',
         /**
+         * Enable form control 'Weight deduction damage'
+         */
+        displayWeightDeductionDamage = 'displayWeightDeductionDamage',
+        /**
          * Enable form control 'Women only'
          */
         displayWomenOnly = 'displayWomenOnly',
         /**
-         * Enable form control 'Price determined later'
-         */
-        displayPriceDeterminedLater = 'displayPriceDeterminedLater',
-        facilityLocation = 'facilityLocation',
-        company = 'company',
-        facilityType = 'facilityType',
-        /**
-         * List of semi product ID's for this facility
-         */
-        facilitySemiProductList = 'facilitySemiProductList',
-        /**
-         * List of final product ID's for this facility
+         * List of final product IDs for this facility. Omit on update to preserve associations; send an empty list to clear them.
          */
         facilityFinalProducts = 'facilityFinalProducts',
+        facilityLocation = 'facilityLocation',
         /**
-         * List of value chains for this facility
+         * List of semi product IDs for this facility. Omit on update to preserve associations; send an empty list to clear them.
+         */
+        facilitySemiProductList = 'facilitySemiProductList',
+        facilityType = 'facilityType',
+        /**
+         * List of value chains for this facility. Omit on update to preserve associations; send an empty list to clear them.
          */
         facilityValueChains = 'facilityValueChains',
         /**
+         * Entity id
+         */
+        id = 'id',
+        /**
+         * Is collection facility
+         */
+        isCollectionFacility = 'isCollectionFacility',
+        /**
+         * Is public facility
+         */
+        isPublic = 'isPublic',
+        /**
+         * Facility name
+         */
+        name = 'name',
+        /**
          * List of facility translations
          */
-        translations = 'translations',
-        deactivated = 'deactivated'
+        translations = 'translations'
     }
 
 
@@ -179,43 +179,22 @@ export namespace ApiFacility {
             classname: 'ApiFacility',
             vars: [
                 {
+                    metadata: ApiCompanyBase.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'id',
+                    name: 'company',
                     classname: 'ApiFacility',
-                    dataType: 'number',
-                    isPrimitiveType: true,
+                    dataType: 'ApiCompanyBase',
+                    isPrimitiveType: false,
                     isListContainer: false,
-                    complexType: ''
+                    complexType: 'ApiCompanyBase'
                 },
                 {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'name',
-                    classname: 'ApiFacility',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'isCollectionFacility',
-                    classname: 'ApiFacility',
-                    dataType: 'boolean',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'isPublic',
+                    name: 'deactivated',
                     classname: 'ApiFacility',
                     dataType: 'boolean',
                     isPrimitiveType: true,
@@ -259,7 +238,7 @@ export namespace ApiFacility {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'displayWeightDeductionDamage',
+                    name: 'displayPriceDeterminedLater',
                     classname: 'ApiFacility',
                     dataType: 'boolean',
                     isPrimitiveType: true,
@@ -281,71 +260,23 @@ export namespace ApiFacility {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
+                    name: 'displayWeightDeductionDamage',
+                    classname: 'ApiFacility',
+                    dataType: 'boolean',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
                     name: 'displayWomenOnly',
                     classname: 'ApiFacility',
                     dataType: 'boolean',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'displayPriceDeterminedLater',
-                    classname: 'ApiFacility',
-                    dataType: 'boolean',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    metadata: ApiFacilityLocation.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'facilityLocation',
-                    classname: 'ApiFacility',
-                    dataType: 'ApiFacilityLocation',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiFacilityLocation'
-                },
-                {
-                    metadata: ApiCompanyBase.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'company',
-                    classname: 'ApiFacility',
-                    dataType: 'ApiCompanyBase',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiCompanyBase'
-                },
-                {
-                    metadata: ApiFacilityType.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'facilityType',
-                    classname: 'ApiFacility',
-                    dataType: 'ApiFacilityType',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiFacilityType'
-                },
-                {
-                    metadata: ApiSemiProduct.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'facilitySemiProductList',
-                    classname: 'ApiFacility',
-                    dataType: 'Array&lt;ApiSemiProduct&gt;',
-                    isPrimitiveType: false,
-                    isListContainer: true,
-                    complexType: 'ApiSemiProduct'
                 },
                 {
                     metadata: ApiFinalProduct.formMetadata,
@@ -360,6 +291,42 @@ export namespace ApiFacility {
                     complexType: 'ApiFinalProduct'
                 },
                 {
+                    metadata: ApiFacilityLocation.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'facilityLocation',
+                    classname: 'ApiFacility',
+                    dataType: 'ApiFacilityLocation',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiFacilityLocation'
+                },
+                {
+                    metadata: ApiSemiProduct.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'facilitySemiProductList',
+                    classname: 'ApiFacility',
+                    dataType: 'Array&lt;ApiSemiProduct&gt;',
+                    isPrimitiveType: false,
+                    isListContainer: true,
+                    complexType: 'ApiSemiProduct'
+                },
+                {
+                    metadata: ApiFacilityType.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'facilityType',
+                    classname: 'ApiFacility',
+                    dataType: 'ApiFacilityType',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiFacilityType'
+                },
+                {
                     metadata: ApiValueChain.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
@@ -370,6 +337,50 @@ export namespace ApiFacility {
                     isPrimitiveType: false,
                     isListContainer: true,
                     complexType: 'ApiValueChain'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'id',
+                    classname: 'ApiFacility',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'isCollectionFacility',
+                    classname: 'ApiFacility',
+                    dataType: 'boolean',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'isPublic',
+                    classname: 'ApiFacility',
+                    dataType: 'boolean',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'name',
+                    classname: 'ApiFacility',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
                 },
                 {
                     metadata: ApiFacilityTranslation.formMetadata,
@@ -383,26 +394,11 @@ export namespace ApiFacility {
                     isListContainer: true,
                     complexType: 'ApiFacilityTranslation'
                 },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'deactivated',
-                    classname: 'ApiFacility',
-                    dataType: 'boolean',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
             ],
             validators: {
-                id: [
+                company: [
                 ],
-                name: [
-                ],
-                isCollectionFacility: [
-                ],
-                isPublic: [
+                deactivated: [
                 ],
                 displayMayInvolveCollectors: [
                 ],
@@ -410,29 +406,33 @@ export namespace ApiFacility {
                 ],
                 displayPriceDeductionDamage: [
                 ],
-                displayWeightDeductionDamage: [
+                displayPriceDeterminedLater: [
                 ],
                 displayTare: [
                 ],
+                displayWeightDeductionDamage: [
+                ],
                 displayWomenOnly: [
-                ],
-                displayPriceDeterminedLater: [
-                ],
-                facilityLocation: [
-                ],
-                company: [
-                ],
-                facilityType: [
-                ],
-                facilitySemiProductList: [
                 ],
                 facilityFinalProducts: [
                 ],
+                facilityLocation: [
+                ],
+                facilitySemiProductList: [
+                ],
+                facilityType: [
+                ],
                 facilityValueChains: [
                 ],
-                translations: [
+                id: [
                 ],
-                deactivated: [
+                isCollectionFacility: [
+                ],
+                isPublic: [
+                ],
+                name: [
+                ],
+                translations: [
                 ],
             }
         }
@@ -441,16 +441,10 @@ export namespace ApiFacility {
   // export const ApiFacilityValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
+  //               company: {
   //                   validators: []
   //               },
-  //               name: {
-  //                   validators: []
-  //               },
-  //               isCollectionFacility: {
-  //                   validators: []
-  //               },
-  //               isPublic: {
+  //               deactivated: {
   //                   validators: []
   //               },
   //               displayMayInvolveCollectors: {
@@ -462,40 +456,46 @@ export namespace ApiFacility {
   //               displayPriceDeductionDamage: {
   //                   validators: []
   //               },
-  //               displayWeightDeductionDamage: {
+  //               displayPriceDeterminedLater: {
   //                   validators: []
   //               },
   //               displayTare: {
   //                   validators: []
   //               },
+  //               displayWeightDeductionDamage: {
+  //                   validators: []
+  //               },
   //               displayWomenOnly: {
-  //                   validators: []
-  //               },
-  //               displayPriceDeterminedLater: {
-  //                   validators: []
-  //               },
-  //               facilityLocation: {
-  //                   validators: []
-  //               },
-  //               company: {
-  //                   validators: []
-  //               },
-  //               facilityType: {
-  //                   validators: []
-  //               },
-  //               facilitySemiProductList: {
   //                   validators: []
   //               },
   //               facilityFinalProducts: {
   //                   validators: []
   //               },
+  //               facilityLocation: {
+  //                   validators: []
+  //               },
+  //               facilitySemiProductList: {
+  //                   validators: []
+  //               },
+  //               facilityType: {
+  //                   validators: []
+  //               },
   //               facilityValueChains: {
   //                   validators: []
   //               },
-  //               translations: {
+  //               id: {
   //                   validators: []
   //               },
-  //               deactivated: {
+  //               isCollectionFacility: {
+  //                   validators: []
+  //               },
+  //               isPublic: {
+  //                   validators: []
+  //               },
+  //               name: {
+  //                   validators: []
+  //               },
+  //               translations: {
   //                   validators: []
   //               },
   //     }

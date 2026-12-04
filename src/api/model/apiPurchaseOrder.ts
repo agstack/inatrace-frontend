@@ -28,42 +28,42 @@ import { ApiUserCustomer } from './apiUserCustomer';
 
 export interface ApiPurchaseOrder { 
     /**
-     * Entity id
+     * Activity proofs
      */
-    id?: number;
-    /**
-     * Timestamp indicates when purchase order have been updated
-     */
-    updateTimestamp?: Date;
+    activityProofs?: Array<ApiActivityProof>;
     createdBy?: ApiUser;
     /**
      * ID of the user who has created the stock order
      */
     creatorId?: number;
-    updatedBy?: ApiUser;
-    /**
-     * Delivery date
-     */
-    deliveryTime?: string;
-    /**
-     * Production date
-     */
-    productionDate?: string;
     /**
      * Currency
      */
     currency?: string;
-    representativeOfProducerUserCustomer?: ApiUserCustomer;
+    /**
+     * Delivery date
+     */
+    deliveryTime?: string;
+    facility?: ApiFacility;
     farmers?: Array<ApiPurchaseOrderFarmer>;
+    /**
+     * Entity id
+     */
+    id?: number;
     /**
      * Preferred way of payment
      */
     preferredWayOfPayment?: ApiPurchaseOrder.PreferredWayOfPaymentEnum;
-    facility?: ApiFacility;
     /**
-     * Activity proofs
+     * Production date
      */
-    activityProofs?: Array<ApiActivityProof>;
+    productionDate?: string;
+    representativeOfProducerUserCustomer?: ApiUserCustomer;
+    /**
+     * Timestamp indicates when purchase order have been updated
+     */
+    updateTimestamp?: Date;
+    updatedBy?: ApiUser;
 }
 
 /**
@@ -75,42 +75,42 @@ export namespace ApiPurchaseOrder {
      */
     export enum Properties {
         /**
-         * Entity id
+         * Activity proofs
          */
-        id = 'id',
-        /**
-         * Timestamp indicates when purchase order have been updated
-         */
-        updateTimestamp = 'updateTimestamp',
+        activityProofs = 'activityProofs',
         createdBy = 'createdBy',
         /**
          * ID of the user who has created the stock order
          */
         creatorId = 'creatorId',
-        updatedBy = 'updatedBy',
-        /**
-         * Delivery date
-         */
-        deliveryTime = 'deliveryTime',
-        /**
-         * Production date
-         */
-        productionDate = 'productionDate',
         /**
          * Currency
          */
         currency = 'currency',
-        representativeOfProducerUserCustomer = 'representativeOfProducerUserCustomer',
+        /**
+         * Delivery date
+         */
+        deliveryTime = 'deliveryTime',
+        facility = 'facility',
         farmers = 'farmers',
+        /**
+         * Entity id
+         */
+        id = 'id',
         /**
          * Preferred way of payment
          */
         preferredWayOfPayment = 'preferredWayOfPayment',
-        facility = 'facility',
         /**
-         * Activity proofs
+         * Production date
          */
-        activityProofs = 'activityProofs'
+        productionDate = 'productionDate',
+        representativeOfProducerUserCustomer = 'representativeOfProducerUserCustomer',
+        /**
+         * Timestamp indicates when purchase order have been updated
+         */
+        updateTimestamp = 'updateTimestamp',
+        updatedBy = 'updatedBy'
     }
 
     /**
@@ -132,26 +132,16 @@ export namespace ApiPurchaseOrder {
             classname: 'ApiPurchaseOrder',
             vars: [
                 {
+                    metadata: ApiActivityProof.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'id',
+                    name: 'activityProofs',
                     classname: 'ApiPurchaseOrder',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'updateTimestamp',
-                    classname: 'ApiPurchaseOrder',
-                    dataType: 'Date',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
+                    dataType: 'Array&lt;ApiActivityProof&gt;',
+                    isPrimitiveType: false,
+                    isListContainer: true,
+                    complexType: 'ApiActivityProof'
                 },
                 {
                     metadata: ApiUser.formMetadata,
@@ -177,40 +167,6 @@ export namespace ApiPurchaseOrder {
                     complexType: ''
                 },
                 {
-                    metadata: ApiUser.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'updatedBy',
-                    classname: 'ApiPurchaseOrder',
-                    dataType: 'ApiUser',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiUser'
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'deliveryTime',
-                    classname: 'ApiPurchaseOrder',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'productionDate',
-                    classname: 'ApiPurchaseOrder',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
@@ -222,35 +178,10 @@ export namespace ApiPurchaseOrder {
                     complexType: ''
                 },
                 {
-                    metadata: ApiUserCustomer.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'representativeOfProducerUserCustomer',
-                    classname: 'ApiPurchaseOrder',
-                    dataType: 'ApiUserCustomer',
-                    isPrimitiveType: false,
-                    isListContainer: false,
-                    complexType: 'ApiUserCustomer'
-                },
-                {
-                    metadata: ApiPurchaseOrderFarmer.formMetadata,
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'farmers',
-                    classname: 'ApiPurchaseOrder',
-                    dataType: 'Array&lt;ApiPurchaseOrderFarmer&gt;',
-                    isPrimitiveType: false,
-                    isListContainer: true,
-                    complexType: 'ApiPurchaseOrderFarmer'
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: true,
-                    datatypeWithEnum: 'ApiPurchaseOrder.PreferredWayOfPaymentEnum',
-                    required: false,
-                    name: 'preferredWayOfPayment',
+                    name: 'deliveryTime',
                     classname: 'ApiPurchaseOrder',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -270,44 +201,113 @@ export namespace ApiPurchaseOrder {
                     complexType: 'ApiFacility'
                 },
                 {
-                    metadata: ApiActivityProof.formMetadata,
+                    metadata: ApiPurchaseOrderFarmer.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'activityProofs',
+                    name: 'farmers',
                     classname: 'ApiPurchaseOrder',
-                    dataType: 'Array&lt;ApiActivityProof&gt;',
+                    dataType: 'Array&lt;ApiPurchaseOrderFarmer&gt;',
                     isPrimitiveType: false,
                     isListContainer: true,
-                    complexType: 'ApiActivityProof'
+                    complexType: 'ApiPurchaseOrderFarmer'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'id',
+                    classname: 'ApiPurchaseOrder',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: true,
+                    datatypeWithEnum: 'ApiPurchaseOrder.PreferredWayOfPaymentEnum',
+                    required: false,
+                    name: 'preferredWayOfPayment',
+                    classname: 'ApiPurchaseOrder',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'productionDate',
+                    classname: 'ApiPurchaseOrder',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    metadata: ApiUserCustomer.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'representativeOfProducerUserCustomer',
+                    classname: 'ApiPurchaseOrder',
+                    dataType: 'ApiUserCustomer',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiUserCustomer'
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'updateTimestamp',
+                    classname: 'ApiPurchaseOrder',
+                    dataType: 'Date',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    metadata: ApiUser.formMetadata,
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'updatedBy',
+                    classname: 'ApiPurchaseOrder',
+                    dataType: 'ApiUser',
+                    isPrimitiveType: false,
+                    isListContainer: false,
+                    complexType: 'ApiUser'
                 },
             ],
             validators: {
-                id: [
-                ],
-                updateTimestamp: [
+                activityProofs: [
                 ],
                 createdBy: [
                 ],
                 creatorId: [
                 ],
-                updatedBy: [
+                currency: [
                 ],
                 deliveryTime: [
                 ],
-                productionDate: [
-                ],
-                currency: [
-                ],
-                representativeOfProducerUserCustomer: [
+                facility: [
                 ],
                 farmers: [
                 ],
+                id: [
+                ],
                 preferredWayOfPayment: [
                 ],
-                facility: [
+                productionDate: [
                 ],
-                activityProofs: [
+                representativeOfProducerUserCustomer: [
+                ],
+                updateTimestamp: [
+                ],
+                updatedBy: [
                 ],
             }
         }
@@ -316,10 +316,7 @@ export namespace ApiPurchaseOrder {
   // export const ApiPurchaseOrderValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
-  //                   validators: []
-  //               },
-  //               updateTimestamp: {
+  //               activityProofs: {
   //                   validators: []
   //               },
   //               createdBy: {
@@ -328,31 +325,34 @@ export namespace ApiPurchaseOrder {
   //               creatorId: {
   //                   validators: []
   //               },
-  //               updatedBy: {
+  //               currency: {
   //                   validators: []
   //               },
   //               deliveryTime: {
   //                   validators: []
   //               },
-  //               productionDate: {
-  //                   validators: []
-  //               },
-  //               currency: {
-  //                   validators: []
-  //               },
-  //               representativeOfProducerUserCustomer: {
+  //               facility: {
   //                   validators: []
   //               },
   //               farmers: {
   //                   validators: []
   //               },
+  //               id: {
+  //                   validators: []
+  //               },
   //               preferredWayOfPayment: {
   //                   validators: []
   //               },
-  //               facility: {
+  //               productionDate: {
   //                   validators: []
   //               },
-  //               activityProofs: {
+  //               representativeOfProducerUserCustomer: {
+  //                   validators: []
+  //               },
+  //               updateTimestamp: {
+  //                   validators: []
+  //               },
+  //               updatedBy: {
   //                   validators: []
   //               },
   //     }

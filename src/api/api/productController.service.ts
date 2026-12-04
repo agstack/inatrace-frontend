@@ -22,7 +22,8 @@
 import { Inject, Injectable, Optional }                      from '@angular/core';
 import { ValidatorFn, Validators } from '@angular/forms';
 
-import { HttpClient, HttpHeaders, HttpParams, HttpResponse, HttpEvent }                           from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams,
+         HttpResponse, HttpEvent }                           from '@angular/common/http';
 import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
 import { Observable }                                        from 'rxjs';
@@ -42,7 +43,6 @@ import { ApiProductLabel } from '../model/apiProductLabel';
 import { ApiProductLabelBatch } from '../model/apiProductLabelBatch';
 import { ApiProductLabelCompanyDocument } from '../model/apiProductLabelCompanyDocument';
 import { ApiProductLabelContent } from '../model/apiProductLabelContent';
-import { ApiProductLabelUpdateValues } from '../model/apiProductLabelUpdateValues';
 import { ApiResponseApiBaseEntity } from '../model/apiResponseApiBaseEntity';
 import { ApiResponseApiFinalProduct } from '../model/apiResponseApiFinalProduct';
 import { ApiResponseApiKnowledgeBlog } from '../model/apiResponseApiKnowledgeBlog';
@@ -51,7 +51,6 @@ import { ApiResponseApiProductLabel } from '../model/apiResponseApiProductLabel'
 import { ApiResponseApiProductLabelAnalytics } from '../model/apiResponseApiProductLabelAnalytics';
 import { ApiResponseApiProductLabelBatch } from '../model/apiResponseApiProductLabelBatch';
 import { ApiResponseApiProductLabelContent } from '../model/apiResponseApiProductLabelContent';
-import { ApiResponseApiProductLabelValues } from '../model/apiResponseApiProductLabelValues';
 import { ApiResponseListApiProductLabelBase } from '../model/apiResponseListApiProductLabelBase';
 import { ApiResponseListApiProductLabelCompanyDocument } from '../model/apiResponseListApiProductLabelCompanyDocument';
 
@@ -292,6 +291,41 @@ export namespace DeleteProduct {
 }
 
 /**
+ * Namespace for deleteProductKnowledgeBlog.
+ */
+export namespace DeleteProductKnowledgeBlog {
+    /**
+     * Parameter map for deleteProductKnowledgeBlog.
+     */
+    export interface PartialParamMap {
+      /**
+       * id
+       */
+      id: number;
+    }
+
+    /**
+     * Enumeration of all parameters for deleteProductKnowledgeBlog.
+     */
+    export enum Parameters {
+      /**
+       * id
+       */
+      id = 'id'
+    }
+
+    /**
+     * A map of tuples with error name and `ValidatorFn` for each parameter of deleteProductKnowledgeBlog
+     * that does not have an own model.
+     */
+    export const ParamValidators: {[K in keyof DeleteProductKnowledgeBlog.PartialParamMap]?: [string, ValidatorFn][]} = {
+      id: [
+              ['required', Validators.required],
+      ],
+    };
+}
+
+/**
  * Namespace for deleteProductLabel.
  */
 export namespace DeleteProductLabel {
@@ -322,103 +356,6 @@ export namespace DeleteProductLabel {
     export const ParamValidators: {[K in keyof DeleteProductLabel.PartialParamMap]?: [string, ValidatorFn][]} = {
       id: [
               ['required', Validators.required],
-      ],
-    };
-}
-
-/**
- * Namespace for listProductLabelFeedbacksForLabel.
- */
-export namespace ListProductLabelFeedbacksForLabel {
-    /**
-     * Parameter map for listProductLabelFeedbacksForLabel.
-     */
-    export interface PartialParamMap {
-      /**
-       * Label id
-       */
-      id: number;
-      /**
-       * feedback type
-       */
-      type?: 'PRAISE' | 'PROPOSAL' | 'COMPLAINT';
-      /**
-       * Only count, only fetch, or return both values (if null)
-       */
-      requestType?: 'COUNT' | 'FETCH';
-      /**
-       * Number of records to return. Min: 1, default: 100
-       */
-      limit?: number;
-      /**
-       * Number of records to skip before returning. Default: 0, min: 0
-       */
-      offset?: number;
-      /**
-       * Column name to be sorted by, varies for each endpoint, default is id
-       */
-      sortBy?: string;
-      /**
-       * Direction of sorting (ASC or DESC). Default DESC.
-       */
-      sort?: 'ASC' | 'DESC';
-    }
-
-    /**
-     * Enumeration of all parameters for listProductLabelFeedbacksForLabel.
-     */
-    export enum Parameters {
-      /**
-       * Label id
-       */
-      id = 'id',
-      /**
-       * feedback type
-       */
-      type = 'type',
-      /**
-       * Only count, only fetch, or return both values (if null)
-       */
-      requestType = 'requestType',
-      /**
-       * Number of records to return. Min: 1, default: 100
-       */
-      limit = 'limit',
-      /**
-       * Number of records to skip before returning. Default: 0, min: 0
-       */
-      offset = 'offset',
-      /**
-       * Column name to be sorted by, varies for each endpoint, default is id
-       */
-      sortBy = 'sortBy',
-      /**
-       * Direction of sorting (ASC or DESC). Default DESC.
-       */
-      sort = 'sort'
-    }
-
-    /**
-     * A map of tuples with error name and `ValidatorFn` for each parameter of listProductLabelFeedbacksForLabel
-     * that does not have an own model.
-     */
-    export const ParamValidators: {[K in keyof ListProductLabelFeedbacksForLabel.PartialParamMap]?: [string, ValidatorFn][]} = {
-      id: [
-              ['required', Validators.required],
-      ],
-      type: [
-      ],
-      requestType: [
-      ],
-      limit: [
-              ['min', Validators.min(1)],
-      ],
-      offset: [
-              ['min', Validators.min(0)],
-      ],
-      sortBy: [
-      ],
-      sort: [
       ],
     };
 }
@@ -1192,41 +1129,6 @@ export namespace GetProductLabelInstructions {
 }
 
 /**
- * Namespace for getProductLabelValues.
- */
-export namespace GetProductLabelValues {
-    /**
-     * Parameter map for getProductLabelValues.
-     */
-    export interface PartialParamMap {
-      /**
-       * Record id
-       */
-      id: number;
-    }
-
-    /**
-     * Enumeration of all parameters for getProductLabelValues.
-     */
-    export enum Parameters {
-      /**
-       * Record id
-       */
-      id = 'id'
-    }
-
-    /**
-     * A map of tuples with error name and `ValidatorFn` for each parameter of getProductLabelValues
-     * that does not have an own model.
-     */
-    export const ParamValidators: {[K in keyof GetProductLabelValues.PartialParamMap]?: [string, ValidatorFn][]} = {
-      id: [
-              ['required', Validators.required],
-      ],
-    };
-}
-
-/**
  * Namespace for getProductLabels.
  */
 export namespace GetProductLabels {
@@ -1257,6 +1159,103 @@ export namespace GetProductLabels {
     export const ParamValidators: {[K in keyof GetProductLabels.PartialParamMap]?: [string, ValidatorFn][]} = {
       id: [
               ['required', Validators.required],
+      ],
+    };
+}
+
+/**
+ * Namespace for listProductLabelFeedbacksForLabel.
+ */
+export namespace ListProductLabelFeedbacksForLabel {
+    /**
+     * Parameter map for listProductLabelFeedbacksForLabel.
+     */
+    export interface PartialParamMap {
+      /**
+       * Label id
+       */
+      id: number;
+      /**
+       * feedback type
+       */
+      type?: 'PRAISE' | 'PROPOSAL' | 'COMPLAINT';
+      /**
+       * Only count, only fetch, or return both values (if null)
+       */
+      requestType?: 'COUNT' | 'FETCH';
+      /**
+       * Number of records to return. Min: 1, default: 100
+       */
+      limit?: number;
+      /**
+       * Number of records to skip before returning. Default: 0, min: 0
+       */
+      offset?: number;
+      /**
+       * Column name to be sorted by, varies for each endpoint, default is id
+       */
+      sortBy?: string;
+      /**
+       * Direction of sorting (ASC or DESC). Default DESC.
+       */
+      sort?: 'ASC' | 'DESC';
+    }
+
+    /**
+     * Enumeration of all parameters for listProductLabelFeedbacksForLabel.
+     */
+    export enum Parameters {
+      /**
+       * Label id
+       */
+      id = 'id',
+      /**
+       * feedback type
+       */
+      type = 'type',
+      /**
+       * Only count, only fetch, or return both values (if null)
+       */
+      requestType = 'requestType',
+      /**
+       * Number of records to return. Min: 1, default: 100
+       */
+      limit = 'limit',
+      /**
+       * Number of records to skip before returning. Default: 0, min: 0
+       */
+      offset = 'offset',
+      /**
+       * Column name to be sorted by, varies for each endpoint, default is id
+       */
+      sortBy = 'sortBy',
+      /**
+       * Direction of sorting (ASC or DESC). Default DESC.
+       */
+      sort = 'sort'
+    }
+
+    /**
+     * A map of tuples with error name and `ValidatorFn` for each parameter of listProductLabelFeedbacksForLabel
+     * that does not have an own model.
+     */
+    export const ParamValidators: {[K in keyof ListProductLabelFeedbacksForLabel.PartialParamMap]?: [string, ValidatorFn][]} = {
+      id: [
+              ['required', Validators.required],
+      ],
+      type: [
+      ],
+      requestType: [
+      ],
+      limit: [
+              ['min', Validators.min(1)],
+      ],
+      offset: [
+              ['min', Validators.min(0)],
+      ],
+      sortBy: [
+      ],
+      sort: [
       ],
     };
 }
@@ -1607,32 +1606,6 @@ export namespace UpdateProductLabelContent {
     };
 }
 
-/**
- * Namespace for updateProductLabelValues.
- */
-export namespace UpdateProductLabelValues {
-    /**
-     * Parameter map for updateProductLabelValues.
-     */
-    export interface PartialParamMap {
-      ApiProductLabelUpdateValues: ApiProductLabelUpdateValues;
-    }
-
-    /**
-     * Enumeration of all parameters for updateProductLabelValues.
-     */
-    export enum Parameters {
-      ApiProductLabelUpdateValues = 'ApiProductLabelUpdateValues'
-    }
-
-    /**
-     * A map of tuples with error name and `ValidatorFn` for each parameter of updateProductLabelValues
-     * that does not have an own model.
-     */
-    export const ParamValidators: {[K in keyof UpdateProductLabelValues.PartialParamMap]?: [string, ValidatorFn][]} = {
-    };
-}
-
 
 
 @Injectable({
@@ -1640,7 +1613,7 @@ export namespace UpdateProductLabelValues {
 })
 export class ProductControllerService {
 
-    protected basePath = 'http://localhost:8080';
+    protected basePath = 'http://localhost';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -2284,6 +2257,88 @@ export class ProductControllerService {
         );
         if(typeof this.configuration.errorHandler === 'function') {
           return handle.pipe(catchError(err => this.configuration.errorHandler(err, 'deleteProduct')));
+        }
+        return handle;
+    }
+
+
+  /**
+   * Delete knowledge blog by map.
+   * 
+   * @param map parameters map to set partial amount of parameters easily
+   * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+   * @param reportProgress flag to report request and response progress.
+   */
+  public deleteProductKnowledgeBlogByMap(
+    map: DeleteProductKnowledgeBlog.PartialParamMap,
+    observe?: 'body',
+    reportProgress?: boolean): Observable<ApiDefaultResponse>;
+  public deleteProductKnowledgeBlogByMap(
+    map: DeleteProductKnowledgeBlog.PartialParamMap,
+    observe?: 'response',
+    reportProgress?: boolean): Observable<HttpResponse<ApiDefaultResponse>>;
+  public deleteProductKnowledgeBlogByMap(
+    map: DeleteProductKnowledgeBlog.PartialParamMap,
+    observe?: 'events',
+    reportProgress?: boolean): Observable<HttpEvent<ApiDefaultResponse>>;
+  public deleteProductKnowledgeBlogByMap(
+    map: DeleteProductKnowledgeBlog.PartialParamMap,
+    observe: any = 'body',
+    reportProgress: boolean = false): Observable<any> {
+    return this.deleteProductKnowledgeBlog(
+      map.id,
+      observe,
+      reportProgress
+    );
+  }
+
+
+    /**
+     * Delete knowledge blog
+     * 
+     * @param id id
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public deleteProductKnowledgeBlog(id: number, observe?: 'body', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<ApiDefaultResponse>;
+    public deleteProductKnowledgeBlog(id: number, observe?: 'response', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<HttpResponse<ApiDefaultResponse>>;
+    public deleteProductKnowledgeBlog(id: number, observe?: 'events', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<HttpEvent<ApiDefaultResponse>>;
+    public deleteProductKnowledgeBlog(id: number, observe: any = 'body', reportProgress: boolean = false, additionalHeaders?: Array<Array<string>>): Observable<any> {
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling deleteProductKnowledgeBlog.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            'application/json'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected !== undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+            if (additionalHeaders) {
+                for(let pair of additionalHeaders) {
+                    headers = headers.set(pair[0], pair[1]);
+                }
+            }
+
+        const handle = this.httpClient.delete<ApiDefaultResponse>(`${this.configuration.basePath}/api/product/knowledgeBlog/${encodeURIComponent(String(id))}`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+        if(typeof this.configuration.errorHandler === 'function') {
+          return handle.pipe(catchError(err => this.configuration.errorHandler(err, 'deleteProductKnowledgeBlog')));
         }
         return handle;
     }
@@ -3816,88 +3871,6 @@ export class ProductControllerService {
 
 
   /**
-   * Get label with field values by map.
-   * 
-   * @param map parameters map to set partial amount of parameters easily
-   * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
-   * @param reportProgress flag to report request and response progress.
-   */
-  public getProductLabelValuesByMap(
-    map: GetProductLabelValues.PartialParamMap,
-    observe?: 'body',
-    reportProgress?: boolean): Observable<ApiResponseApiProductLabelValues>;
-  public getProductLabelValuesByMap(
-    map: GetProductLabelValues.PartialParamMap,
-    observe?: 'response',
-    reportProgress?: boolean): Observable<HttpResponse<ApiResponseApiProductLabelValues>>;
-  public getProductLabelValuesByMap(
-    map: GetProductLabelValues.PartialParamMap,
-    observe?: 'events',
-    reportProgress?: boolean): Observable<HttpEvent<ApiResponseApiProductLabelValues>>;
-  public getProductLabelValuesByMap(
-    map: GetProductLabelValues.PartialParamMap,
-    observe: any = 'body',
-    reportProgress: boolean = false): Observable<any> {
-    return this.getProductLabelValues(
-      map.id,
-      observe,
-      reportProgress
-    );
-  }
-
-
-    /**
-     * Get label with field values
-     * 
-     * @param id Record id
-     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
-     * @param reportProgress flag to report request and response progress.
-     */
-    public getProductLabelValues(id: number, observe?: 'body', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<ApiResponseApiProductLabelValues>;
-    public getProductLabelValues(id: number, observe?: 'response', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<HttpResponse<ApiResponseApiProductLabelValues>>;
-    public getProductLabelValues(id: number, observe?: 'events', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<HttpEvent<ApiResponseApiProductLabelValues>>;
-    public getProductLabelValues(id: number, observe: any = 'body', reportProgress: boolean = false, additionalHeaders?: Array<Array<string>>): Observable<any> {
-        if (id === null || id === undefined) {
-            throw new Error('Required parameter id was null or undefined when calling getProductLabelValues.');
-        }
-
-        let headers = this.defaultHeaders;
-
-        // to determine the Accept header
-        let httpHeaderAccepts: string[] = [
-            'application/json'
-        ];
-        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
-        if (httpHeaderAcceptSelected !== undefined) {
-            headers = headers.set('Accept', httpHeaderAcceptSelected);
-        }
-
-        // to determine the Content-Type header
-        const consumes: string[] = [
-        ];
-
-            if (additionalHeaders) {
-                for(let pair of additionalHeaders) {
-                    headers = headers.set(pair[0], pair[1]);
-                }
-            }
-
-        const handle = this.httpClient.get<ApiResponseApiProductLabelValues>(`${this.configuration.basePath}/api/product/label/values/${encodeURIComponent(String(id))}`,
-            {
-                withCredentials: this.configuration.withCredentials,
-                headers: headers,
-                observe: observe,
-                reportProgress: reportProgress
-            }
-        );
-        if(typeof this.configuration.errorHandler === 'function') {
-          return handle.pipe(catchError(err => this.configuration.errorHandler(err, 'getProductLabelValues')));
-        }
-        return handle;
-    }
-
-
-  /**
    * Get labels for product by map.
    * 
    * @param map parameters map to set partial amount of parameters easily
@@ -3974,6 +3947,121 @@ export class ProductControllerService {
         );
         if(typeof this.configuration.errorHandler === 'function') {
           return handle.pipe(catchError(err => this.configuration.errorHandler(err, 'getProductLabels')));
+        }
+        return handle;
+    }
+
+
+  /**
+   * List feedback for a product label, with the details given by consumers by map.
+   * 
+   * @param map parameters map to set partial amount of parameters easily
+   * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+   * @param reportProgress flag to report request and response progress.
+   */
+  public listProductLabelFeedbacksForLabelByMap(
+    map: ListProductLabelFeedbacksForLabel.PartialParamMap,
+    observe?: 'body',
+    reportProgress?: boolean): Observable<ApiPaginatedResponseApiProductLabelFeedback>;
+  public listProductLabelFeedbacksForLabelByMap(
+    map: ListProductLabelFeedbacksForLabel.PartialParamMap,
+    observe?: 'response',
+    reportProgress?: boolean): Observable<HttpResponse<ApiPaginatedResponseApiProductLabelFeedback>>;
+  public listProductLabelFeedbacksForLabelByMap(
+    map: ListProductLabelFeedbacksForLabel.PartialParamMap,
+    observe?: 'events',
+    reportProgress?: boolean): Observable<HttpEvent<ApiPaginatedResponseApiProductLabelFeedback>>;
+  public listProductLabelFeedbacksForLabelByMap(
+    map: ListProductLabelFeedbacksForLabel.PartialParamMap,
+    observe: any = 'body',
+    reportProgress: boolean = false): Observable<any> {
+    return this.listProductLabelFeedbacksForLabel(
+      map.id,
+      map.type,
+      map.requestType,
+      map.limit,
+      map.offset,
+      map.sortBy,
+      map.sort,
+      observe,
+      reportProgress
+    );
+  }
+
+
+    /**
+     * List feedback for a product label, with the details given by consumers
+     * 
+     * @param id Label id
+     * @param type feedback type
+     * @param requestType Only count, only fetch, or return both values (if null)
+     * @param limit Number of records to return. Min: 1, default: 100
+     * @param offset Number of records to skip before returning. Default: 0, min: 0
+     * @param sortBy Column name to be sorted by, varies for each endpoint, default is id
+     * @param sort Direction of sorting (ASC or DESC). Default DESC.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public listProductLabelFeedbacksForLabel(id: number, type?: 'PRAISE' | 'PROPOSAL' | 'COMPLAINT', requestType?: 'COUNT' | 'FETCH', limit?: number, offset?: number, sortBy?: string, sort?: 'ASC' | 'DESC', observe?: 'body', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<ApiPaginatedResponseApiProductLabelFeedback>;
+    public listProductLabelFeedbacksForLabel(id: number, type?: 'PRAISE' | 'PROPOSAL' | 'COMPLAINT', requestType?: 'COUNT' | 'FETCH', limit?: number, offset?: number, sortBy?: string, sort?: 'ASC' | 'DESC', observe?: 'response', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<HttpResponse<ApiPaginatedResponseApiProductLabelFeedback>>;
+    public listProductLabelFeedbacksForLabel(id: number, type?: 'PRAISE' | 'PROPOSAL' | 'COMPLAINT', requestType?: 'COUNT' | 'FETCH', limit?: number, offset?: number, sortBy?: string, sort?: 'ASC' | 'DESC', observe?: 'events', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<HttpEvent<ApiPaginatedResponseApiProductLabelFeedback>>;
+    public listProductLabelFeedbacksForLabel(id: number, type?: 'PRAISE' | 'PROPOSAL' | 'COMPLAINT', requestType?: 'COUNT' | 'FETCH', limit?: number, offset?: number, sortBy?: string, sort?: 'ASC' | 'DESC', observe: any = 'body', reportProgress: boolean = false, additionalHeaders?: Array<Array<string>>): Observable<any> {
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling listProductLabelFeedbacksForLabel.');
+        }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (type !== undefined && type !== null) {
+            queryParameters = queryParameters.set('type', <any>type);
+        }
+        if (requestType !== undefined && requestType !== null) {
+            queryParameters = queryParameters.set('requestType', <any>requestType);
+        }
+        if (limit !== undefined && limit !== null) {
+            queryParameters = queryParameters.set('limit', <any>limit);
+        }
+        if (offset !== undefined && offset !== null) {
+            queryParameters = queryParameters.set('offset', <any>offset);
+        }
+        if (sortBy !== undefined && sortBy !== null) {
+            queryParameters = queryParameters.set('sortBy', <any>sortBy);
+        }
+        if (sort !== undefined && sort !== null) {
+            queryParameters = queryParameters.set('sort', <any>sort);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            'application/json'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected !== undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+            if (additionalHeaders) {
+                for(let pair of additionalHeaders) {
+                    headers = headers.set(pair[0], pair[1]);
+                }
+            }
+
+        const handle = this.httpClient.get<ApiPaginatedResponseApiProductLabelFeedback>(`${this.configuration.basePath}/api/product/label/${encodeURIComponent(String(id))}/feedback/list`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+        if(typeof this.configuration.errorHandler === 'function') {
+          return handle.pipe(catchError(err => this.configuration.errorHandler(err, 'listProductLabelFeedbacksForLabel')));
         }
         return handle;
     }
@@ -4735,209 +4823,5 @@ export class ProductControllerService {
         }
         return handle;
     }
-
-
-  /**
-   * Update field values by map.
-   * 
-   * @param map parameters map to set partial amount of parameters easily
-   * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
-   * @param reportProgress flag to report request and response progress.
-   */
-  public updateProductLabelValuesByMap(
-    map: UpdateProductLabelValues.PartialParamMap,
-    observe?: 'body',
-    reportProgress?: boolean): Observable<ApiDefaultResponse>;
-  public updateProductLabelValuesByMap(
-    map: UpdateProductLabelValues.PartialParamMap,
-    observe?: 'response',
-    reportProgress?: boolean): Observable<HttpResponse<ApiDefaultResponse>>;
-  public updateProductLabelValuesByMap(
-    map: UpdateProductLabelValues.PartialParamMap,
-    observe?: 'events',
-    reportProgress?: boolean): Observable<HttpEvent<ApiDefaultResponse>>;
-  public updateProductLabelValuesByMap(
-    map: UpdateProductLabelValues.PartialParamMap,
-    observe: any = 'body',
-    reportProgress: boolean = false): Observable<any> {
-    return this.updateProductLabelValues(
-      map.ApiProductLabelUpdateValues,
-      observe,
-      reportProgress
-    );
-  }
-
-
-    /**
-     * Update field values
-     * 
-     * @param ApiProductLabelUpdateValues 
-     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
-     * @param reportProgress flag to report request and response progress.
-     */
-    public updateProductLabelValues(ApiProductLabelUpdateValues: ApiProductLabelUpdateValues, observe?: 'body', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<ApiDefaultResponse>;
-    public updateProductLabelValues(ApiProductLabelUpdateValues: ApiProductLabelUpdateValues, observe?: 'response', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<HttpResponse<ApiDefaultResponse>>;
-    public updateProductLabelValues(ApiProductLabelUpdateValues: ApiProductLabelUpdateValues, observe?: 'events', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<HttpEvent<ApiDefaultResponse>>;
-    public updateProductLabelValues(ApiProductLabelUpdateValues: ApiProductLabelUpdateValues, observe: any = 'body', reportProgress: boolean = false, additionalHeaders?: Array<Array<string>>): Observable<any> {
-        if (ApiProductLabelUpdateValues === null || ApiProductLabelUpdateValues === undefined) {
-            throw new Error('Required parameter ApiProductLabelUpdateValues was null or undefined when calling updateProductLabelValues.');
-        }
-
-        let headers = this.defaultHeaders;
-
-        // to determine the Accept header
-        let httpHeaderAccepts: string[] = [
-            'application/json'
-        ];
-        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
-        if (httpHeaderAcceptSelected !== undefined) {
-            headers = headers.set('Accept', httpHeaderAcceptSelected);
-        }
-
-        // to determine the Content-Type header
-        const consumes: string[] = [
-            'application/json'
-        ];
-        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
-        if (httpContentTypeSelected !== undefined) {
-            headers = headers.set('Content-Type', httpContentTypeSelected);
-        }
-
-            if (additionalHeaders) {
-                for(let pair of additionalHeaders) {
-                    headers = headers.set(pair[0], pair[1]);
-                }
-            }
-
-        const handle = this.httpClient.put<ApiDefaultResponse>(`${this.configuration.basePath}/api/product/label/values`,
-            ApiProductLabelUpdateValues,
-            {
-                withCredentials: this.configuration.withCredentials,
-                headers: headers,
-                observe: observe,
-                reportProgress: reportProgress
-            }
-        );
-        if(typeof this.configuration.errorHandler === 'function') {
-          return handle.pipe(catchError(err => this.configuration.errorHandler(err, 'updateProductLabelValues')));
-        }
-        return handle;
-    }
-
-
-  /**
-   * List feedback for a product label, with the details given by consumers by map.
-   * 
-   * @param map parameters map to set partial amount of parameters easily
-   * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
-   * @param reportProgress flag to report request and response progress.
-   */
-  public listProductLabelFeedbacksForLabelByMap(
-    map: ListProductLabelFeedbacksForLabel.PartialParamMap,
-    observe?: 'body',
-    reportProgress?: boolean): Observable<ApiPaginatedResponseApiProductLabelFeedback>;
-  public listProductLabelFeedbacksForLabelByMap(
-    map: ListProductLabelFeedbacksForLabel.PartialParamMap,
-    observe?: 'response',
-    reportProgress?: boolean): Observable<HttpResponse<ApiPaginatedResponseApiProductLabelFeedback>>;
-  public listProductLabelFeedbacksForLabelByMap(
-    map: ListProductLabelFeedbacksForLabel.PartialParamMap,
-    observe?: 'events',
-    reportProgress?: boolean): Observable<HttpEvent<ApiPaginatedResponseApiProductLabelFeedback>>;
-  public listProductLabelFeedbacksForLabelByMap(
-    map: ListProductLabelFeedbacksForLabel.PartialParamMap,
-    observe: any = 'body',
-    reportProgress: boolean = false): Observable<any> {
-    return this.listProductLabelFeedbacksForLabel(
-      map.id,
-      map.type,
-      map.requestType,
-      map.limit,
-      map.offset,
-      map.sortBy,
-      map.sort,
-      observe,
-      reportProgress
-    );
-  }
-
-
-    /**
-     * List feedback for a product label, with the details given by consumers
-     * 
-     * @param id Label id
-     * @param type feedback type
-     * @param requestType Only count, only fetch, or return both values (if null)
-     * @param limit Number of records to return. Min: 1, default: 100
-     * @param offset Number of records to skip before returning. Default: 0, min: 0
-     * @param sortBy Column name to be sorted by, varies for each endpoint, default is id
-     * @param sort Direction of sorting (ASC or DESC). Default DESC.
-     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
-     * @param reportProgress flag to report request and response progress.
-     */
-    public listProductLabelFeedbacksForLabel(id: number, type?: 'PRAISE' | 'PROPOSAL' | 'COMPLAINT', requestType?: 'COUNT' | 'FETCH', limit?: number, offset?: number, sortBy?: string, sort?: 'ASC' | 'DESC', observe?: 'body', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<ApiPaginatedResponseApiProductLabelFeedback>;
-    public listProductLabelFeedbacksForLabel(id: number, type?: 'PRAISE' | 'PROPOSAL' | 'COMPLAINT', requestType?: 'COUNT' | 'FETCH', limit?: number, offset?: number, sortBy?: string, sort?: 'ASC' | 'DESC', observe?: 'response', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<HttpResponse<ApiPaginatedResponseApiProductLabelFeedback>>;
-    public listProductLabelFeedbacksForLabel(id: number, type?: 'PRAISE' | 'PROPOSAL' | 'COMPLAINT', requestType?: 'COUNT' | 'FETCH', limit?: number, offset?: number, sortBy?: string, sort?: 'ASC' | 'DESC', observe?: 'events', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<HttpEvent<ApiPaginatedResponseApiProductLabelFeedback>>;
-    public listProductLabelFeedbacksForLabel(id: number, type?: 'PRAISE' | 'PROPOSAL' | 'COMPLAINT', requestType?: 'COUNT' | 'FETCH', limit?: number, offset?: number, sortBy?: string, sort?: 'ASC' | 'DESC', observe: any = 'body', reportProgress: boolean = false, additionalHeaders?: Array<Array<string>>): Observable<any> {
-        if (id === null || id === undefined) {
-            throw new Error('Required parameter id was null or undefined when calling listProductLabelFeedbacksForLabel.');
-        }
-
-        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
-        if (type !== undefined && type !== null) {
-            queryParameters = queryParameters.set('type', <any>type);
-        }
-        if (requestType !== undefined && requestType !== null) {
-            queryParameters = queryParameters.set('requestType', <any>requestType);
-        }
-        if (limit !== undefined && limit !== null) {
-            queryParameters = queryParameters.set('limit', <any>limit);
-        }
-        if (offset !== undefined && offset !== null) {
-            queryParameters = queryParameters.set('offset', <any>offset);
-        }
-        if (sortBy !== undefined && sortBy !== null) {
-            queryParameters = queryParameters.set('sortBy', <any>sortBy);
-        }
-        if (sort !== undefined && sort !== null) {
-            queryParameters = queryParameters.set('sort', <any>sort);
-        }
-
-        let headers = this.defaultHeaders;
-
-        // to determine the Accept header
-        let httpHeaderAccepts: string[] = [
-            'application/json'
-        ];
-        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
-        if (httpHeaderAcceptSelected !== undefined) {
-            headers = headers.set('Accept', httpHeaderAcceptSelected);
-        }
-
-        // to determine the Content-Type header
-        const consumes: string[] = [
-        ];
-
-            if (additionalHeaders) {
-                for(let pair of additionalHeaders) {
-                    headers = headers.set(pair[0], pair[1]);
-                }
-            }
-
-        const handle = this.httpClient.get<ApiPaginatedResponseApiProductLabelFeedback>(`${this.configuration.basePath}/api/product/label/${encodeURIComponent(String(id))}/feedback/list`,
-            {
-                params: queryParameters,
-                withCredentials: this.configuration.withCredentials,
-                headers: headers,
-                observe: observe,
-                reportProgress: reportProgress
-            }
-        );
-        if(typeof this.configuration.errorHandler === 'function') {
-          return handle.pipe(catchError(err => this.configuration.errorHandler(err, 'listProductLabelFeedbacksForLabel')));
-        }
-        return handle;
-    }
-
 
 }

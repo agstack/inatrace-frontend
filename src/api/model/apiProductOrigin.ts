@@ -27,13 +27,13 @@ import { ApiLocation } from './apiLocation';
 
 export interface ApiProductOrigin { 
     /**
-     * origin - text and quantity input - Briefly describe where the product or its ingredients are produced
-     */
-    text?: string;
-    /**
      * origin - farmer location
      */
     locations?: Array<ApiLocation>;
+    /**
+     * origin - text and quantity input - Briefly describe where the product or its ingredients are produced
+     */
+    text?: string;
 }
 
 /**
@@ -45,13 +45,13 @@ export namespace ApiProductOrigin {
      */
     export enum Properties {
         /**
-         * origin - text and quantity input - Briefly describe where the product or its ingredients are produced
-         */
-        text = 'text',
-        /**
          * origin - farmer location
          */
-        locations = 'locations'
+        locations = 'locations',
+        /**
+         * origin - text and quantity input - Briefly describe where the product or its ingredients are produced
+         */
+        text = 'text'
     }
 
 
@@ -60,17 +60,6 @@ export namespace ApiProductOrigin {
             metadata: formMetadata,
             classname: 'ApiProductOrigin',
             vars: [
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'text',
-                    classname: 'ApiProductOrigin',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
                 {
                     metadata: ApiLocation.formMetadata,
                     isReadOnly: false,
@@ -83,13 +72,24 @@ export namespace ApiProductOrigin {
                     isListContainer: true,
                     complexType: 'ApiLocation'
                 },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'text',
+                    classname: 'ApiProductOrigin',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
             ],
             validators: {
+                locations: [
+                ],
                 text: [
                         ['minlength', 0],
                         ['maxlength', 2000],
-                ],
-                locations: [
                 ],
             }
         }
@@ -98,10 +98,10 @@ export namespace ApiProductOrigin {
   // export const ApiProductOriginValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               text: {
+  //               locations: {
   //                   validators: []
   //               },
-  //               locations: {
+  //               text: {
   //                   validators: []
   //               },
   //     }

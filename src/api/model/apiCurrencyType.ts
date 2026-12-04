@@ -26,18 +26,18 @@
 
 export interface ApiCurrencyType { 
     /**
+     * code
+     */
+    code: string;
+    enabled?: boolean;
+    /**
      * Entity id
      */
     id?: number;
     /**
-     * code
-     */
-    code: string;
-    /**
      * label
      */
     label: string;
-    enabled?: boolean;
 }
 
 /**
@@ -49,18 +49,18 @@ export namespace ApiCurrencyType {
      */
     export enum Properties {
         /**
+         * code
+         */
+        code = 'code',
+        enabled = 'enabled',
+        /**
          * Entity id
          */
         id = 'id',
         /**
-         * code
-         */
-        code = 'code',
-        /**
          * label
          */
-        label = 'label',
-        enabled = 'enabled'
+        label = 'label'
     }
 
 
@@ -72,30 +72,8 @@ export namespace ApiCurrencyType {
                 {
                     isReadOnly: false,
                     isEnum: false,
-                    required: false,
-                    name: 'id',
-                    classname: 'ApiCurrencyType',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
                     required: true,
                     name: 'code',
-                    classname: 'ApiCurrencyType',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: true,
-                    name: 'label',
                     classname: 'ApiCurrencyType',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -113,17 +91,39 @@ export namespace ApiCurrencyType {
                     isListContainer: false,
                     complexType: ''
                 },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'id',
+                    classname: 'ApiCurrencyType',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: true,
+                    name: 'label',
+                    classname: 'ApiCurrencyType',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
             ],
             validators: {
-                id: [
-                ],
                 code: [
                         ['required'],
                 ],
+                enabled: [
+                ],
+                id: [
+                ],
                 label: [
                         ['required'],
-                ],
-                enabled: [
                 ],
             }
         }
@@ -132,16 +132,16 @@ export namespace ApiCurrencyType {
   // export const ApiCurrencyTypeValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
-  //                   validators: []
-  //               },
   //               code: {
   //                   validators: []
   //               },
-  //               label: {
+  //               enabled: {
   //                   validators: []
   //               },
-  //               enabled: {
+  //               id: {
+  //                   validators: []
+  //               },
+  //               label: {
   //                   validators: []
   //               },
   //     }

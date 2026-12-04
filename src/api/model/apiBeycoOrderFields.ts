@@ -28,26 +28,26 @@ import { ApiBeycoPortOfExport } from './apiBeycoPortOfExport';
 
 export interface ApiBeycoOrderFields { 
     /**
+     * When order is available
+     */
+    availableAt?: Date;
+    /**
      * Entity id
      */
     id?: number;
     /**
-     * Title of Beyco coffee order
+     * Array of coffee orders
      */
-    title?: string;
+    offerCoffees?: Array<ApiBeycoOrderCoffees>;
+    portOfExport?: ApiBeycoPortOfExport;
     /**
      * Privacy of order
      */
     privacy?: ApiBeycoOrderFields.PrivacyEnum;
     /**
-     * Array of coffee orders
+     * Title of Beyco coffee order
      */
-    offerCoffees?: Array<ApiBeycoOrderCoffees>;
-    /**
-     * When order is available
-     */
-    availableAt?: Date;
-    portOfExport?: ApiBeycoPortOfExport;
+    title?: string;
 }
 
 /**
@@ -59,26 +59,26 @@ export namespace ApiBeycoOrderFields {
      */
     export enum Properties {
         /**
+         * When order is available
+         */
+        availableAt = 'availableAt',
+        /**
          * Entity id
          */
         id = 'id',
         /**
-         * Title of Beyco coffee order
+         * Array of coffee orders
          */
-        title = 'title',
+        offerCoffees = 'offerCoffees',
+        portOfExport = 'portOfExport',
         /**
          * Privacy of order
          */
         privacy = 'privacy',
         /**
-         * Array of coffee orders
+         * Title of Beyco coffee order
          */
-        offerCoffees = 'offerCoffees',
-        /**
-         * When order is available
-         */
-        availableAt = 'availableAt',
-        portOfExport = 'portOfExport'
+        title = 'title'
     }
 
     /**
@@ -103,9 +103,9 @@ export namespace ApiBeycoOrderFields {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'id',
+                    name: 'availableAt',
                     classname: 'ApiBeycoOrderFields',
-                    dataType: 'number',
+                    dataType: 'Date',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -114,21 +114,9 @@ export namespace ApiBeycoOrderFields {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'title',
+                    name: 'id',
                     classname: 'ApiBeycoOrderFields',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: true,
-                    datatypeWithEnum: 'ApiBeycoOrderFields.PrivacyEnum',
-                    required: false,
-                    name: 'privacy',
-                    classname: 'ApiBeycoOrderFields',
-                    dataType: 'string',
+                    dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -146,17 +134,6 @@ export namespace ApiBeycoOrderFields {
                     complexType: 'ApiBeycoOrderCoffees'
                 },
                 {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'availableAt',
-                    classname: 'ApiBeycoOrderFields',
-                    dataType: 'Date',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
                     metadata: ApiBeycoPortOfExport.formMetadata,
                     isReadOnly: false,
                     isEnum: false,
@@ -168,21 +145,44 @@ export namespace ApiBeycoOrderFields {
                     isListContainer: false,
                     complexType: 'ApiBeycoPortOfExport'
                 },
+                {
+                    isReadOnly: false,
+                    isEnum: true,
+                    datatypeWithEnum: 'ApiBeycoOrderFields.PrivacyEnum',
+                    required: false,
+                    name: 'privacy',
+                    classname: 'ApiBeycoOrderFields',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'title',
+                    classname: 'ApiBeycoOrderFields',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
             ],
             validators: {
+                availableAt: [
+                ],
                 id: [
+                ],
+                offerCoffees: [
+                ],
+                portOfExport: [
+                ],
+                privacy: [
                 ],
                 title: [
                         ['minlength', 1],
                         ['maxlength', 70],
-                ],
-                privacy: [
-                ],
-                offerCoffees: [
-                ],
-                availableAt: [
-                ],
-                portOfExport: [
                 ],
             }
         }
@@ -191,22 +191,22 @@ export namespace ApiBeycoOrderFields {
   // export const ApiBeycoOrderFieldsValidationScheme = {
   //     validators: [],
   //     fields: {
+  //               availableAt: {
+  //                   validators: []
+  //               },
   //               id: {
-  //                   validators: []
-  //               },
-  //               title: {
-  //                   validators: []
-  //               },
-  //               privacy: {
   //                   validators: []
   //               },
   //               offerCoffees: {
   //                   validators: []
   //               },
-  //               availableAt: {
+  //               portOfExport: {
   //                   validators: []
   //               },
-  //               portOfExport: {
+  //               privacy: {
+  //                   validators: []
+  //               },
+  //               title: {
   //                   validators: []
   //               },
   //     }

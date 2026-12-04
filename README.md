@@ -22,20 +22,22 @@ manage farmers.
 ```bash
 nvm use                   # Node 26, from .nvmrc
 npm install
-npm run generate-api      # generates the API client from the Java backend
+npm run generate-api      # regenerates the committed API client from api-contract/
 npm run dev               # http://localhost:4200
 ```
 
-`npm run generate-api` needs the backend running, and the dev server needs an
-`environment.dev.ts`. Both are covered in
+`npm run generate-api` reads the pinned contract in `api-contract/` and needs no
+running backend; `npm run check:api` verifies the committed client without
+writing. For local work against a live backend, use `npm run generate-api:live`.
+The dev server needs an `environment.dev.ts`. Both are covered in
 [docs/getting-started.md](docs/getting-started.md).
 
-Generate the farmer import confirmation client from the reviewed backend contract with:
+Generate the farmer import confirmation client from the same pinned contract with:
 
 ```bash
-node scripts/generate-farmer-import-api.js ../inatrace-backend/docs/api-contract/openapi.json
-node scripts/generate-farmer-import-api.js --check ../inatrace-backend/docs/api-contract/openapi.json
-node scripts/test-farmer-import-api.js ../inatrace-backend/docs/api-contract/openapi.json
+node scripts/generate-farmer-import-api.js api-contract/openapi.json
+node scripts/generate-farmer-import-api.js --check api-contract/openapi.json
+node scripts/test-farmer-import-api.js api-contract/openapi.json
 ```
 
 This focused generator extracts the import and two confirmation operations and produces their

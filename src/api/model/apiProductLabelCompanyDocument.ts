@@ -23,36 +23,36 @@ import { ApiDocument } from './apiDocument';
 
 
 export interface ApiProductLabelCompanyDocument { 
-    /**
-     * Entity id
-     */
-    id?: number;
-    /**
-     * type of the document (link, file)
-     */
-    type?: ApiProductLabelCompanyDocument.TypeEnum;
+    active?: boolean;
     /**
      * document category
      */
     category?: ApiProductLabelCompanyDocument.CategoryEnum;
     /**
-     * name
-     */
-    name?: string;
-    /**
      * description of this document
      */
     description?: string;
+    document?: ApiDocument;
+    /**
+     * Entity id
+     */
+    id?: number;
+    /**
+     * link
+     */
+    link?: string;
+    /**
+     * name
+     */
+    name?: string;
     /**
      * quote of this document
      */
     quote?: string;
     /**
-     * link
+     * type of the document (link, file)
      */
-    link?: string;
-    document?: ApiDocument;
-    active?: boolean;
+    type?: ApiProductLabelCompanyDocument.TypeEnum;
 }
 
 /**
@@ -63,44 +63,36 @@ export namespace ApiProductLabelCompanyDocument {
      * All properties of ApiProductLabelCompanyDocument.
      */
     export enum Properties {
-        /**
-         * Entity id
-         */
-        id = 'id',
-        /**
-         * type of the document (link, file)
-         */
-        type = 'type',
+        active = 'active',
         /**
          * document category
          */
         category = 'category',
         /**
-         * name
-         */
-        name = 'name',
-        /**
          * description of this document
          */
         description = 'description',
+        document = 'document',
+        /**
+         * Entity id
+         */
+        id = 'id',
+        /**
+         * link
+         */
+        link = 'link',
+        /**
+         * name
+         */
+        name = 'name',
         /**
          * quote of this document
          */
         quote = 'quote',
         /**
-         * link
+         * type of the document (link, file)
          */
-        link = 'link',
-        document = 'document',
-        active = 'active'
-    }
-
-    /**
-     * All possible values of type.
-     */
-    export enum TypeEnum {
-        LINK = 'LINK',
-        FILE = 'FILE'
+        type = 'type'
     }
 
     /**
@@ -110,6 +102,14 @@ export namespace ApiProductLabelCompanyDocument {
         VIDEO = 'VIDEO',
         PRODUCTIONRECORD = 'PRODUCTION_RECORD',
         MEETTHEFARMER = 'MEET_THE_FARMER'
+    }
+
+    /**
+     * All possible values of type.
+     */
+    export enum TypeEnum {
+        LINK = 'LINK',
+        FILE = 'FILE'
     }
 
 
@@ -122,21 +122,9 @@ export namespace ApiProductLabelCompanyDocument {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'id',
+                    name: 'active',
                     classname: 'ApiProductLabelCompanyDocument',
-                    dataType: 'number',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: true,
-                    datatypeWithEnum: 'ApiProductLabelCompanyDocument.TypeEnum',
-                    required: false,
-                    name: 'type',
-                    classname: 'ApiProductLabelCompanyDocument',
-                    dataType: 'string',
+                    dataType: 'boolean',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -157,40 +145,7 @@ export namespace ApiProductLabelCompanyDocument {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'name',
-                    classname: 'ApiProductLabelCompanyDocument',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
                     name: 'description',
-                    classname: 'ApiProductLabelCompanyDocument',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'quote',
-                    classname: 'ApiProductLabelCompanyDocument',
-                    dataType: 'string',
-                    isPrimitiveType: true,
-                    isListContainer: false,
-                    complexType: ''
-                },
-                {
-                    isReadOnly: false,
-                    isEnum: false,
-                    required: false,
-                    name: 'link',
                     classname: 'ApiProductLabelCompanyDocument',
                     dataType: 'string',
                     isPrimitiveType: true,
@@ -213,26 +168,77 @@ export namespace ApiProductLabelCompanyDocument {
                     isReadOnly: false,
                     isEnum: false,
                     required: false,
-                    name: 'active',
+                    name: 'id',
                     classname: 'ApiProductLabelCompanyDocument',
-                    dataType: 'boolean',
+                    dataType: 'number',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'link',
+                    classname: 'ApiProductLabelCompanyDocument',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'name',
+                    classname: 'ApiProductLabelCompanyDocument',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'quote',
+                    classname: 'ApiProductLabelCompanyDocument',
+                    dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: true,
+                    datatypeWithEnum: 'ApiProductLabelCompanyDocument.TypeEnum',
+                    required: false,
+                    name: 'type',
+                    classname: 'ApiProductLabelCompanyDocument',
+                    dataType: 'string',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
                 },
             ],
             validators: {
-                id: [
-                ],
-                type: [
+                active: [
                 ],
                 category: [
                 ],
-                name: [
+                description: [
                         ['minlength', 0],
                         ['maxlength', 255],
                 ],
-                description: [
+                document: [
+                ],
+                id: [
+                ],
+                link: [
+                        ['minlength', 0],
+                        ['maxlength', 255],
+                ],
+                name: [
                         ['minlength', 0],
                         ['maxlength', 255],
                 ],
@@ -240,13 +246,7 @@ export namespace ApiProductLabelCompanyDocument {
                         ['minlength', 0],
                         ['maxlength', 2000],
                 ],
-                link: [
-                        ['minlength', 0],
-                        ['maxlength', 255],
-                ],
-                document: [
-                ],
-                active: [
+                type: [
                 ],
             }
         }
@@ -255,31 +255,31 @@ export namespace ApiProductLabelCompanyDocument {
   // export const ApiProductLabelCompanyDocumentValidationScheme = {
   //     validators: [],
   //     fields: {
-  //               id: {
-  //                   validators: []
-  //               },
-  //               type: {
+  //               active: {
   //                   validators: []
   //               },
   //               category: {
   //                   validators: []
   //               },
-  //               name: {
-  //                   validators: []
-  //               },
   //               description: {
-  //                   validators: []
-  //               },
-  //               quote: {
-  //                   validators: []
-  //               },
-  //               link: {
   //                   validators: []
   //               },
   //               document: {
   //                   validators: []
   //               },
-  //               active: {
+  //               id: {
+  //                   validators: []
+  //               },
+  //               link: {
+  //                   validators: []
+  //               },
+  //               name: {
+  //                   validators: []
+  //               },
+  //               quote: {
+  //                   validators: []
+  //               },
+  //               type: {
   //                   validators: []
   //               },
   //     }
