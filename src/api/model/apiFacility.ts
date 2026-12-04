@@ -41,6 +41,10 @@ export interface ApiFacility {
      */
     name?: string;
     /**
+     * Company-configured display order; null means the default category/name order
+     */
+    displayOrder?: number;
+    /**
      * Is collection facility
      */
     isCollectionFacility?: boolean;
@@ -80,15 +84,15 @@ export interface ApiFacility {
     company?: ApiCompanyBase;
     facilityType?: ApiFacilityType;
     /**
-     * List of semi product ID's for this facility
+     * List of semi product IDs for this facility. Omit on update to preserve associations; send an empty list to clear them.
      */
     facilitySemiProductList?: Array<ApiSemiProduct>;
     /**
-     * List of final product ID's for this facility
+     * List of final product IDs for this facility. Omit on update to preserve associations; send an empty list to clear them.
      */
     facilityFinalProducts?: Array<ApiFinalProduct>;
     /**
-     * List of value chains for this facility
+     * List of value chains for this facility. Omit on update to preserve associations; send an empty list to clear them.
      */
     facilityValueChains?: Array<ApiValueChain>;
     /**
@@ -114,6 +118,10 @@ export namespace ApiFacility {
          * Facility name
          */
         name = 'name',
+        /**
+         * Company-configured display order; null means the default category/name order
+         */
+        displayOrder = 'displayOrder',
         /**
          * Is collection facility
          */
@@ -154,15 +162,15 @@ export namespace ApiFacility {
         company = 'company',
         facilityType = 'facilityType',
         /**
-         * List of semi product ID's for this facility
+         * List of semi product IDs for this facility. Omit on update to preserve associations; send an empty list to clear them.
          */
         facilitySemiProductList = 'facilitySemiProductList',
         /**
-         * List of final product ID's for this facility
+         * List of final product IDs for this facility. Omit on update to preserve associations; send an empty list to clear them.
          */
         facilityFinalProducts = 'facilityFinalProducts',
         /**
-         * List of value chains for this facility
+         * List of value chains for this facility. Omit on update to preserve associations; send an empty list to clear them.
          */
         facilityValueChains = 'facilityValueChains',
         /**
@@ -196,6 +204,17 @@ export namespace ApiFacility {
                     name: 'name',
                     classname: 'ApiFacility',
                     dataType: 'string',
+                    isPrimitiveType: true,
+                    isListContainer: false,
+                    complexType: ''
+                },
+                {
+                    isReadOnly: false,
+                    isEnum: false,
+                    required: false,
+                    name: 'displayOrder',
+                    classname: 'ApiFacility',
+                    dataType: 'number',
                     isPrimitiveType: true,
                     isListContainer: false,
                     complexType: ''
@@ -400,6 +419,8 @@ export namespace ApiFacility {
                 ],
                 name: [
                 ],
+                displayOrder: [
+                ],
                 isCollectionFacility: [
                 ],
                 isPublic: [
@@ -445,6 +466,9 @@ export namespace ApiFacility {
   //                   validators: []
   //               },
   //               name: {
+  //                   validators: []
+  //               },
+  //               displayOrder: {
   //                   validators: []
   //               },
   //               isCollectionFacility: {

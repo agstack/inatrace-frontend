@@ -1,8 +1,61 @@
-@if (facilities$ | async; as facilities) {
+@if (facilities$ | async) {
   <div class="container container--bare">
-    @if (categoryOne.length > 0) {
+    @if (canReorder && displayedFacilities.length > 1 && !reordering) {
+      <div class="reorder-trigger">
+        <button type="button" class="btn btn-white" (click)="startReorder()"
+          i18n="@@stockProcessingFacilityList.reorder.button">
+          Reorder facilities
+        </button>
+      </div>
+    }
+
+    @if (reordering) {
+      <div class="reorder-panel">
+        <div class="reorder-panel__header">
+          <div class="reorder-panel__title" i18n="@@stockProcessingFacilityList.reorder.title">
+            Reorder facilities
+          </div>
+          <div class="reorder-panel__hint" i18n="@@stockProcessingFacilityList.reorder.hint">
+            Use the arrows to set the order in which the facility cards appear.
+          </div>
+        </div>
+
+        <div class="reorder-list">
+          @for (facility of draftOrder; track facility.id; let i = $index) {
+            <div class="reorder-row">
+              <span class="reorder-row__index">{{ i + 1 }}</span>
+              <span class="reorder-row__name">{{ facility.name }}</span>
+              @if (facility.facilityType?.label) {
+                <span class="reorder-row__type">{{ facility.facilityType.label }}</span>
+              }
+              <span class="reorder-row__actions">
+                <button type="button" class="btn btn-white btn-sm" [disabled]="i === 0"
+                  (click)="moveFacility(i, -1)"
+                  i18n-aria-label="@@stockProcessingFacilityList.reorder.moveUp"
+                  aria-label="Move up">↑</button>
+                <button type="button" class="btn btn-white btn-sm" [disabled]="i === draftOrder.length - 1"
+                  (click)="moveFacility(i, 1)"
+                  i18n-aria-label="@@stockProcessingFacilityList.reorder.moveDown"
+                  aria-label="Move down">↓</button>
+              </span>
+            </div>
+          }
+        </div>
+
+        <div class="reorder-panel__actions">
+          <button type="button" class="btn btn-white" (click)="cancelReorder()"
+            i18n="@@stockProcessingFacilityList.reorder.cancel">
+            Cancel
+          </button>
+          <button type="button" class="btn btn-solid" [disabled]="savingOrder" (click)="saveOrder()"
+            i18n="@@stockProcessingFacilityList.reorder.save">
+            Save order
+          </button>
+        </div>
+      </div>
+    } @else {
       <div class="row" style="margin-top: 30px;">
-        @for (facility of categoryOne; track facility; let i = $index) {
+        @for (facility of displayedFacilities; track facility.id; let i = $index) {
           <div class="col-md-6 col-lg-4 col--bare">
             <app-facility-card [facility]="facility"
               [indexInList]="i"
@@ -13,72 +66,11 @@
         }
       </div>
     }
-    @if (categoryTwo.length > 0) {
-      <div class="row" style="margin-top: 30px;">
-        @for (facility of categoryTwo; track facility; let i = $index) {
-          <div class="col-md-6 col-lg-4 col--bare">
-            <app-facility-card [facility]="facility"
-              [indexInList]="i"
-              [companyId]="companyId"
-            [actions]="processingActions"></app-facility-card>
-          </div>
-        }
-      </div>
-    }
-    @if (categoryThree.length > 0) {
-      <div class="row" style="margin-top: 30px;">
-        @for (facility of categoryThree; track facility; let i = $index) {
-          <div class="col-md-6 col-lg-4 col--bare">
-            <app-facility-card [facility]="facility"
-              [indexInList]="i"
-              [companyId]="companyId"
-            [actions]="processingActions"></app-facility-card>
-          </div>
-        }
-      </div>
-    }
-    @if (categoryFour.length > 0) {
-      <div class="row" style="margin-top: 30px;">
-        @for (facility of categoryFour; track facility; let i = $index) {
-          <div class="col-md-6 col-lg-4 col--bare">
-            <app-facility-card [facility]="facility"
-              [indexInList]="i"
-              [companyId]="companyId"
-            [actions]="processingActions"></app-facility-card>
-          </div>
-        }
-      </div>
-    }
-    @if (categoryFive.length > 0) {
-      <div class="row" style="margin-top: 30px;">
-        @for (facility of categoryFive; track facility; let i = $index) {
-          <div class="col-md-6 col-lg-4 col--bare">
-            <app-facility-card [facility]="facility"
-              [indexInList]="i"
-              [companyId]="companyId"
-            [actions]="processingActions"></app-facility-card>
-          </div>
-        }
-      </div>
-    }
-    @if (categoryOther.length > 0) {
-      <div class="row" style="margin-top: 30px;">
-        @for (facility of categoryOther; track facility; let i = $index) {
-          <div class="col-md-6 col-lg-4 col--bare">
-            <app-facility-card [facility]="facility"
-              [indexInList]="i"
-              [companyId]="companyId"
-            [actions]="processingActions"></app-facility-card>
-          </div>
-        }
-      </div>
-    }
   </div>
-  @if (facilities && facilities.items && facilities.items.length === 0) {
-    <div
-      class="no-list-results"
-      i18n="@@productLabelStockProcessingFacilityList.noFacilities">
-    No facilities
-  </div>
+
+  @if (!reordering && displayedFacilities.length === 0) {
+    <div class="no-list-results" i18n="@@productLabelStockProcessingFacilityList.noFacilities">
+      No facilities
+    </div>
   }
 }

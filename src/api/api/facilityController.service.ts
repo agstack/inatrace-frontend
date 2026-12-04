@@ -22,7 +22,8 @@
 import { Inject, Injectable, Optional }                      from '@angular/core';
 import { ValidatorFn, Validators } from '@angular/forms';
 
-import { HttpClient, HttpHeaders, HttpParams, HttpResponse, HttpEvent }                           from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams,
+         HttpResponse, HttpEvent }                           from '@angular/common/http';
 import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
 import { Observable }                                        from 'rxjs';
@@ -30,9 +31,11 @@ import { catchError }                                        from 'rxjs/operator
 
 import { ApiDefaultResponse } from '../model/apiDefaultResponse';
 import { ApiFacility } from '../model/apiFacility';
+import { ApiFacilityOrderRequest } from '../model/apiFacilityOrderRequest';
 import { ApiPaginatedResponseApiFacility } from '../model/apiPaginatedResponseApiFacility';
 import { ApiResponseApiBaseEntity } from '../model/apiResponseApiBaseEntity';
 import { ApiResponseApiFacility } from '../model/apiResponseApiFacility';
+import { ApiResponseListApiFacility } from '../model/apiResponseListApiFacility';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
@@ -646,6 +649,47 @@ export namespace ListFacilitiesByCompany {
       sortBy: [
       ],
       sort: [
+      ],
+    };
+}
+
+/**
+ * Namespace for reorderFacilities.
+ */
+export namespace ReorderFacilities {
+    /**
+     * Parameter map for reorderFacilities.
+     */
+    export interface PartialParamMap {
+      /**
+       * Company ID
+       */
+      companyId: number;
+      ApiFacilityOrderRequest: ApiFacilityOrderRequest;
+      language?: 'EN' | 'DE' | 'RW' | 'ES';
+    }
+
+    /**
+     * Enumeration of all parameters for reorderFacilities.
+     */
+    export enum Parameters {
+      /**
+       * Company ID
+       */
+      companyId = 'companyId',
+      ApiFacilityOrderRequest = 'ApiFacilityOrderRequest',
+      language = 'language'
+    }
+
+    /**
+     * A map of tuples with error name and `ValidatorFn` for each parameter of reorderFacilities
+     * that does not have an own model.
+     */
+    export const ParamValidators: {[K in keyof ReorderFacilities.PartialParamMap]?: [string, ValidatorFn][]} = {
+      companyId: [
+              ['required', Validators.required],
+      ],
+      language: [
       ],
     };
 }
@@ -1672,6 +1716,104 @@ export class FacilityControllerService {
         );
         if(typeof this.configuration.errorHandler === 'function') {
           return handle.pipe(catchError(err => this.configuration.errorHandler(err, 'listFacilitiesByCompany')));
+        }
+        return handle;
+    }
+
+
+  /**
+   * Update the display order of the company&#39;s active facilities by map.
+   *
+   * @param map parameters map to set partial amount of parameters easily
+   * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+   * @param reportProgress flag to report request and response progress.
+   */
+  public reorderFacilitiesByMap(
+    map: ReorderFacilities.PartialParamMap,
+    observe?: 'body',
+    reportProgress?: boolean): Observable<ApiResponseListApiFacility>;
+  public reorderFacilitiesByMap(
+    map: ReorderFacilities.PartialParamMap,
+    observe?: 'response',
+    reportProgress?: boolean): Observable<HttpResponse<ApiResponseListApiFacility>>;
+  public reorderFacilitiesByMap(
+    map: ReorderFacilities.PartialParamMap,
+    observe?: 'events',
+    reportProgress?: boolean): Observable<HttpEvent<ApiResponseListApiFacility>>;
+  public reorderFacilitiesByMap(
+    map: ReorderFacilities.PartialParamMap,
+    observe: any = 'body',
+    reportProgress: boolean = false): Observable<any> {
+    return this.reorderFacilities(
+      map.companyId,
+      map.ApiFacilityOrderRequest,
+      map.language,
+      observe,
+      reportProgress
+    );
+  }
+
+
+    /**
+     * Update the display order of the company&#39;s active facilities
+     *
+     * @param companyId Company ID
+     * @param ApiFacilityOrderRequest
+     * @param language
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public reorderFacilities(companyId: number, ApiFacilityOrderRequest: ApiFacilityOrderRequest, language?: 'EN' | 'DE' | 'RW' | 'ES', observe?: 'body', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<ApiResponseListApiFacility>;
+    public reorderFacilities(companyId: number, ApiFacilityOrderRequest: ApiFacilityOrderRequest, language?: 'EN' | 'DE' | 'RW' | 'ES', observe?: 'response', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<HttpResponse<ApiResponseListApiFacility>>;
+    public reorderFacilities(companyId: number, ApiFacilityOrderRequest: ApiFacilityOrderRequest, language?: 'EN' | 'DE' | 'RW' | 'ES', observe?: 'events', reportProgress?: boolean, additionalHeaders?: Array<Array<string>>): Observable<HttpEvent<ApiResponseListApiFacility>>;
+    public reorderFacilities(companyId: number, ApiFacilityOrderRequest: ApiFacilityOrderRequest, language?: 'EN' | 'DE' | 'RW' | 'ES', observe: any = 'body', reportProgress: boolean = false, additionalHeaders?: Array<Array<string>>): Observable<any> {
+        if (companyId === null || companyId === undefined) {
+            throw new Error('Required parameter companyId was null or undefined when calling reorderFacilities.');
+        }
+        if (ApiFacilityOrderRequest === null || ApiFacilityOrderRequest === undefined) {
+            throw new Error('Required parameter ApiFacilityOrderRequest was null or undefined when calling reorderFacilities.');
+        }
+
+        let headers = this.defaultHeaders;
+        if (language !== undefined && language !== null) {
+            headers = headers.set('language', String(language));
+        }
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            'application/json'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected !== undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected !== undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+            if (additionalHeaders) {
+                for(let pair of additionalHeaders) {
+                    headers = headers.set(pair[0], pair[1]);
+                }
+            }
+
+        const handle = this.httpClient.put<ApiResponseListApiFacility>(`${this.configuration.basePath}/api/chain/facility/order/company/${encodeURIComponent(String(companyId))}`,
+            ApiFacilityOrderRequest,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+        if(typeof this.configuration.errorHandler === 'function') {
+          return handle.pipe(catchError(err => this.configuration.errorHandler(err, 'reorderFacilities')));
         }
         return handle;
     }

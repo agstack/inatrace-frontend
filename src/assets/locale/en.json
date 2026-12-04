@@ -3344,6 +3344,17 @@
     "guidedTour.allStockSection.allStockSubmenu": "In the 'all stock' submenu you find all products available in your facilities and can access the batch history, Geo data and generated QR Codes.",
     "guidedTour.allStockSection.selectFacility": "Here you select the facility your (semi-) product is currently located in.",
     "frontPage.unavailable.title": "Product page unavailable",
-    "frontPage.unavailable.message": "This product page could not be loaded. Please try again later."
+    "frontPage.unavailable.message": "This product page could not be loaded. Please try again later.",
+    "stockProcessingFacilityList.reorder.button": "Reorder facilities",
+    "stockProcessingFacilityList.reorder.title": "Reorder facilities",
+    "stockProcessingFacilityList.reorder.hint": "Use the arrows to set the order in which the facility cards appear.",
+    "stockProcessingFacilityList.reorder.moveUp": "Move up",
+    "stockProcessingFacilityList.reorder.moveDown": "Move down",
+    "stockProcessingFacilityList.reorder.cancel": "Cancel",
+    "stockProcessingFacilityList.reorder.save": "Save order",
+    "stockProcessingFacilityList.reorder.successTitle": "Order saved",
+    "stockProcessingFacilityList.reorder.successMessage": "The processing area order was updated.",
+    "stockProcessingFacilityList.reorder.errorTitle": "Could not save the order",
+    "stockProcessingFacilityList.reorder.errorMessage": "Please try again."
   }
 }
