@@ -45,12 +45,19 @@ Running the INATrace web frontend against a local backend.
 The unit tests run with Karma in Chrome:
 
 ```
-npm run test:ci   # once, in headless Chrome, as CI runs them
-npm test          # watch mode in a Chrome window, re-running on every change
+npm run test:ci        # once, in headless Chrome
+npm run test:coverage  # same run with lcov/html, as CI runs it
+npm test               # watch mode in a Chrome window, re-running on every change
 ```
 
 Karma finds Chrome in its usual install locations. Otherwise, point `CHROME_BIN` at a
 Chrome or Chromium binary.
+
+`npm run test:coverage` instruments only the files loaded by the specs, so its
+percentages are not app-wide coverage. `src/api` is generated and is not a coverage
+target. CI publishes `coverage/INATrace-fe` as the `frontend-coverage` artifact and
+does not apply a coverage threshold. If the suite fails before the report is written,
+the artifact upload only emits a warning.
 
 ## Ports
 

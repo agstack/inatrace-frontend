@@ -43,6 +43,21 @@ jobs:
       # - name: Lint
       #   run: npm run lint
 
-      - name: Unit tests
-        # Karma in headless Chrome, which the runner provides.
-        run: npm run test:ci
+      - name: Unit tests with coverage
+        # Karma in headless Chrome, which the runner provides. One run produces lcov.
+        run: npm run test:coverage
+
+      - name: Coverage summary
+        run: node scripts/coverage-summary.js >> "$GITHUB_STEP_SUMMARY"
+
+      # Informational: if the suite fails before lcov is written, the upload warns.
+      - name: Upload frontend coverage artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-coverage
+          path: |
+            coverage/INATrace-fe
+            coverage/coverage-summary.json
+          retention-days: 14
+          if-no-files-found: warn
