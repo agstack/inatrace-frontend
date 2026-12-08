@@ -8,6 +8,9 @@ import { ApiAdvancePayment } from '../../../../../api/model/apiAdvancePayment';
 describe('AdvanceDeductionComponent', () => {
   let advanceApi: any;
   let allocationApi: any;
+  let authService: any;
+  let companyController: any;
+  let globalEventManager: any;
 
   function advance(id: number, season: string, openAmount: number): ApiAdvancePayment {
     return {
@@ -49,10 +52,24 @@ describe('AdvanceDeductionComponent', () => {
           } as ApiAdvanceAllocation],
           count: 1
         }
+      })),
+      confirmAllocation: jasmine.createSpy('confirmAllocation').and.returnValue(of({ status: 'OK' }))
+    };
+    authService = {
+      userProfile$: of({ id: 7 })
+    };
+    companyController = {
+      getCompanyUsers: jasmine.createSpy('getCompanyUsers').and.returnValue(of({
+        status: 'OK',
+        data: [{ id: 7, companyRole: 'MANAGER' }]
       }))
     };
+    globalEventManager = {
+      push: jasmine.createSpy('push')
+    };
 
-    const component = new AdvanceDeductionComponent(advanceApi, allocationApi);
+    const component = new AdvanceDeductionComponent(
+        advanceApi, allocationApi, authService, companyController, globalEventManager);
     component.companyId = 5;
     component.farmerId = 33;
     component.stockOrderId = 44;
@@ -137,5 +154,18 @@ describe('AdvanceDeductionComponent', () => {
     expect(advanceApi.listAdvancePaymentsByMap).not.toHaveBeenCalled();
     expect(component.allocations.length).toBe(1);
     expect(component.allocations[0].status).toBe(ApiAdvanceAllocation.StatusEnum.RECORDED);
+    expect(component.canApprove).toBeTrue();
+  });
+
+  it('confirms a recorded deduction from the payment detail', async () => {
+    const form = paymentForm();
+    const component = create(form, true);
+    await component.ngOnInit();
+    const allocation = component.allocations[0];
+
+    await component.confirmAllocation(allocation);
+
+    expect(allocationApi.confirmAllocation).toHaveBeenCalledWith(77);
+    expect(allocationApi.listAdvanceAllocationsByMap).toHaveBeenCalledTimes(2);
   });
 });

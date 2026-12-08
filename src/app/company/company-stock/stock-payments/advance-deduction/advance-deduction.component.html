@@ -10,6 +10,7 @@
             <th i18n="@@advanceDeduction.history.status">Status</th>
             <th i18n="@@advanceDeduction.history.recorded">Recorded</th>
             <th i18n="@@advanceDeduction.history.confirmed">Confirmed</th>
+            <th i18n="@@advanceDeduction.history.actions">Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -21,6 +22,12 @@
               <td>
                 @if (allocation.confirmedAt) {
                   {{ allocation.confirmedBy?.name }} {{ allocation.confirmedBy?.surname }}
+                }
+              </td>
+              <td>
+                @if (canApprove && allocation.status === allocationStatusEnum.RECORDED) {
+                  <a class="company-action enabled-action" (click)="confirmAllocation(allocation)"
+                     i18n="@@advanceDeduction.history.approve">Approve</a>
                 }
               </td>
             </tr>

@@ -3,11 +3,16 @@ import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { take } from 'rxjs/operators';
 import { AdvancePaymentControllerService } from '../../../../../api/api/advancePaymentController.service';
+import { CompanyControllerService } from '../../../../../api/api/companyController.service';
 import { AdvanceAllocationControllerService } from '../../../../../api/api/advanceAllocationController.service';
 import { ApiAdvanceAllocation } from '../../../../../api/model/apiAdvanceAllocation';
 import { ApiAdvancePayment } from '../../../../../api/model/apiAdvancePayment';
 import { FarmerOpenAdvancesService } from '../../../../shared-services/farmer-open-advances.service';
+import { AuthService } from '../../../../core/auth.service';
+import { GlobalEventManagerService } from '../../../../core/global-event-manager.service';
+import { ApiCompanyUser } from '../../../../../api/model/apiCompanyUser';
 import AllocationStatusEnum = ApiAdvanceAllocation.StatusEnum;
+import CompanyRoleEnum = ApiCompanyUser.CompanyRoleEnum;
 
 /**
  * Delivery-side deduction of a confirmed farmer advance.
@@ -49,13 +54,17 @@ export class AdvanceDeductionComponent implements OnInit, OnDestroy {
   resultingAdvanceOpen = 0;
   resultingDeliveryBalance = 0;
   limitMessage = '';
+  canApprove = false;
 
   private syncing = false;
   private subscriptions: Subscription[] = [];
 
   constructor(
       private advancePaymentControllerService: AdvancePaymentControllerService,
-      private advanceAllocationControllerService: AdvanceAllocationControllerService
+      private advanceAllocationControllerService: AdvanceAllocationControllerService,
+      private authService: AuthService,
+      private companyControllerService: CompanyControllerService,
+      private globalEventManager: GlobalEventManagerService
   ) {
   }
 
@@ -72,6 +81,8 @@ export class AdvanceDeductionComponent implements OnInit, OnDestroy {
         this.paymentForm.get('paymentType').valueChanges.subscribe(type => this.onPaymentTypeChanged(type)),
         this.paymentForm.get('amount').valueChanges.subscribe(amount => this.onAmountChanged(amount))
     );
+
+    await this.resolveApprovalRole();
 
     if (this.readOnly) {
       await this.loadAllocations();
@@ -144,6 +155,22 @@ export class AdvanceDeductionComponent implements OnInit, OnDestroy {
     }
   }
 
+  async confirmAllocation(allocation: ApiAdvanceAllocation): Promise<void> {
+    try {
+      const response = await this.advanceAllocationControllerService
+          .confirmAllocation(allocation.id)
+          .pipe(take(1))
+          .toPromise();
+      if (response?.status === 'OK') {
+        await this.loadAllocations();
+      } else {
+        this.reportApprovalError();
+      }
+    } catch {
+      this.reportApprovalError();
+    }
+  }
+
   statusLabel(status: string): string {
     switch (status) {
       case AllocationStatusEnum.RECORDED:
@@ -155,6 +182,27 @@ export class AdvanceDeductionComponent implements OnInit, OnDestroy {
       default:
         return status ?? '';
     }
+  }
+
+  private async resolveApprovalRole(): Promise<void> {
+    try {
+      const user = await this.authService.userProfile$.pipe(take(1)).toPromise();
+      const response = await this.companyControllerService.getCompanyUsers(this.companyId).pipe(take(1)).toPromise();
+      const membership = response?.data?.find(companyUser => companyUser.id === user?.id);
+      this.canApprove = membership?.companyRole === CompanyRoleEnum.MANAGER
+          || membership?.companyRole === CompanyRoleEnum.COMPANYADMIN;
+    } catch {
+      this.canApprove = false;
+    }
+  }
+
+  private reportApprovalError(): void {
+    this.globalEventManager.push({
+      action: 'error',
+      notificationType: 'error',
+      title: $localize`:@@advanceDeduction.approve.error.title:Something went wrong`,
+      message: $localize`:@@advanceDeduction.approve.error.message:The deduction could not be confirmed.`
+    });
   }
 
   private async loadAdvances(): Promise<void> {
@@ -200,10 +248,8 @@ export class AdvanceDeductionComponent implements OnInit, OnDestroy {
     }
     this.noDeduction = false;
     this.selectAdvance(this.openAdvances[0], true);
-    this.syncing = true;
-    this.paymentForm.get('paymentType').setValue('OFFSETTING', {emitEvent: false});
+    this.paymentForm.get('paymentType').setValue('OFFSETTING');
     this.isOffsetting = true;
-    this.syncing = false;
   }
 
   private selectAdvance(advance: ApiAdvancePayment, suggestAmount: boolean): void {
@@ -222,7 +268,7 @@ export class AdvanceDeductionComponent implements OnInit, OnDestroy {
   private setDeductionAmount(amount: number): void {
     const value = Math.max(0, Math.min(Number(amount), this.maxDeduction));
     this.syncing = true;
-    this.paymentForm.get('amount').setValue(value, {emitEvent: false});
+    this.paymentForm.get('amount').setValue(value);
     this.syncing = false;
     this.setAdvanceFields(this.selectedAdvance, value);
   }

@@ -3480,6 +3480,10 @@
     "advanceDeduction.status.reversed": "Reversed",
     "advanceDeduction.limit.message": "The deduction is limited to {$PH} {$PH_1}",
     "productLabelStockPayments.save.error": "The payment could not be saved. Please review the advance deduction and try again.",
-    "advanceDeduction.select.placeholder": "Select an open advance"
+    "advanceDeduction.select.placeholder": "Select an open advance",
+    "advanceDeduction.history.actions": "Actions",
+    "advanceDeduction.history.approve": "Approve",
+    "advanceDeduction.approve.error.title": "Something went wrong",
+    "advanceDeduction.approve.error.message": "The deduction could not be confirmed."
   }
 }
