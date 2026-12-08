@@ -313,6 +313,11 @@ const routes: Routes = [
     loadChildren: () => import('./company/company-farmers/company-farmers.module').then(m => m.CompanyFarmersModule)
   },
   {
+    path: 'my-advances',
+    canActivate: [ActivatedUserGuardService],
+    loadChildren: () => import('./company/company-advances/company-advances.module').then(m => m.CompanyAdvancesModule)
+  },
+  {
     path: 'my-collectors',
     canActivate: [ActivatedUserGuardService],
     loadChildren: () => import('./company/company-collectors/company-collectors.module').then(m => m.CompanyCollectorsModule)

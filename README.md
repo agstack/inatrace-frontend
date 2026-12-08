@@ -42,6 +42,16 @@ This focused generator extracts the import and two confirmation operations and p
 service and the affected import models without rewriting unrelated legacy client files. Review
 the outputs when the backend contract changes.
 
+Generate the farmer advance client from the reviewed backend contract with:
+
+```bash
+node scripts/generate-farmer-advance-api.js ../inatrace-backend/docs/api-contract/openapi.json
+node scripts/generate-farmer-advance-api.js --check ../inatrace-backend/docs/api-contract/openapi.json
+```
+
+The advance generator does the same for the 3.1.0 ledger operations. It keeps the diff focused
+because the legacy `src/api` client still uses the older generator naming.
+
 ## Documentation
 
 | Page | What it covers |

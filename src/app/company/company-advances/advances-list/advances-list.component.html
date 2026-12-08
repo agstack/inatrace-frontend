@@ -1,0 +1,136 @@
+<app-authorised-layout>
+  <app-company-left-panel></app-company-left-panel>
+
+  <div class="main">
+    <div class="main-inside-top content-element">
+      <div class="d-flex justify-content-between content-element--row1">
+        <div class="title-page content-element--title" i18n="@@advances.title">Advances</div>
+        <button class="btn btn-solid round btn-table-new content-element--btn"
+                (click)="newAdvance()"
+                i18n="@@advances.button.new">
+          <span>+ Record advance</span>
+        </button>
+      </div>
+
+      <div class="d-flex justify-content-between content-element--row2">
+        <div>
+          <div class="sub-title-page content-element--subtitle" i18n="@@advances.subtitle">Advances paid to farmers</div>
+          @if (advances$ | async; as advances) {
+            <div class="counting-page content-element--counting" i18n="@@advances.count">
+              Showing {{ advances.items?.length ?? 0 }}/{{ advances.count ?? 0 }}
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="af-form-row advances-filters">
+        <div class="af-c3">
+          <textinput
+            label="Season"
+            placeholder="2026/2027"
+            i18n-label="@@advances.filter.season.label"
+            i18n-placeholder="@@advances.filter.season.placeholder"
+            [form]="seasonFilter"
+            style="width: 100%">
+          </textinput>
+        </div>
+        <div class="af-c3">
+          <single-choice
+            label="Farmer"
+            i18n-label="@@advances.filter.farmer.label"
+            [formControlInput]="farmerFilter"
+            [codebookService]="farmersCodebook"
+            (onChange)="onFilterChange()">
+          </single-choice>
+        </div>
+        <div class="af-c3">
+          <single-choice
+            label="Collection point"
+            i18n-label="@@advances.filter.collectionPoint.label"
+            [formControlInput]="collectionPointFilter"
+            [codebookService]="collectionPointCodebook"
+            (onChange)="onFilterChange()">
+          </single-choice>
+        </div>
+        <div class="af-c3">
+          <single-choice
+            label="Status"
+            i18n-label="@@advances.filter.status.label"
+            [formControlInput]="statusFilter"
+            [codebookService]="statusCodebook"
+            (onChange)="onFilterChange()">
+          </single-choice>
+        </div>
+      </div>
+    </div>
+
+    @if (advances$ | async; as advances) {
+      <div class="main-inside-main">
+        @if (advances.items && advances.items.length > 0) {
+          <table class="af-table">
+            <thead>
+              <tr result-sorter [sortOptions]="sortOptions" [defaultSortingIndex]="3" (sortByKey)="changeSort($event)"></tr>
+            </thead>
+            <tbody>
+              @for (advance of advances.items; track advance.id) {
+                <tr>
+                  <td [attr.data-label]="sortOptions[0].name">
+                    <span>{{ advance.farmer?.name }} {{ advance.farmer?.surname }}</span>
+                  </td>
+                  <td [attr.data-label]="sortOptions[1].name">
+                    <span>{{ advance.collectionPoint?.name }}</span>
+                  </td>
+                  <td [attr.data-label]="sortOptions[2].name">
+                    <span>{{ advance.season }}</span>
+                  </td>
+                  <td [attr.data-label]="sortOptions[3].name">
+                    <span>{{ formatDate(advance.advanceDate) }}</span>
+                  </td>
+                  <td [attr.data-label]="sortOptions[4].name">
+                    <span>{{ advance.amount | number:'1.0-2' }} {{ advance.currency }}</span>
+                  </td>
+                  <td [attr.data-label]="sortOptions[5].name">
+                    <span>{{ advance.deductedAmount | number:'1.0-2' }}</span>
+                  </td>
+                  <td [attr.data-label]="sortOptions[6].name">
+                    <span>{{ advance.openAmount | number:'1.0-2' }}</span>
+                  </td>
+                  <td [attr.data-label]="sortOptions[7].name">
+                    <span>{{ statusLabel(advance.status) }}</span>
+                  </td>
+                  <td [attr.data-label]="sortOptions[8].name">
+                    <span>
+                      <a class="company-action enabled-action"
+                         (click)="viewAdvance(advance)"
+                         i18n="@@advances.action.view">View</a>
+                      @if (advance.status === statusEnum.RECORDED) {
+                        <a class="company-action enabled-action"
+                           (click)="editAdvance(advance)"
+                           i18n="@@advances.action.edit">Edit</a>
+                      }
+                    </span>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+
+        @if (!advances.items || advances.items.length === 0) {
+          <div class="no-list-results" i18n="@@advances.empty">No advances found</div>
+        }
+      </div>
+
+      <div [style.display]="advances.count > pageSize ? 'flex' : 'none'" class="justify-content-end">
+        <ngb-pagination
+          [(page)]="page"
+          [pageSize]="pageSize"
+          [collectionSize]="advances.count"
+          (pageChange)="onPageChange($event)"
+          [maxSize]="7"
+          [rotate]="true">
+        </ngb-pagination>
+      </div>
+    }
+  </div>
+</app-authorised-layout>

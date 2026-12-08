@@ -13,6 +13,8 @@
     "generate-api": "node generate-api.js",
     "generate-chain-api": "node generate-chain-api.js",
     "generate-farmer-import-api": "node scripts/generate-farmer-import-api.js",
+    "generate-farmer-advance-api": "node scripts/generate-farmer-advance-api.js",
+    "check-farmer-advance-api": "node scripts/generate-farmer-advance-api.js --check",
     "check-farmer-import-api": "node scripts/generate-farmer-import-api.js --check",
     "extract-i18n-generate-translations": "node generate-translations.js",
     "dev": "ng serve --configuration=dev --host 0.0.0.0 --proxy-config proxy.INATrace-local.conf.json",
