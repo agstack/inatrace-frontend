@@ -20,13 +20,17 @@ const operations = [
   ['/api/chain/advance-payment/list/company/{id}', 'get'],
   ['/api/chain/advance-payment/{id}/confirm', 'post'],
   ['/api/chain/advance-payment/{id}/adjustment', 'post'],
-  ['/api/chain/advance-payment/adjustment/{id}/confirm', 'post']
+  ['/api/chain/advance-payment/adjustment/{id}/confirm', 'post'],
+  ['/api/chain/advance-allocation/list/company/{id}', 'get'],
+  ['/api/chain/advance-allocation/{id}/confirm', 'post'],
+  ['/api/chain/advance-payment/summary/company/{id}', 'get']
 ];
 const paths = {};
 for (const [key, method] of operations) {
   const entry = contract.paths && contract.paths[key];
   if (!entry || !entry[method]) throw new Error('Missing expected operation: ' + method.toUpperCase() + ' ' + key);
-  paths[key] = { [method]: Object.assign({}, entry[method], { tags: ['advance-payment-controller'] }) };
+  const tag = key.startsWith('/api/chain/advance-allocation') ? 'advance-allocation-controller' : 'advance-payment-controller';
+  paths[key] = { [method]: Object.assign({}, entry[method], { tags: [tag] }) };
 }
 const reduced = Object.assign({}, contract, { paths, servers: [{ url: 'http://localhost:8080/' }] });
 const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'inatrace-advance-client-'));
@@ -38,19 +42,28 @@ try {
     '-i', input, '-o', output], { cwd: root, stdio: 'inherit' });
   const files = [
     'api/advancePaymentController.service.ts',
+    'api/advanceAllocationController.service.ts',
     'model/apiAdvanceAdjustment.ts',
     'model/apiAdvancePayment.ts',
+    'model/apiAdvanceAllocation.ts',
+    'model/apiPaginatedListApiAdvanceAllocation.ts',
+    'model/apiPaginatedResponseApiAdvanceAllocation.ts',
+    'model/apiResponseApiAdvanceAllocation.ts',
+    'model/apiAdvanceSummary.ts',
+    'model/apiAdvanceSummaryRow.ts',
     'model/apiPaginatedListApiAdvancePayment.ts',
     'model/apiPaginatedResponseApiAdvancePayment.ts',
     'model/apiResponseApiAdvanceAdjustment.ts',
-    'model/apiResponseApiAdvancePayment.ts'
+    'model/apiResponseApiAdvancePayment.ts',
+    'model/apiResponseApiAdvanceSummary.ts',
+    'model/apiPayment.ts'
   ];
-  const generated = files.map(file => fs.readFileSync(path.join(output, file)));
+  const generated = files.map(file => fs.readFileSync(path.join(output, file)).toString().replace(/[ \t]+$/gm, ''));
   for (let i = 0; i < files.length; i++) {
     const file = files[i];
     const target = path.join(root, 'src/api', file);
     if (check) {
-      if (!fs.existsSync(target) || !generated[i].equals(fs.readFileSync(target))) {
+      if (!fs.existsSync(target) || generated[i] !== fs.readFileSync(target, 'utf8')) {
         throw new Error('Generated file differs from the contract: ' + file);
       }
     } else {

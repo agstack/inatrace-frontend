@@ -49,8 +49,9 @@ node scripts/generate-farmer-advance-api.js ../inatrace-backend/docs/api-contrac
 node scripts/generate-farmer-advance-api.js --check ../inatrace-backend/docs/api-contract/openapi.json
 ```
 
-The advance generator does the same for the 3.1.0 ledger operations. It keeps the diff focused
-because the legacy `src/api` client still uses the older generator naming.
+The advance generator does the same for the 3.1.0 ledger, the delivery deduction fields on
+`ApiPayment`, and the allocation/summary client. It keeps the diff focused because the
+legacy `src/api` client still uses the older generator naming.
 
 ## Documentation
 

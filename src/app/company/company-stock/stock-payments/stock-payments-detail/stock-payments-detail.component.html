@@ -37,6 +37,22 @@
             </div>
           </div>
         </div>
+        @if (mode === modeEnum.PURCHASE && stockOrder?.producerUserCustomer && paymentForm) {
+          <div class="af-form-row">
+            <div class="af-form-block--c12">
+              <app-advance-deduction
+                [companyId]="companyId"
+                [farmerId]="stockOrder.producerUserCustomer.id"
+                [stockOrderId]="stockOrder.id"
+                [payable]="stockOrder.balance ?? 0"
+                [currency]="stockOrder.currency"
+                [paymentForm]="paymentForm"
+                [paymentId]="payment?.id"
+                [readOnly]="update">
+              </app-advance-deduction>
+            </div>
+          </div>
+        }
         <div class="af-form-row">
           <div class="af-form-block--c12">
             <div class="af-bottom-buttons" i18n="@@productLabelStockPayments.modal.footer.buttons">

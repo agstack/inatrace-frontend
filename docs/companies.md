@@ -58,6 +58,15 @@ only after approval and frees the farmer/season slot for a new advance. The
 advance ledger has no currency conversion; amounts use the currency recorded on
 the advance.
 
+When a delivery payment is recorded, the form shows the farmer's confirmed open
+advance and the delivery payable. If an advance is available, it suggests
+`OFFSETTING` with the oldest advance and a deduction capped by the smaller of the
+open advance and the payable amount. The bookkeeper can choose another open
+advance, edit the amount, use the maximum or choose no deduction. The preview
+shows the resulting advance and delivery balances. The deduction is recorded
+immediately as unconfirmed and is approved by a supervisor from the payment
+detail; rejected or stale requests show the backend message.
+
 ## Farmers and collectors
 
 Here, farmers and collectors with their personal and banking details are recorded. For each farmer and collector there is also an aggregation of past payments. Each person has a unique QR code.

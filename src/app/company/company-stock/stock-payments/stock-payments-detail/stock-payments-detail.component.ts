@@ -262,8 +262,15 @@ export class StockPaymentsDetailComponent implements OnInit {
 
       if (paymentResp && paymentResp.status === 'OK') {
         this.dismiss();
+      } else {
+        this.toasterService.error($localize`:@@productLabelStockPayments.save.error:The payment could not be saved. Please review the advance deduction and try again.`);
       }
 
+    } catch (error) {
+      const message = typeof error?.error?.errorMessage === 'string'
+          ? error.error.errorMessage
+          : $localize`:@@productLabelStockPayments.save.error:The payment could not be saved. Please review the advance deduction and try again.`;
+      this.toasterService.error(message);
     } finally {
       this.paymentUpdateInProgress = false;
       this.globalEventsManager.showLoading(false);
