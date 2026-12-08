@@ -1,0 +1,116 @@
+<div class="advance-deduction">
+  <h2 i18n="@@advanceDeduction.title">Advance deduction</h2>
+
+  @if (readOnly) {
+    @if (allocations.length > 0) {
+      <table class="af-table advance-deduction-history">
+        <thead>
+          <tr>
+            <th i18n="@@advanceDeduction.history.amount">Deducted amount</th>
+            <th i18n="@@advanceDeduction.history.status">Status</th>
+            <th i18n="@@advanceDeduction.history.recorded">Recorded</th>
+            <th i18n="@@advanceDeduction.history.confirmed">Confirmed</th>
+            <th i18n="@@advanceDeduction.history.actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (allocation of allocations; track allocation.id) {
+            <tr>
+              <td>{{ allocation.amount | number:'1.0-2' }} {{ allocation.currency }}</td>
+              <td>{{ statusLabel(allocation.status) }}</td>
+              <td>{{ allocation.recordedBy?.name }} {{ allocation.recordedBy?.surname }}</td>
+              <td>
+                @if (allocation.confirmedAt) {
+                  {{ allocation.confirmedBy?.name }} {{ allocation.confirmedBy?.surname }}
+                }
+              </td>
+              <td>
+                @if (canApprove && allocation.status === allocationStatusEnum.RECORDED) {
+                  <a class="company-action enabled-action" (click)="confirmAllocation(allocation)"
+                     i18n="@@advanceDeduction.history.approve">Approve</a>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <div class="advance-deduction-hint" i18n="@@advanceDeduction.history.empty">
+        No advance deduction is linked to this payment.
+      </div>
+    }
+  } @else {
+    <div class="advance-deduction-summary">
+      <div>
+        <span i18n="@@advanceDeduction.openAdvance">Farmer open advance</span>
+        <strong>{{ totalOpen() | number:'1.0-2' }} {{ currency }}</strong>
+      </div>
+      <div>
+        <span i18n="@@advanceDeduction.payable">Delivery payable</span>
+        <strong>{{ payable | number:'1.0-2' }} {{ currency }}</strong>
+      </div>
+    </div>
+
+    @if (!isOffsetting) {
+      <div class="advance-deduction-hint" i18n="@@advanceDeduction.selectOffsetting">
+        Choose OFFSETTING as the payment type to deduct an open advance.
+      </div>
+    } @else if (openAdvances.length === 0) {
+      <div class="advance-deduction-hint" i18n="@@advanceDeduction.noOpenAdvance">
+        This farmer has no confirmed open advance. The offset will be recorded without an advance deduction.
+      </div>
+    } @else if (noDeduction) {
+      <div class="advance-deduction-hint" i18n="@@advanceDeduction.noDeduction">
+        No advance deduction selected. The payment will be recorded as a normal offset.
+      </div>
+      <button type="button" class="btn btn-outlined" (click)="useAdvance()" i18n="@@advanceDeduction.useAdvance">
+        Use an open advance
+      </button>
+    } @else {
+      <div class="af-form-row">
+        <div class="af-c12">
+          <single-choice
+            label="Advance"
+            i18n-label="@@advanceDeduction.select.label"
+            [formControlInput]="advanceForm"
+            [codebookService]="advancesCodebook"
+            (onChange)="onAdvanceChange($event)">
+          </single-choice>
+        </div>
+      </div>
+
+      <div class="advance-deduction-hint">
+        <span i18n="@@advanceDeduction.maximum">Maximum deduction</span>:
+        <strong>{{ maxDeduction | number:'1.0-2' }} {{ currency }}</strong>.
+        <span i18n="@@advanceDeduction.editAmount">Edit the amount in "Amount paid to the farmer" above; it is capped at the maximum.</span>
+      </div>
+
+      @if (limitMessage) {
+        <div class="advance-deduction-error">{{ limitMessage }}</div>
+      }
+
+      <div class="advance-deduction-actions">
+        <button type="button" class="btn btn-outlined" (click)="useMaximum()" i18n="@@advanceDeduction.useMaximum">
+          Use maximum
+        </button>
+        <button type="button" class="btn btn-outlined" (click)="clearDeduction()" i18n="@@advanceDeduction.clear">
+          No deduction
+        </button>
+      </div>
+
+      <div class="advance-deduction-preview">
+        <div>
+          <span i18n="@@advanceDeduction.resultingAdvanceOpen">Advance open after saving</span>:
+          <strong>{{ resultingAdvanceOpen | number:'1.0-2' }} {{ currency }}</strong>
+        </div>
+        <div>
+          <span i18n="@@advanceDeduction.resultingDeliveryBalance">Delivery balance after saving</span>:
+          <strong>{{ resultingDeliveryBalance | number:'1.0-2' }} {{ currency }}</strong>
+        </div>
+        <div class="advance-deduction-hint" i18n="@@advanceDeduction.unconfirmed">
+          The deduction is recorded immediately and stays unconfirmed until a supervisor approves it.
+        </div>
+      </div>
+    }
+  }
+</div>

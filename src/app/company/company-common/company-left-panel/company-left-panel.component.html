@@ -67,6 +67,17 @@
       </a>
     </li>
 
+    @if (isCompanyMember) {
+      <li>
+        <a class="link-normal"
+          routerLinkActive="active"
+          routerLink="/my-advances"
+          i18n="@@companyLeftPanel.advances">
+          Advances
+        </a>
+      </li>
+    }
+
     @if (showCollectorsLink) {
       <li>
         <a class="link-normal"

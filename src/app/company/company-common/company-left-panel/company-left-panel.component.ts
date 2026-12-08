@@ -29,6 +29,7 @@ export class CompanyLeftPanelComponent implements OnInit, OnDestroy {
 
   isSystemOrRegionalAdmin = false;
   isCompanyAdmin = false;
+  isCompanyMember = false;
 
   private subscriptions: Subscription[] = [];
 
@@ -70,6 +71,8 @@ export class CompanyLeftPanelComponent implements OnInit, OnDestroy {
             if (user.companyIdsAdmin.includes(this.companyId)) {
               this.isCompanyAdmin = true;
             }
+
+            this.isCompanyMember = user.companyIds?.includes(this.companyId) ?? false;
 
             this.showCollectorsLink = companyProfile.supportsCollectors;
             companyProfile.companyRoles?.forEach(cr => {

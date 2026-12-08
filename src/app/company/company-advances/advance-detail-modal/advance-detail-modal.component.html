@@ -1,0 +1,162 @@
+<div class="modal-container">
+  <div class="modal-header">
+    <h4 class="modal-title sp-faq-modal-title" i18n="@@advances.detail.title">Advance details</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="close()"></button>
+  </div>
+
+  <div class="modal-body">
+    @if (advance) {
+      <div class="af-form-row">
+        <div class="af-c6">
+          <div class="advance-detail-label" i18n="@@advances.detail.farmer">Farmer</div>
+          <div>{{ advance.farmer?.name }} {{ advance.farmer?.surname }}</div>
+        </div>
+        <div class="af-c6">
+          <div class="advance-detail-label" i18n="@@advances.detail.collectionPoint">Collection point</div>
+          <div>{{ advance.collectionPoint?.name }}</div>
+        </div>
+      </div>
+
+      <div class="af-form-row">
+        <div class="af-c6">
+          <div class="advance-detail-label" i18n="@@advances.detail.season">Season</div>
+          <div>{{ advance.season }}</div>
+        </div>
+        <div class="af-c6">
+          <div class="advance-detail-label" i18n="@@advances.detail.advanceDate">Advance date</div>
+          <div>{{ formatDate(advance.advanceDate) }}</div>
+        </div>
+      </div>
+
+      <div class="af-form-row">
+        <div class="af-c6">
+          <div class="advance-detail-label" i18n="@@advances.detail.paymentMethod">Payment method</div>
+          <div>{{ paymentMethodLabel(advance.paymentMethod) }}</div>
+        </div>
+        <div class="af-c6">
+          <div class="advance-detail-label" i18n="@@advances.detail.status">Status</div>
+          <div>{{ statusLabel(advance.status) }}</div>
+        </div>
+      </div>
+
+      <div class="af-form-row advance-amounts">
+        <div class="af-c3">
+          <div class="advance-detail-label" i18n="@@advances.detail.amount">Amount</div>
+          <div>{{ advance.amount | number:'1.0-2' }} {{ advance.currency }}</div>
+        </div>
+        <div class="af-c3">
+          <div class="advance-detail-label" i18n="@@advances.detail.deducted">Deducted</div>
+          <div>{{ advance.deductedAmount | number:'1.0-2' }} {{ advance.currency }}</div>
+        </div>
+        <div class="af-c3">
+          <div class="advance-detail-label" i18n="@@advances.detail.adjusted">Adjusted</div>
+          <div>{{ advance.adjustedAmount | number:'1.0-2' }} {{ advance.currency }}</div>
+        </div>
+        <div class="af-c3">
+          <div class="advance-detail-label" i18n="@@advances.detail.open">Open</div>
+          <div class="advance-open-amount">{{ advance.openAmount | number:'1.0-2' }} {{ advance.currency }}</div>
+        </div>
+      </div>
+
+      <div class="af-form-row">
+        <div class="af-c6">
+          <div class="advance-detail-label" i18n="@@advances.detail.recorded">Recorded</div>
+          <div>{{ advance.recordedBy?.name }} {{ advance.recordedBy?.surname }} · {{ formatDateTime(advance.recordedAt) }}</div>
+        </div>
+        <div class="af-c6">
+          <div class="advance-detail-label" i18n="@@advances.detail.confirmed">Confirmed</div>
+          @if (advance.confirmedAt) {
+            <div>{{ advance.confirmedBy?.name }} {{ advance.confirmedBy?.surname }} · {{ formatDateTime(advance.confirmedAt) }}</div>
+          } @else {
+            <div i18n="@@advances.detail.notConfirmed">Not confirmed</div>
+          }
+        </div>
+      </div>
+
+      <div class="af-form-row">
+        <div class="af-c12">
+          <div class="advance-detail-label" i18n="@@advances.detail.receipt">Signed receipt</div>
+          @if (advance.receiptDocument) {
+            <a href="/api/common/document/{{ advance.receiptDocument.storageKey }}" target="_blank">
+              {{ advance.receiptDocument.name || advance.receiptNumber || 'Receipt' }}
+            </a>
+            @if (advance.receiptNumber) {
+              <span> · {{ advance.receiptNumber }}</span>
+            }
+          } @else {
+            <div class="advance-warning" i18n="@@advances.detail.receiptMissing">
+              No receipt attached. Edit the advance to upload the signed receipt before confirmation.
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="advance-actions">
+        @if (advance.status === statusEnum.RECORDED && canApprove) {
+          <button type="button" class="btn" [class.disabled]="actionInProgress" (click)="confirmAdvance()"
+                  i18n="@@advances.detail.confirm">
+            <span>Confirm advance</span>
+          </button>
+        }
+        @if (advance.status === statusEnum.RECORDED && !canApprove) {
+          <div class="advance-info" i18n="@@advances.detail.waitingApproval">
+            Waiting for a supervisor to confirm this advance.
+          </div>
+        }
+        @if (advance.status !== statusEnum.REVERSED && !hasPendingReversal) {
+          <button type="button" class="btn btn-outlined" (click)="recordAdjustment()"
+                  i18n="@@advances.detail.adjustment">
+            <span>Record correction or reversal</span>
+          </button>
+        }
+      </div>
+
+      <h5 class="advance-history-title" i18n="@@advances.detail.history">Corrections and reversals</h5>
+      @if (advance.adjustments && advance.adjustments.length > 0) {
+        <table class="af-table">
+          <thead>
+            <tr>
+              <th i18n="@@advances.detail.history.type">Type</th>
+              <th i18n="@@advances.detail.history.amount">Amount</th>
+              <th i18n="@@advances.detail.history.reason">Reason</th>
+              <th i18n="@@advances.detail.history.status">Status</th>
+              <th i18n="@@advances.detail.history.recorded">Recorded</th>
+              <th i18n="@@advances.detail.history.approved">Approved</th>
+              <th i18n="@@advances.detail.history.actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (adjustment of advance.adjustments; track adjustment.id) {
+              <tr>
+                <td>{{ adjustmentTypeLabel(adjustment.type) }}</td>
+                <td>{{ adjustment.amount | number:'1.0-2' }} {{ advance.currency }}</td>
+                <td>{{ adjustment.reason }}</td>
+                <td>{{ adjustmentStatusLabel(adjustment.status) }}</td>
+                <td>{{ adjustment.recordedBy?.name }} {{ adjustment.recordedBy?.surname }} · {{ formatDateTime(adjustment.recordedAt) }}</td>
+                <td>
+                  @if (adjustment.approvedAt) {
+                    {{ adjustment.approvedBy?.name }} {{ adjustment.approvedBy?.surname }} · {{ formatDateTime(adjustment.approvedAt) }}
+                  }
+                </td>
+                <td>
+                  @if (canApprove && adjustment.status === adjustmentStatusEnum.RECORDED) {
+                    <a class="company-action enabled-action" (click)="approveAdjustment(adjustment)"
+                       i18n="@@advances.detail.history.approve">Approve</a>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      } @else {
+        <div class="no-list-results" i18n="@@advances.detail.history.empty">No corrections or reversals recorded.</div>
+      }
+    }
+  </div>
+
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outlined" (click)="close()" i18n="@@advances.detail.close">
+      <span>Close</span>
+    </button>
+  </div>
+</div>

@@ -18,6 +18,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { StockPaymentsBulkListComponent } from './stock-payments-bulk-list/stock-payments-bulk-list.component';
 import { StockPaymentsItemComponent } from './stock-payments-item/stock-payments-item.component';
+import { AdvanceDeductionComponent } from './advance-deduction/advance-deduction.component';
 
 
 @NgModule({
@@ -28,7 +29,8 @@ import { StockPaymentsItemComponent } from './stock-payments-item/stock-payments
       StockPaymentsFormComponent,
       StockPaymentsBulkDetailComponent,
       StockPaymentsBulkListComponent,
-      StockPaymentsItemComponent
+      StockPaymentsItemComponent,
+      AdvanceDeductionComponent
   ],
     imports: [
         CommonModule,

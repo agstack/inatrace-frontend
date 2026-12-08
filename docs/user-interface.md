@@ -4,7 +4,7 @@ What a user sees on the way in: the public welcome page, registration, and the h
 
 ## Welcome page
 
-This is the welcome page at [inatrace.org](https://inatrace.org/). From here, existing users can login by clicking "Login" in the top right corner. New users can click on "Read more" button, where they can get more info on how to get registered. 
+This is the welcome page at [inatrace.org](https://inatrace.org/). From here, existing users can login by clicking "Login" in the top right corner. New users can click on "Read more" button, where they can get more info on how to get registered.
 
 ![INAtrace welcome](images/inatrace_welcome.png)
 
@@ -24,7 +24,7 @@ This is the home page. In the left sidebar from top to bottom, we have the follo
 - Products
 - Settings (System admin and Regional admin only)
 
-The current user's products are displayed in the center, along with quick access links to stock, orders, customers, farmers, collectors and dashboard. Collectors quick access is shown only if the current user company has facilities that work with collectors. Customers quick access is shown only if the current user company has "Buyer" role in any Product. 
+The current user's products are displayed in the center, along with quick access links to stock, orders, customers, farmers, advances, collectors and dashboard. Collectors quick access is shown only if the current user company has facilities that work with collectors. Customers quick access is shown only if the current user company has "Buyer" role in any Product.
 In the top right corner, an expandable menu contains quick links, user profile settings and a logout button.
 
 If the user has multiple companies, an active company can be selected in the "User profile" section.

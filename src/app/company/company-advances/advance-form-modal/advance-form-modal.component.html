@@ -1,0 +1,155 @@
+<div class="modal-container">
+  <div class="modal-header">
+    <h4 class="modal-title sp-faq-modal-title">
+      @if (isEdit) {
+        <span i18n="@@advances.form.title.edit">Edit advance</span>
+      } @else {
+        <span i18n="@@advances.form.title.new">Record advance</span>
+      }
+    </h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="cancel()"></button>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <div class="modal-body">
+      <div class="af-form-row">
+        <div class="af-c6">
+          <single-choice
+            label="Farmer"
+            i18n-label="@@advances.form.farmer.label"
+            [formControlInput]="form.get('farmer')"
+            [codebookService]="farmersCodebook"
+            [isInvalidChoice]="submitted && form.get('farmer').invalid">
+          </single-choice>
+          @if (submitted && form.get('farmer').invalid) {
+            <div class="sc-invalid-feedback" i18n="@@advances.form.farmer.error">Farmer is required</div>
+          }
+        </div>
+        <div class="af-c6">
+          <single-choice
+            label="Collection point"
+            i18n-label="@@advances.form.collectionPoint.label"
+            [formControlInput]="form.get('collectionPoint')"
+            [codebookService]="collectionPointCodebook"
+            [isInvalidChoice]="submitted && form.get('collectionPoint').invalid">
+          </single-choice>
+          @if (submitted && form.get('collectionPoint').invalid) {
+            <div class="sc-invalid-feedback" i18n="@@advances.form.collectionPoint.error">Collection point is required</div>
+          }
+        </div>
+      </div>
+
+      <div class="af-form-row">
+        <div class="af-c6">
+          <textinput
+            label="Season"
+            placeholder="2026/2027"
+            i18n-label="@@advances.form.season.label"
+            i18n-placeholder="@@advances.form.season.placeholder"
+            [form]="form.get('season')"
+            [isInvalid]="submitted && form.get('season').invalid">
+          </textinput>
+          @if (submitted && form.get('season').invalid) {
+            <div class="sc-invalid-feedback" i18n="@@advances.form.season.error">
+              Use a year or two consecutive years, for example 2026 or 2026/2027
+            </div>
+          }
+        </div>
+        <div class="af-c6">
+          <single-choice
+            label="Payment method"
+            i18n-label="@@advances.form.paymentMethod.label"
+            [formControlInput]="form.get('paymentMethod')"
+            [codebookService]="paymentMethodCodebook"
+            [isInvalidChoice]="submitted && form.get('paymentMethod').invalid">
+          </single-choice>
+          @if (submitted && form.get('paymentMethod').invalid) {
+            <div class="sc-invalid-feedback" i18n="@@advances.form.paymentMethod.error">Payment method is required</div>
+          }
+        </div>
+      </div>
+
+      <div class="af-form-row">
+        <div class="af-c6">
+          <textinput
+            label="Amount"
+            placeholder="0.00"
+            i18n-label="@@advances.form.amount.label"
+            i18n-placeholder="@@advances.form.amount.placeholder"
+            type="number"
+            min="0.01"
+            step="0.01"
+            [form]="form.get('amount')"
+            [isInvalid]="submitted && form.get('amount').invalid">
+          </textinput>
+          @if (submitted && form.get('amount').invalid) {
+            <div class="sc-invalid-feedback" i18n="@@advances.form.amount.error">Enter an amount greater than zero</div>
+          }
+        </div>
+        <div class="af-c6">
+          <textinput
+            label="Currency"
+            placeholder="NGN"
+            i18n-label="@@advances.form.currency.label"
+            i18n-placeholder="@@advances.form.currency.placeholder"
+            [form]="form.get('currency')"
+            [isInvalid]="submitted && form.get('currency').invalid">
+          </textinput>
+          @if (submitted && form.get('currency').invalid) {
+            <div class="sc-invalid-feedback" i18n="@@advances.form.currency.error">Use a three-letter currency code, for example NGN</div>
+          }
+        </div>
+      </div>
+
+      <div class="af-form-row">
+        <div class="af-c6">
+          <app-datepicker
+            label="Advance date"
+            i18n-label="@@advances.form.advanceDate.label"
+            [form]="form.get('advanceDate')"
+            [invalid]="submitted && form.get('advanceDate').invalid">
+          </app-datepicker>
+          @if (submitted && form.get('advanceDate').invalid) {
+            <div class="sc-invalid-feedback" i18n="@@advances.form.advanceDate.error">Advance date is required</div>
+          }
+        </div>
+        <div class="af-c6">
+          <textinput
+            label="Receipt number"
+            placeholder="Receipt number"
+            i18n-label="@@advances.form.receiptNumber.label"
+            i18n-placeholder="@@advances.form.receiptNumber.placeholder"
+            [form]="form.get('receiptNumber')">
+          </textinput>
+        </div>
+      </div>
+
+      <div class="af-form-row">
+        <div class="af-c12">
+          <attachment-uploader
+            allowedMimeType="['application/pdf', 'image/png', 'image/jpeg']"
+            allowedMimeTypeErrorMessage="Upload only file types: PDF, PNG and JPG."
+            i18n-allowedMimeTypeErrorMessage="@@advances.form.receipt.allowedMimeType"
+            mode="simpleAsTextField"
+            label="Signed receipt (PDF/PNG/JPG)"
+            i18n-label="@@advances.form.receipt.label"
+            [form]="form.get('receiptDocument')"
+            [attachmentUploaderId]="'advanceForm' + (advance?.id ?? 'new')">
+            <attachment-uploader-content i18n="@@advances.form.receipt.content">
+              Upload the signed receipt
+            </attachment-uploader-content>
+          </attachment-uploader>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outlined" (click)="cancel()" i18n="@@advances.form.cancel">
+        <span>Cancel</span>
+      </button>
+      <button type="submit" class="btn" [class.disabled]="saving" i18n="@@advances.form.save">
+        <span>Save</span>
+      </button>
+    </div>
+  </form>
+</div>
