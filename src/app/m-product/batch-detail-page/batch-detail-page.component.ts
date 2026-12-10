@@ -9,6 +9,8 @@ import { take } from 'rxjs/operators';
 import { ActivatedRoute, Router } from '@angular/router';
 import { environment } from 'src/environments/environment';
 import { GoogleMap, MapInfoWindow } from '@angular/google-maps';
+import { useMaplibre } from '../../shared/map-provider';
+import { MaplibreViewComponent } from '../../shared/maplibre-view/maplibre-view.component';
 import { faTrashAlt } from '@fortawesome/free-regular-svg-icons';
 import { PrefillLocationsFromProductModalComponent } from './prefill-locations-from-product-modal/prefill-locations-from-product-modal.component';
 import { GlobalEventManagerService } from 'src/app/core/global-event-manager.service';
@@ -55,6 +57,10 @@ export class BatchDetailPageComponent implements OnInit, OnDestroy {
   bounds: any;
   initialBounds: any = [];
   isGoogleMapsLoaded = false;
+  readonly useMaplibre = useMaplibre();
+
+  @ViewChild(MaplibreViewComponent)
+  maplibreView: MaplibreViewComponent;
 
   batch: ApiProductLabelBatch = {};
 
@@ -199,6 +205,10 @@ export class BatchDetailPageComponent implements OnInit, OnDestroy {
   }
 
   fitBounds() {
+    if (this.useMaplibre) {
+      this.maplibreView?.fit();
+      return;
+    }
     if (this.initialBounds.length == 0) return;
     this.bounds = new google.maps.LatLngBounds()
     for (const bound of this.initialBounds) {

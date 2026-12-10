@@ -1,6 +1,8 @@
 import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormArray, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { GoogleMap } from '@angular/google-maps';
+import { useMaplibre } from '../../../shared/map-provider';
+import { MaplibreViewMarker } from '../../../shared/maplibre-view/maplibre-view.component';
 import { GlobalEventManagerService } from '../../../core/global-event-manager.service';
 import { Subject } from 'rxjs/internal/Subject';
 import { takeUntil } from 'rxjs/operators';
@@ -18,6 +20,7 @@ export class PathlineMapComponent implements OnInit, OnChanges, OnDestroy {
     private destroy$ = new Subject<boolean>();
     
     isGoogleMapsLoaded = false;
+    readonly useMaplibre = useMaplibre();
 
     defaultCenter = {
         lat: 5.274054,
@@ -31,6 +34,7 @@ export class PathlineMapComponent implements OnInit, OnChanges, OnDestroy {
     initialBounds: google.maps.LatLngLiteral[] = [];
 
     journeyVertices: google.maps.LatLngLiteral[] = [];
+    journeyMarkers: MaplibreViewMarker[] = [];
     lineSymbol = {
         path: 'M 0,-1 0,1',
         strokeOpacity: 1,
@@ -158,6 +162,7 @@ export class PathlineMapComponent implements OnInit, OnChanges, OnDestroy {
                 lng: ctrl.get('longitude').value,
             };
         });
+        this.journeyMarkers = this.journeyVertices.map(position => ({ position }));
     }
 
 }

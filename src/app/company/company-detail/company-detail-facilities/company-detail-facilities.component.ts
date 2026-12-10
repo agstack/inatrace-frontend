@@ -6,6 +6,8 @@ import { shareReplay, switchMap, take, tap } from 'rxjs/operators';
 import { BehaviorSubject, combineLatest, Observable, Subscription } from 'rxjs';
 import { ApiFacilityLocation } from '../../../../api/model/apiFacilityLocation';
 import { GoogleMap, MapInfoWindow, MapMarker } from '@angular/google-maps';
+import { useMaplibre } from '../../../shared/map-provider';
+import { MaplibreViewComponent } from '../../../shared/maplibre-view/maplibre-view.component';
 import { GlobalEventManagerService } from '../../../core/global-event-manager.service';
 import { ApiPaginatedResponseApiFacility } from '../../../../api/model/apiPaginatedResponseApiFacility';
 import { ApiPaginatedListApiFacility } from '../../../../api/model/apiPaginatedListApiFacility';
@@ -39,6 +41,10 @@ export class CompanyDetailFacilitiesComponent extends CompanyDetailTabManagerCom
 
   gMap = null;
   isGoogleMapsLoaded = false;
+  readonly useMaplibre = useMaplibre();
+
+  @ViewChild(MaplibreViewComponent)
+  maplibreView: MaplibreViewComponent;
   markers: any = [];
   defaultCenter = {
     lat: 5.274054,
@@ -207,6 +213,10 @@ export class CompanyDetailFacilitiesComponent extends CompanyDetailTabManagerCom
   }
 
   fitBounds() {
+    if (this.useMaplibre) {
+      this.maplibreView?.fit();
+      return;
+    }
     if (!this.gMap || this.gMap == null) { return; }
     this.bounds = new google.maps.LatLngBounds();
     for (const bound of this.initialBounds) {

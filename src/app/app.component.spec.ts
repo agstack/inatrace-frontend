@@ -28,4 +28,18 @@ describe('AppComponent', () => {
     expect(app.title).toEqual(environment.appName);
   });
 
+  it('never loads Google Maps with the MapLibre provider', () => {
+    const original = { mapProvider: environment.mapProvider, googleMapsApiKey: environment.googleMapsApiKey };
+    Object.assign(environment, { mapProvider: 'maplibre', googleMapsApiKey: 'a-key' });
+    const appendChild = spyOn(document.head, 'appendChild').and.callThrough();
+    try {
+      const fixture = TestBed.createComponent(AppComponent);
+      fixture.componentInstance.loadGoogleMaps();
+      const scripts = appendChild.calls.allArgs().map(args => (args[0] as HTMLScriptElement).src || '');
+      expect(scripts.some(src => src.includes('maps.googleapis.com'))).toBeFalse();
+    } finally {
+      Object.assign(environment, original);
+    }
+  });
+
 });

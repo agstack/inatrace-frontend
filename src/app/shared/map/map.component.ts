@@ -11,6 +11,7 @@ import { GlobalEventManagerService } from '../../core/global-event-manager.servi
 import { Subject } from 'rxjs/internal/Subject';
 import { CompanyControllerService } from '../../../api/api/companyController.service';
 import { UntypedFormControl } from '@angular/forms';
+import { loadMaplibre, maplibreDefaultStyle, maplibreSatelliteStyle, useMaplibre } from '../map-provider';
 
 // A double-click and the second click of a double-click arrive close together. Mapbox's touch
 // recognizer uses 500 ms and 30 px; the mouse values only guard the fallback for browsers that do
@@ -24,6 +25,9 @@ const CLICK_GESTURE_TIMEOUT_MS = 1500;
 const NEUTRAL_MAP_CENTER: [number, number] = [0, 0];
 const NEUTRAL_MAP_ZOOM = 2;
 const INITIAL_MAP_ZOOM = 10;
+
+const SATELLITE_STYLE = 'satellite-streets-v12';
+const DEFAULT_STYLE = 'outdoors-v12';
 
 interface RecentPlotPoint {
   coordinate: ApiPlotCoordinate;
@@ -43,6 +47,17 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private map: mapboxgl.Map;
   private MAPBOX_STYLE_BASE_PATH = 'mapbox://styles/mapbox/';
+
+  // The SDK that draws the map: Mapbox GL JS by default, or MapLibre GL JS when the experimental
+  // MapLibre provider is configured. Their Map, Marker and Popup APIs match for what we use here.
+  private gl: any = mapboxgl;
+
+  readonly maplibre = useMaplibre();
+
+  // MapLibre has no satellite view unless a satellite style is configured.
+  readonly satelliteAvailable = !this.maplibre || !!maplibreSatelliteStyle();
+
+  private destroyed = false;
 
   private MAPBOX_SOURCE_PREFIX = 'ina_plot_';
 
@@ -112,7 +127,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
   private recentClickPoints: RecentPlotPoint[] = [];
   private clickGestureTimer: any = null;
 
-  mapStyle: UntypedFormControl = new UntypedFormControl('satellite-streets-v12');
+  mapStyle: UntypedFormControl = new UntypedFormControl(this.satelliteAvailable ? SATELLITE_STYLE : DEFAULT_STYLE);
 
   // True when Mapbox cannot run - no access token, the SDK threw while starting up, or it reported an
   // authentication or style-load failure. The template then shows a short explanation instead of an
@@ -132,17 +147,40 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnInit(): void {
     // Decided before the view is built, so the map container is only rendered when it can be used.
-    this.mapUnavailable = !environment.mapboxAccessToken;
+    // MapLibre needs no token.
+    this.mapUnavailable = !this.maplibre && !environment.mapboxAccessToken;
   }
 
   ngAfterViewInit() {
     if (this.mapUnavailable) {
       return;
     }
-    this.initializeMap();
+    if (!this.maplibre) {
+      this.initializeMap();
+      return;
+    }
+    this.loadMaplibre().then(gl => {
+      if (this.destroyed) {
+        return;
+      }
+      this.gl = gl;
+      this.initializeMap();
+    }).catch(error => {
+      console.error('MapLibre could not be loaded:', error);
+      if (!this.destroyed) {
+        this.mapUnavailable = true;
+        this.changeDetectorRef.detectChanges();
+      }
+    });
+  }
+
+  // Separate from ngAfterViewInit so tests can stand in a fake SDK.
+  loadMaplibre(): Promise<any> {
+    return loadMaplibre();
   }
 
   ngOnDestroy(): void {
+    this.destroyed = true;
     this.subscriptions.unsubscribe();
     this.releaseMap();
   }
@@ -381,9 +419,38 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
         if (!this.map) {
           return;
         }
-        this.map.setStyle(`${this.MAPBOX_STYLE_BASE_PATH}${value}`);
+        if (this.maplibre) {
+          // Unlike Mapbox, MapLibre can carry our plot sources and layers over to the new style.
+          (this.map as any).setStyle(this.styleFor(value), {
+            transformStyle: (previous, next) => this.keepPlotLayers(previous, next)
+          });
+        } else {
+          this.map.setStyle(this.styleFor(value));
+        }
       })
     );
+  }
+
+  private styleFor(value: string): any {
+    if (!this.maplibre) {
+      return `${this.MAPBOX_STYLE_BASE_PATH}${value}`;
+    }
+    return value === SATELLITE_STYLE && maplibreSatelliteStyle() ? maplibreSatelliteStyle() : maplibreDefaultStyle();
+  }
+
+  // Adds the plot sources and layers of the outgoing style to the incoming one.
+  keepPlotLayers(previous: any, next: any): any {
+    if (!previous) {
+      return next;
+    }
+    const sources = { ...next.sources };
+    for (const [id, source] of Object.entries(previous.sources || {})) {
+      if (id.startsWith(this.MAPBOX_SOURCE_PREFIX)) {
+        sources[id] = source;
+      }
+    }
+    const plotLayers = (previous.layers || []).filter(layer => layer.source?.startsWith?.(this.MAPBOX_SOURCE_PREFIX));
+    return { ...next, sources, layers: [...next.layers, ...plotLayers] };
   }
 
   flyToCurrentPosition(): void {
@@ -410,9 +477,9 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
 
     try {
       this.map = this.createMap({
-        accessToken: environment.mapboxAccessToken,
+        ...(this.maplibre ? {} : { accessToken: environment.mapboxAccessToken }),
         container: this.mapId, // id of div that holds the map
-        style: `${this.MAPBOX_STYLE_BASE_PATH}${this.mapStyle.value}`,
+        style: this.styleFor(this.mapStyle.value),
         zoom: hasInitialLocation ? INITIAL_MAP_ZOOM : NEUTRAL_MAP_ZOOM,
         center,
         cooperativeGestures: true
@@ -441,7 +508,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
 
   // The one place that talks to the SDK constructor, so tests can stand in a fake map.
   createMap(options: mapboxgl.MapboxOptions): mapboxgl.Map {
-    return new mapboxgl.Map(options);
+    return new this.gl.Map(options);
   }
 
   // Mapbox reports most failures asynchronously, through 'error' events: the constructor does not
@@ -546,7 +613,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
                                   </div>
                                 </div>`;
 
-      const popup = new mapboxgl.Popup(
+      const popup = new this.gl.Popup(
         {
           anchor: 'top',
           offset: { top: [0, -10]},
@@ -570,7 +637,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
       });
 
       // make a marker for each feature and add it to the map
-      const marker = new mapboxgl.Marker(el)
+      const marker = new this.gl.Marker({ element: el })
         .setDraggable(false)
         .setPopup(popup)
         .setLngLat([lng, lat])
@@ -580,7 +647,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
 
     } else {
       // make a marker for each feature and add it to the map
-      const marker = new mapboxgl.Marker(el)
+      const marker = new this.gl.Marker({ element: el })
         .setDraggable(true)
         .setLngLat([lng, lat])
         .addTo(this.map);

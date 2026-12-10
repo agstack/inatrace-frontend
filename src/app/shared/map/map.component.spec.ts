@@ -776,3 +776,98 @@ describe('MapComponent', () => {
     });
   });
 });
+
+describe('MapComponent with the MapLibre provider', () => {
+  let fixture: ComponentFixture<MapComponent>;
+  let component: MapComponent;
+  let fakeMap: FakeMap;
+  const original = {
+    mapProvider: environment.mapProvider,
+    mapboxAccessToken: environment.mapboxAccessToken,
+    maplibreStyleUrl: environment.maplibreStyleUrl,
+    maplibreSatelliteStyleUrl: environment.maplibreSatelliteStyleUrl
+  };
+
+  // The provider is read when the component is constructed, so each test configures it first.
+  async function create(settings: Partial<typeof original>, loaded: Promise<any> = Promise.resolve({})) {
+    Object.assign(environment,
+      { mapProvider: 'maplibre', mapboxAccessToken: '', maplibreStyleUrl: '', maplibreSatelliteStyleUrl: '' }, settings);
+    await TestBed.configureTestingModule({
+      schemas: [NO_ERRORS_SCHEMA],
+      imports: [ReactiveFormsModule],
+      declarations: [MapComponent],
+      providers: [
+        { provide: GlobalEventManagerService, useValue: {} },
+        { provide: CompanyControllerService, useValue: {} }
+      ]
+    }).compileComponents();
+    fixture = TestBed.createComponent(MapComponent);
+    component = fixture.componentInstance;
+    fakeMap = new FakeMap();
+    spyOn(component, 'createMap').and.callFake(() => fakeMap as any);
+    spyOn(component, 'loadMaplibre').and.returnValue(loaded);
+    spyOn(navigator.geolocation, 'getCurrentPosition');
+    spyOn(console, 'error');
+  }
+
+  afterEach(() => {
+    Object.assign(environment, original);
+  });
+
+  function styleMenu(): HTMLElement | null {
+    return fixture.nativeElement.querySelector('.map-style-menu');
+  }
+
+  it('starts without a Mapbox token, on OpenStreetMap, and without a satellite choice', fakeAsync(async () => {
+    await create({});
+    fixture.detectChanges();
+    tick();
+
+    expect(component.mapUnavailable).toBeFalse();
+    expect(component.loadMaplibre).toHaveBeenCalledTimes(1);
+    const options = (component.createMap as jasmine.Spy).calls.mostRecent().args[0];
+    expect('accessToken' in options).toBeFalse();
+    expect(options.style.sources.osm.tiles[0]).toContain('tile.openstreetmap.org');
+    expect(styleMenu()).toBeNull();
+  }));
+
+  it('uses the configured styles and offers the satellite view when one is set', fakeAsync(async () => {
+    await create({ maplibreStyleUrl: 'https://tiles.example.org/default.json',
+                   maplibreSatelliteStyleUrl: 'https://tiles.example.org/satellite.json' });
+    fixture.detectChanges();
+    tick();
+    fixture.detectChanges();
+
+    const options = (component.createMap as jasmine.Spy).calls.mostRecent().args[0];
+    expect(options.style).toBe('https://tiles.example.org/satellite.json');
+    expect(styleMenu()).not.toBeNull();
+
+    const setStyle = spyOn(fakeMap as any, 'setStyle');
+    component.mapStyle.setValue('outdoors-v12');
+    expect(setStyle).toHaveBeenCalledWith('https://tiles.example.org/default.json', jasmine.any(Object));
+  }));
+
+  it('keeps the plot sources and layers when the style changes', fakeAsync(async () => {
+    await create({});
+    const previous = {
+      sources: { osm: {}, ina_plot_existingPlot_id_1: { type: 'geojson' } },
+      layers: [{ id: 'osm', source: 'osm' }, { id: 'existingPlot_id_1', source: 'ina_plot_existingPlot_id_1' }]
+    };
+    const next = { sources: { satellite: {} }, layers: [{ id: 'satellite', source: 'satellite' }] };
+
+    const merged = component.keepPlotLayers(previous, next);
+
+    expect(Object.keys(merged.sources)).toEqual(['satellite', 'ina_plot_existingPlot_id_1']);
+    expect(merged.layers.map(layer => layer.id)).toEqual(['satellite', 'existingPlot_id_1']);
+  }));
+
+  it('shows the unavailable message when MapLibre cannot be loaded', fakeAsync(async () => {
+    await create({}, Promise.reject(new Error('chunk failed')));
+    fixture.detectChanges();
+    tick();
+
+    expect(component.mapUnavailable).toBeTrue();
+    expect(component.createMap).not.toHaveBeenCalled();
+    expect(fixture.nativeElement.querySelector('.map-unavailable-message')).not.toBeNull();
+  }));
+});

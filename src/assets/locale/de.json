@@ -3245,6 +3245,7 @@
     "map.modal.eu.organic.title": "EU Organic",
     "map.modal.button.refresh.title": "Aktualisierung",
     "map.view.default": "Standardansicht",
+    "maplibreView.unavailable.message": "Die Karte ist nicht verfügbar.",
     "map.view.satellite": "Satellitenansicht",
     "map.plots.hidden.message": "Einige Parzellen konnten nicht angezeigt werden, weil ihre Koordinaten fehlen oder ungültig sind.",
     "productLabelPurchaseOrder.tableCol.exportGeoData": "Export Geo Data",

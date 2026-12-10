@@ -6,6 +6,8 @@ import { GoogleMap } from '@angular/google-maps';
 import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { GlobalEventManagerService } from 'src/app/core/global-event-manager.service';
 import { take } from 'rxjs/operators';
+import { useMaplibre } from '../../shared/map-provider';
+import { MaplibreViewComponent, MaplibreViewMarker } from '../../shared/maplibre-view/maplibre-view.component';
 
 @Component({
     selector: 'app-product-label-statistics-page',
@@ -33,6 +35,13 @@ export class ProductLabelStatisticsPageComponent implements OnInit, OnDestroy {
   zoomForOnePin = 10;
   bounds: any;
   isGoogleMapsLoaded = false;
+  readonly useMaplibre = useMaplibre();
+
+  @ViewChild(MaplibreViewComponent)
+  maplibreView: MaplibreViewComponent;
+
+  // The markers of the location types that are switched on, for the MapLibre map.
+  visibleMarkers: MaplibreViewMarker[] = [];
 
   initialBoundsAuth: any = [];
   initialBoundsOrig: any = [];
@@ -76,6 +85,18 @@ export class ProductLabelStatisticsPageComponent implements OnInit, OnDestroy {
       error => { }
     )
     this.subs.push(sub2);
+
+    if (this.useMaplibre) {
+      this.subs.push(this.locationsForm.valueChanges.subscribe(() => this.fitBounds()));
+    }
+  }
+
+  updateVisibleMarkers(): void {
+    this.visibleMarkers = [
+      ...(this.locationsForm.get('authLoc').value ? this.authMarkers : []),
+      ...(this.locationsForm.get('origLoc').value ? this.origMarkers : []),
+      ...(this.locationsForm.get('visitLoc').value ? this.visitMarkers : [])
+    ];
   }
 
   ngOnDestroy(): void {
@@ -178,6 +199,11 @@ export class ProductLabelStatisticsPageComponent implements OnInit, OnDestroy {
 
 
   fitBounds() {
+    if (this.useMaplibre) {
+      this.updateVisibleMarkers();
+      this.maplibreView?.fit();
+      return;
+    }
     if (!this.gMap) return;
     this.bounds = new google.maps.LatLngBounds()
     if(this.locationsForm.get('visitLoc').value) {

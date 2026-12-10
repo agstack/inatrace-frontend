@@ -3,6 +3,8 @@ import { Location } from '@angular/common';
 import { AfterViewInit, Component, OnDestroy, OnInit, TemplateRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { AbstractControl, UntypedFormArray, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { GoogleMap, MapInfoWindow } from '@angular/google-maps';
+import { useMaplibre } from '../../shared/map-provider';
+import { MaplibreViewComponent } from '../../shared/maplibre-view/maplibre-view.component';
 import { ActivatedRoute, Router } from '@angular/router';
 import { faCompass, faTrashAlt } from '@fortawesome/free-regular-svg-icons';
 import { faArrowDown, faArrowsAlt, faArrowUp, faCodeBranch, faEye, faQrcode, faSlidersH, faTimes } from '@fortawesome/free-solid-svg-icons';
@@ -112,6 +114,10 @@ export class ProductLabelComponent extends ComponentCanDeactivate implements OnI
   }
 
   isGoogleMapsLoaded = false;
+  readonly useMaplibre = useMaplibre();
+
+  @ViewChild(MaplibreViewComponent)
+  maplibreView: MaplibreViewComponent;
 
   get labelChanged() {
     return (this.visibilityForm && this.visibilityForm.dirty) || this.labelTitleForm.dirty;
@@ -1014,6 +1020,10 @@ export class ProductLabelComponent extends ComponentCanDeactivate implements OnI
   }
 
   googleMapsIsLoaded() {
+    if (this.useMaplibre) {
+      this.maplibreView?.fit();
+      return;
+    }
     if (this.initialBounds.length === 0) { return; }
     this.bounds = new google.maps.LatLngBounds();
     for (const bound of this.initialBounds) {

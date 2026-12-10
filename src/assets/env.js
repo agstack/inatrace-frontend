@@ -13,6 +13,9 @@
     window['env']['googleMapsApiKey'] = '';
     window['env']['tokenForPublicLogRoute'] = '';
     window['env']['mapboxAccessToken'] = '';
+    window['env']['mapProvider'] = '';
+    window['env']['maplibreStyleUrl'] = '';
+    window['env']['maplibreSatelliteStyleUrl'] = '';
 
     // Environment variables for Beyco integration
     window['env']['beycoAuthURL'] = ''

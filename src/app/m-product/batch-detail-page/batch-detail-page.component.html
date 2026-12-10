@@ -111,7 +111,19 @@
             </div>
               <app-closable
                 [nonClosable]="true">
-                @if (isGoogleMapsLoaded) {
+                @if (useMaplibre) {
+                  <app-maplibre-view
+                    height="380px"
+                    [markers]="markers"
+                    [draggable]="true"
+                    [doubleClickZoom]="false"
+                    [center]="defaultCenter"
+                    [zoom]="defaultZoom"
+                    (mapDblclick)="dblClick($event)"
+                    (markerRightclick)="removeOriginLocation($event)"
+                    (markerDragend)="dragend($event.event, $event.index)">
+                  </app-maplibre-view>
+                } @else if (isGoogleMapsLoaded) {
                   <google-map
                     width="100%"
                     height="380px"

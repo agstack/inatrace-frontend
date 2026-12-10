@@ -101,7 +101,14 @@
               </ngb-pagination>
             </div>
             <div style="height: 2rem;"></div>
-            @if (isGoogleMapsLoaded) {
+            @if (useMaplibre) {
+              <app-maplibre-view
+                height="380px"
+                [markers]="markers"
+                [center]="defaultCenter"
+                [zoom]="defaultZoom">
+              </app-maplibre-view>
+            } @else if (isGoogleMapsLoaded) {
               <google-map
                 height="380px"
                 width="100%">

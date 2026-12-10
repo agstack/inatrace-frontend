@@ -1,6 +1,7 @@
 import { Component, Input, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup, Validators } from '@angular/forms';
 import { GoogleMap } from '@angular/google-maps';
+import { useMaplibre } from '../map-provider';
 import { Subscription } from 'rxjs';
 import _ from 'lodash-es';
 import { CountryService } from '../../shared-services/countries.service';
@@ -28,6 +29,7 @@ export class GeoaddressFormComponent implements OnInit, OnDestroy {
 
   gMap = null;
   isGoogleMapsLoaded = false;
+  readonly useMaplibre = useMaplibre();
   markers: any = [];
   defaultCenter = {
     lat: 5.274054,

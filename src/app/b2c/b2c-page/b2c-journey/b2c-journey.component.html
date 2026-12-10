@@ -1,7 +1,16 @@
 <main class="af-b2c-main">
   <h1 [style.color]="b2cSettings.headingColor" [style.font-family]="b2cSettings.textFont ? 'custom-text' : ''" i18n="@@frontPage.journey.title">Product journey</h1>
 
-  @if (isGoogleMapsLoaded) {
+  @if (useMaplibre) {
+    <app-maplibre-view
+      height="380px"
+      markerStyle="dot"
+      [markers]="markers"
+      [path]="locations"
+      [center]="defaultCenter"
+      [zoom]="defaultZoom">
+    </app-maplibre-view>
+  } @else if (isGoogleMapsLoaded) {
     <google-map
       height="380px"
       width="100%">

@@ -2,6 +2,7 @@ import { Component, OnInit, ChangeDetectionStrategy, NgZone } from '@angular/cor
 import { GlobalEventManagerService } from './core/global-event-manager.service';
 import { environment } from 'src/environments/environment';
 import { CookieManagementService } from './shared/directives/cookie-management.service';
+import { useMaplibre } from './shared/map-provider';
 
 @Component({
     selector: 'app-root',
@@ -26,6 +27,12 @@ export class AppComponent implements OnInit {
   }
 
   loadGoogleMaps(): void {
+
+    // With the MapLibre provider every map is drawn with MapLibre, so Google is never contacted.
+    if (useMaplibre()) {
+      this.globalEventsManager.loadedGoogleMaps(false);
+      return;
+    }
 
     // Requesting the SDK without a key still loads it, but every map then renders a
     // "This page can't load Google Maps correctly" dialog over our own UI and watermarks the

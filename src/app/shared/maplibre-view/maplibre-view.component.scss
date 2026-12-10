@@ -1,0 +1,43 @@
+.maplibre-view {
+  position: relative;
+  width: 100%;
+}
+
+.maplibre-view-map {
+  position: absolute;
+  inset: 0;
+}
+
+.maplibre-view-unavailable {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: #f2f2f2;
+  border: 1px solid #dcdcdc;
+  color: #6c757d;
+}
+
+// Markers are created by MapLibre outside Angular's view, so their styles cannot be encapsulated.
+:host ::ng-deep {
+  .maplibre-view-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #25265E;
+    cursor: pointer;
+  }
+
+  .maplibre-view-label {
+    position: absolute;
+    top: 6px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    pointer-events: none;
+  }
+}
