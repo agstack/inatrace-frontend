@@ -3242,6 +3242,7 @@
     "map.modal.eu.organic.title": "EU Organic",
     "map.modal.button.refresh.title": "Refresh",
     "map.view.default": "Mburabuzi Reba",
+    "maplibreView.unavailable.message": "The map is unavailable.",
     "map.view.satellite": "Kureba icyogajuru",
     "map.plots.hidden.message": "Some plots could not be displayed because their coordinates are missing or invalid.",
     "productLabelPurchaseOrder.tableCol.exportGeoData": "Export Geo Data",

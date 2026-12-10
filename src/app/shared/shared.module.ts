@@ -71,6 +71,7 @@ import { ColorInputComponent } from './color-input/color-input.component';
 import { DocumentPreviewComponent } from './document-preview/document-preview.component';
 import { ToggleSwitchComponent } from './toggle-switch/toggle-switch.component';
 import { MapComponent } from './map/map.component';
+import { MaplibreViewComponent } from './maplibre-view/maplibre-view.component';
 import { QrCodeComponent } from './qr-code/qr-code.component';
 
 @NgModule({ declarations: [
@@ -123,6 +124,7 @@ import { QrCodeComponent } from './qr-code/qr-code.component';
         SearchTextinputComponent,
         LocationFormComponent,
         MapComponent,
+        MaplibreViewComponent,
         ContactFormComponent,
         CertificationAndStandardItemComponent,
         CompanyDocumentItemComponent,
@@ -178,6 +180,7 @@ import { QrCodeComponent } from './qr-code/qr-code.component';
         SearchTextinputComponent,
         LocationFormComponent,
         MapComponent,
+        MaplibreViewComponent,
         CertificationAndStandardItemComponent,
         CompanyDocumentItemComponent,
         CompanyDocumentCategoryFilterPipe,

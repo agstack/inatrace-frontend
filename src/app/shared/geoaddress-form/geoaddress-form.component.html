@@ -206,7 +206,19 @@
   </div>
 
   <div class="af-c6" style="padding-top: 25px;">
-    @if (isGoogleMapsLoaded) {
+    @if (useMaplibre) {
+      <app-maplibre-view
+        height="250px"
+        [markers]="marker ? [marker] : []"
+        [draggable]="true"
+        [doubleClickZoom]="false"
+        [center]="defaultCenter"
+        [zoom]="defaultZoom"
+        (mapDblclick)="dblClick($event)"
+        (markerRightclick)="removeOriginLocation()"
+        (markerDragend)="dragend($event.event, $event.index)">
+      </app-maplibre-view>
+    } @else if (isGoogleMapsLoaded) {
       <google-map
         height="250px"
         width="100%"

@@ -4172,11 +4172,13 @@ input.toggle-switch-checkbox:checked + label.toggle-switch-label:after {
   transform: rotateZ(135deg);
 }
 
-.mapboxgl-popup-tip {
+.mapboxgl-popup-tip,
+.maplibregl-popup-tip {
   border-bottom-color: #999933 !important;
 }
 
-.mapboxgl-popup-content {
+.mapboxgl-popup-content,
+.maplibregl-popup-content {
 
   padding: 0;
 

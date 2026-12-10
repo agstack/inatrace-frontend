@@ -73,6 +73,8 @@
               }
             ],
             "styles": [
+              "node_modules/mapbox-gl/dist/mapbox-gl.css",
+              "node_modules/maplibre-gl/dist/maplibre-gl.css",
               "src/styles.scss"
             ],
             "scripts": [
@@ -101,6 +103,7 @@
               "lodash",
               "lodash/cloneDeep",
               "mapbox-gl",
+              "maplibre-gl",
               "qrcode",
               "file-saver",
               "object-assign",

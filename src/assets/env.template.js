@@ -14,6 +14,12 @@
     window['env']['tokenForPublicLogRoute'] = '${TOKEN_FOR_PUBLIC_LOG_ROUTE}';
     window['env']['mapboxAccessToken'] = '${MAPBOX_ACCESS_TOKEN}';
 
+    // Experimental: 'maplibre' draws every map with MapLibre GL JS and open map data, instead of
+    // Mapbox and Google Maps. Empty keeps Mapbox and Google Maps.
+    window['env']['mapProvider'] = '${MAP_PROVIDER}';
+    window['env']['maplibreStyleUrl'] = '${MAPLIBRE_STYLE_URL}';
+    window['env']['maplibreSatelliteStyleUrl'] = '${MAPLIBRE_SATELLITE_STYLE_URL}';
+
     // Environment variables for Beyco integration
     window['env']['beycoAuthURL'] = '${BEYCO_AUTH_URL}'
     window['env']['beycoClientId'] = '${BEYCO_CLIENT_ID}'

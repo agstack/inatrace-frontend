@@ -1,0 +1,7 @@
+<div class="maplibre-view" [style.height]="height">
+  @if (mapUnavailable) {
+    <div class="maplibre-view-unavailable" i18n="@@maplibreView.unavailable.message">The map is unavailable.</div>
+  } @else {
+    <div #mapContainer class="maplibre-view-map"></div>
+  }
+</div>

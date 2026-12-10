@@ -3,6 +3,7 @@ import { B2cPageComponent } from '../b2c-page.component';
 import { ApiBusinessToCustomerSettings } from '../../../../api/model/apiBusinessToCustomerSettings';
 import { Subscription } from 'rxjs';
 import { GoogleMap } from '@angular/google-maps';
+import { useMaplibre } from '../../../shared/map-provider';
 import { ApiHistoryTimelineItem } from '../../../../api/model/apiHistoryTimelineItem';
 import { HistoryTimelineItem } from './model';
 import { GlobalEventManagerService } from '../../../core/global-event-manager.service';
@@ -30,6 +31,7 @@ export class B2cJourneyComponent implements OnInit {
 
   subs: Subscription[] = [];
   isGoogleMapsLoaded = false;
+  readonly useMaplibre = useMaplibre();
 
   producerName = '';
   historyItems: HistoryTimelineItem[] = [];

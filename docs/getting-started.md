@@ -33,6 +33,7 @@ Running the INATrace web frontend against a local backend.
    7. `relativeImageUploadUrlAllSizes`: `'/api/common/image'`
    8. `googleMapsApiKey`: have to obtain a key yourself
    9. `mapboxAccessToken`: have to obtain a key yourself; the plot map does not draw without it
+   10. `mapProvider`: `''`, or `'maplibre'` to try the experimental open-source maps, which need neither key (see [Building](building.md#open-source-maps-experimental))
 
 5. If using Beyco integration, add the following configuration keys in `environment.ts` (the values should be obtained from Beyco):
    1. `beycoAuthURL`: `url`

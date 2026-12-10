@@ -564,7 +564,22 @@
         }
       }
     </textinput>
-    @if (isGoogleMapsLoaded) {
+    @if (useMaplibre) {
+      <app-maplibre-view
+        height="500px"
+        [markers]="markers"
+        [draggable]="canEdit()"
+        [doubleClickZoom]="false"
+        [center]="defaultCenter"
+        [zoom]="defaultZoom"
+        (mapDblclick)="dblClick($event)"
+        (markerRightclick)="removeOriginLocation($event)"
+        (markerDragend)="dragend($event.event, $event.index)">
+      </app-maplibre-view>
+      <small i18n="@@productLabel.origin.helpText">
+        Double click on the map to drop a pin and mark the locations of farmers / suppliers. Indicate the number of farmers / suppliers you work with directly or indirectly at each location. You can also name each location.
+      </small>
+    } @else if (isGoogleMapsLoaded) {
       <google-map
         width="100%"
         [zoom]="defaultZoom"
@@ -592,7 +607,7 @@
         Google Maps is not available. New origin pins cannot be set until an administrator configures the Google Maps API key. Existing origin locations remain editable.
       </div>
     }
-    @if (submitted && isGoogleMapsLoaded) {
+    @if (submitted && (isGoogleMapsLoaded || useMaplibre)) {
       @if (productForm.get('origin.locations').errors; as errors) {
         <div class="sc-invalid-feedback">
           @if (errors.required) {
@@ -607,7 +622,7 @@
     }
     <div class="spacer-between-fields"></div>
 
-    @if (isGoogleMapsLoaded) {
+    @if (isGoogleMapsLoaded || useMaplibre) {
       <button class="tool-button tool-button-right prefill-button" [attr.disabled]="!canEdit() ? true : null" (click)="resetMap()" i18n="@@productLabel.button.resetMap">
         Reset map
       </button>

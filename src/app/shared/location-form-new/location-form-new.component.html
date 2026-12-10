@@ -141,7 +141,20 @@
     }
   </div>
 
-  @if (isGoogleMapsLoaded) {
+  @if (useMaplibre) {
+    <app-maplibre-view
+      height="250px"
+      [class.location-map--invalid]="submitted && hasInvalidMapPin"
+      [markers]="marker ? [marker] : []"
+      [draggable]="true"
+      [doubleClickZoom]="false"
+      [center]="defaultCenter"
+      [zoom]="defaultZoom"
+      (mapDblclick)="dblClick($event)"
+      (markerRightclick)="removeMarker()"
+      (markerDragend)="dragEnd($event.event)">
+    </app-maplibre-view>
+  } @else if (isGoogleMapsLoaded) {
     <google-map
       height="250px"
       width="100%"

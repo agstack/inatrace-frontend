@@ -5,6 +5,7 @@ import { UntypedFormGroup, Validators } from '@angular/forms';
 import _ from 'lodash-es';
 import { EnumSifrant } from '../../shared-services/enum-sifrant';
 import { GoogleMap } from '@angular/google-maps';
+import { useMaplibre } from '../map-provider';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
@@ -29,6 +30,7 @@ export class LocationFormNewComponent implements OnInit, OnDestroy {
 
   gMap = null;
   isGoogleMapsLoaded = false;
+  readonly useMaplibre = useMaplibre();
   marker = null;
   bounds;
   initialBounds = [];

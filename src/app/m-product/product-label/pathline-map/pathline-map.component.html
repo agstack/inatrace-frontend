@@ -1,4 +1,15 @@
-@if (isGoogleMapsLoaded) {
+@if (useMaplibre) {
+  <app-maplibre-view
+    height="380px"
+    markerStyle="dot"
+    [markers]="journeyMarkers"
+    [path]="journeyVertices"
+    [center]="defaultCenter"
+    [zoom]="defaultZoom"
+    (mapClick)="addJourneyMarker($event)"
+    (markerRightclick)="removeJourneyMarker($event)">
+  </app-maplibre-view>
+} @else if (isGoogleMapsLoaded) {
   <google-map
     width="100%"
     height="380px"
